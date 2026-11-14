@@ -18,6 +18,7 @@ import { AnimatedCounter } from "../common/AnimatedCounter";
 import { FloatingReward, type FloatingRewardItem } from "../common/FloatingReward";
 import type { Account, Achievement, GamificationState, Quest, Transaction } from "../../types";
 import { MoneyHabitQuests } from "../MoneyHabitQuests";
+import { getLocalTodayISO } from "../../utils/safeToSpend";
 import { displayQuestTitle } from "../../utils/questTitle";
 
 interface QuestsGrowthProps {
@@ -49,7 +50,7 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
   transactions = [],
 }) => {
   const { t } = useTranslation();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getLocalTodayISO();
 
   const [newQuestTitle, setNewQuestTitle] = useState("");
   const [isAdding, setIsAdding] = useState(false);

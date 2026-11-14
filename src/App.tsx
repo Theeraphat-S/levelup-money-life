@@ -202,6 +202,7 @@ export default function App() {
     toggleQuest,
     autoCompleteLoggingQuest,
     initQuests,
+    startNewDay,
   } = useQuests();
 
   const {
@@ -288,6 +289,13 @@ export default function App() {
     const timer = window.setInterval(check, 60_000);
     return () => window.clearInterval(timer);
   }, [loading, t]);
+
+  // Daily quests restart at local midnight, even when the app stays open overnight
+  useEffect(() => {
+    if (loading) return;
+    const timer = window.setInterval(() => startNewDay(), 60_000);
+    return () => window.clearInterval(timer);
+  }, [loading, startNewDay]);
 
   // Data-driven quests: reward a weekly balance check and a month that ended within every limit
   useEffect(() => {
