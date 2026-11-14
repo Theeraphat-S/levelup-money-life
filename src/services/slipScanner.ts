@@ -540,6 +540,9 @@ Analyze this uploaded slip image and return ONLY a valid JSON object strictly ma
   };
 }
 
+/** Progress stages reported by parseSlipImage; the UI maps them to translated text. */
+export type SlipScanStep = "gemini" | "geminiFallback" | "enhance" | "loadOcr" | "read" | "parse" | "done";
+
 /**
  * Main Slip Scanner: executes Gemini AI Vision (if API key is present)
  * or built-in Tesseract.js Thai/English OCR + Regex extraction pipeline.
@@ -547,38 +550,38 @@ Analyze this uploaded slip image and return ONLY a valid JSON object strictly ma
 export async function parseSlipImage(
   imageSource: File | string,
   geminiApiKey?: string,
-  onProgress?: (step: string, progressPct: number) => void
+  onProgress?: (step: SlipScanStep, progressPct: number) => void
 ): Promise<ParsedSlipResult> {
   // Option A: Gemini Vision API (if key provided)
   if (geminiApiKey && geminiApiKey.trim()) {
     try {
-      onProgress?.("Connecting to Gemini Vision AI...", 30);
+      onProgress?.("gemini", 30);
       const result = await parseWithGeminiVision(imageSource, geminiApiKey.trim());
-      onProgress?.("Slip analyzed successfully!", 100);
+      onProgress?.("done", 100);
       return result;
     } catch (err) {
       console.warn("Gemini API failed, falling back to Local OCR:", err);
-      onProgress?.("Gemini fallback: Initializing Local OCR...", 40);
+      onProgress?.("geminiFallback", 40);
     }
   }
 
   // Option B: Built-in Local OCR Engine (Tesseract.js + Regex)
-  onProgress?.("Enhancing image contrast...", 20);
+  onProgress?.("enhance", 20);
   const preprocessedUrl = await preprocessImage(imageSource);
 
-  onProgress?.("Loading OCR Engine (Thai & English)...", 40);
+  onProgress?.("loadOcr", 40);
   // Loaded on demand: tesseract.js is large and only needed when scanning without Gemini.
   const { createWorker } = await import("tesseract.js");
   const worker = await createWorker(["tha", "eng"]);
 
-  onProgress?.("Reading slip text & signatures...", 70);
+  onProgress?.("read", 70);
   const { data } = await worker.recognize(preprocessedUrl);
   await worker.terminate();
 
-  onProgress?.("Parsing bank fields and amounts...", 90);
+  onProgress?.("parse", 90);
   const extracted = extractThaiBankSlipData(data.text);
 
-  onProgress?.("Completed!", 100);
+  onProgress?.("done", 100);
 
   return {
     bankName: extracted.bankName || "Thai Bank",
@@ -597,24 +600,4 @@ export async function parseSlipImage(
     confidence: extracted.confidence || 0.8,
     engine: "local_ocr",
   };
-}
-
-/**
- * Parses multiple slip images sequentially with progress tracking
- */
-export async function parseMultipleSlips(
-  sources: (File | string)[],
-  geminiApiKey?: string,
-  onItemProgress?: (index: number, total: number, step: string, progressPct: number) => void
-): Promise<ParsedSlipResult[]> {
-  const results: ParsedSlipResult[] = [];
-  for (let i = 0; i < sources.length; i++) {
-    const src = sources[i];
-    onItemProgress?.(i, sources.length, `Analyzing slip ${i + 1} of ${sources.length}...`, 10);
-    const res = await parseSlipImage(src, geminiApiKey, (step, pct) => {
-      onItemProgress?.(i, sources.length, step, pct);
-    });
-    results.push(res);
-  }
-  return results;
 }

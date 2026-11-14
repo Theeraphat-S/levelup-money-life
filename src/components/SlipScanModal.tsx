@@ -110,7 +110,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
         const result = await parseSlipImage(item.source, geminiApiKey, (stepText, progressPct) => {
           setQueue((prev) =>
             prev.map((q) =>
-              q.id === item.id ? { ...q, step: stepText, progress: progressPct } : q
+              q.id === item.id ? { ...q, step: t(`slipScanner.steps.${stepText}`), progress: progressPct } : q
             )
           );
         });
