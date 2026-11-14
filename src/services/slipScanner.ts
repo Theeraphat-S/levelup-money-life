@@ -499,25 +499,16 @@ Analyze this uploaded slip image and return ONLY a valid JSON object strictly ma
     },
   };
 
-  let response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-    {
+  // The key goes in a header, never the URL, so it stays out of logs and error text.
+  const callModel = (model: string) =>
+    fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify(payload),
-    }
-  );
+    });
 
-  if (!response.ok) {
-    response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      }
-    );
-  }
+  let response = await callModel("gemini-2.0-flash");
+  if (!response.ok) response = await callModel("gemini-1.5-flash");
 
   if (!response.ok) {
     const errText = await response.text();
