@@ -44,9 +44,12 @@ Order: finance features → UX polish → game layer.
   - Both are judged from data (`utils/systemQuests.ts`) and rewarded once per ISO week / month (`systemQuestAwards` setting). Limits are not versioned, so the monthly reward needs spending in at least one limited category that month.
 
 ## Follow-ups noticed along the way
-- Daily quests never reset: `q1` stays done after the first day because nothing clears `done` when the date changes.
-- Achievements subtitle and a few achievement descriptions are still English in the Thai UI.
-- Tray menu labels are English only.
+- ~~Daily quests never reset~~ — fixed: daily quests roll over on load and at local midnight (`utils/dailyQuests.ts`).
+- ~~Achievements subtitle still English in the Thai UI~~ — fixed, along with the Budget chart heading and slip-scanner labels.
+- ~~Tray menu labels are English only~~ — fixed: `set_tray_labels` follows the UI language.
+- Quests can be un-ticked and re-ticked to earn their XP again.
+- Sample data and the default quest titles are stored as English text.
+- oxlint still warns about React hook dependencies and compiler rules (purity, refs, setState in effects); worth working through.
 
 ## Out of scope
 Batch slip import (already exists), sub-categories, budget rollover, sync, mobile app.
