@@ -8,8 +8,6 @@ import {
   CheckCircle,
   Coins,
   GearSix,
-  Lightning,
-  Plus,
   Receipt,
   Sparkle,
   Trash,
@@ -30,6 +28,8 @@ import {
 import { CustomDatePicker } from "./common/CustomDatePicker";
 import { parseSlipImage, type ParsedSlipResult } from "../services/slipScanner";
 import { getSetting, saveSetting } from "../services/db";
+import { SlipEngineSettings } from "./slipScan/SlipEngineSettings";
+import { SlipQueueStrip } from "./slipScan/SlipQueueStrip";
 
 export interface SlipQueueItem {
   id: string;
@@ -75,7 +75,6 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
   const accountsRef = useRef<Account[]>(accounts);
   accountsRef.current = accounts;
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const addMoreInputRef = useRef<HTMLInputElement>(null);
 
   // States
   const [queue, setQueue] = useState<SlipQueueItem[]>([]);
@@ -87,17 +86,12 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
   // AI Configuration
   const [geminiApiKey, setGeminiApiKey] = useState<string>("");
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
-  const [tempApiKey, setTempApiKey] = useState<string>("");
-  const [apiKeySavedNotice, setApiKeySavedNotice] = useState<boolean>(false);
 
   // Load saved Gemini API Key on mount
   useEffect(() => {
     async function loadKey() {
       const savedKey = await getSetting<string>("gemini_api_key", "");
-      if (savedKey) {
-        setGeminiApiKey(savedKey);
-        setTempApiKey(savedKey);
-      }
+      if (savedKey) setGeminiApiKey(savedKey);
     }
     loadKey();
   }, []);
@@ -285,28 +279,9 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
     }
   };
 
-  // Save API Key
-  const handleSaveApiKey = async () => {
-    const trimmed = tempApiKey.trim();
-    setGeminiApiKey(trimmed);
-    await saveSetting("gemini_api_key", trimmed);
-    setApiKeySavedNotice(true);
-    setTimeout(() => {
-      setApiKeySavedNotice(false);
-      setIsSettingsOpen(false);
-    }, 1200);
-  };
-
-  // Clear API Key
-  const handleClearApiKey = async () => {
-    setGeminiApiKey("");
-    setTempApiKey("");
-    await saveSetting("gemini_api_key", "");
-    setApiKeySavedNotice(true);
-    setTimeout(() => {
-      setApiKeySavedNotice(false);
-      setIsSettingsOpen(false);
-    }, 1200);
+  const handleSaveApiKey = async (key: string) => {
+    setGeminiApiKey(key);
+    await saveSetting("gemini_api_key", key);
   };
 
   // Current active queue item
@@ -502,161 +477,21 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
               </div>
             </div>
 
-            {/* AI Settings Accordion Drawer */}
-            <AnimatePresence>
-              {isSettingsOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  className="overflow-hidden border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)]/70 px-5 sm:px-6 py-4"
-                >
-                  <div className="space-y-3 max-w-2xl">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Lightning size={16} weight="fill" className="text-amber-500" />
-                        <span className="text-xs font-bold text-[var(--color-ink)]">
-                          {t("slipScanner.geminiKeyLabel")}
-                        </span>
-                      </div>
-                      <span className="text-xs font-mono text-[var(--color-ink-soft)]">
-                        {geminiApiKey ? `Active: ${geminiApiKey.slice(0, 6)}...` : t("slipScanner.useLocalOnly")}
-                      </span>
-                    </div>
-                    <p className="text-xs text-[var(--color-ink-soft)] leading-relaxed">
-                      {t("slipScanner.geminiKeyHint")}
-                    </p>
-                    <div className="flex gap-2">
-                      <input
-                        type="password"
-                        value={tempApiKey}
-                        onChange={(e) => setTempApiKey(e.target.value)}
-                        placeholder={t("slipScanner.geminiKeyPlaceholder")}
-                        className="flex-1 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 font-mono text-xs text-[var(--color-ink)] outline-none focus:border-[var(--color-accent)]"
-                      />
-                      <button
-                        type="button"
-                        onClick={handleSaveApiKey}
-                        className="rounded-xl bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] px-3.5 py-1.5 text-xs font-semibold transition hover:opacity-90 active:scale-[0.98]"
-                      >
-                        {t("slipScanner.saveKey")}
-                      </button>
-                      {geminiApiKey && (
-                        <button
-                          type="button"
-                          onClick={handleClearApiKey}
-                          className="rounded-xl border border-[var(--rose)]/30 bg-[var(--rose-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--rose-ink)] hover:opacity-90"
-                        >
-                          {t("slipScanner.removeKey")}
-                        </button>
-                      )}
-                    </div>
-                    {apiKeySavedNotice && (
-                      <p className="text-xs font-semibold text-[var(--jade-ink)]">
-                        ✓ {t("slipScanner.keySaved")}
-                      </p>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <SlipEngineSettings
+              open={isSettingsOpen}
+              apiKey={geminiApiKey}
+              onSave={handleSaveApiKey}
+              onDone={() => setIsSettingsOpen(false)}
+            />
 
-            {/* Top Multi-Slip Thumbnail Queue Strip (When 1 or more slips exist) */}
             {totalSlips > 0 && (
-              <div className="flex items-center gap-2 overflow-x-auto border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)]/40 px-5 sm:px-6 py-2.5 shrink-0 no-scrollbar">
-                <span className="text-xs font-bold text-[var(--color-ink-soft)] shrink-0 mr-1">
-                  {t("slipScanner.queueTitle")}:
-                </span>
-
-                {queue.map((item, idx) => {
-                  const isCurrent = idx === activeIndex;
-                  return (
-                    <div
-                      key={item.id}
-                      onClick={() => setActiveIndex(idx)}
-                      className={`group relative flex items-center gap-2 rounded-xl border p-1.5 transition-all cursor-pointer shrink-0 ${
-                        isCurrent
-                          ? "border-[var(--primary)] bg-[var(--primary-soft)] shadow-xs"
-                          : "border-[var(--color-line)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-subtle)]"
-                      }`}
-                    >
-                      {/* Mini Thumbnail */}
-                      <div className="h-9 w-7 rounded-md overflow-hidden bg-black/10 shrink-0 flex items-center justify-center">
-                        <img
-                          src={item.previewUrl}
-                          alt="Thumbnail"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-
-                      {/* Info & Status Badge */}
-                      <div className="text-left pr-1 min-w-[75px] max-w-[130px]">
-                        <p className="text-xs font-bold text-[var(--color-ink)] truncate">
-                          {item.amountStr ? `฿${item.amountStr}` : `Slip #${idx + 1}`}
-                        </p>
-                        <div className="flex items-center gap-1">
-                          {item.status === "analyzing" && (
-                            <span className="text-xs text-[var(--amber-ink)] font-mono animate-pulse">
-                              {item.progress}%
-                            </span>
-                          )}
-                          {item.status === "ready" && !item.hasDetectedDate && (
-                            <span className="text-xs text-[var(--amber-ink)] font-semibold flex items-center gap-0.5" title={t("slipScanner.dateNotDetected")}>
-                              <Warning size={10} weight="fill" /> {t("slipScanner.dateWarningBadge")}
-                            </span>
-                          )}
-                          {item.status === "ready" && item.hasDetectedDate && (
-                            <span className="text-xs text-[var(--jade-ink)] font-semibold flex items-center gap-0.5">
-                              <Check size={10} weight="bold" /> Ready
-                            </span>
-                          )}
-                          {item.status === "saved" && (
-                            <span className="text-xs text-[var(--jade)] font-semibold flex items-center gap-0.5">
-                              <CheckCircle size={11} weight="fill" /> Saved
-                            </span>
-                          )}
-                          {item.status === "error" && (
-                            <span className="text-xs text-[var(--rose-ink)] font-semibold flex items-center gap-0.5">
-                              <WarningCircle size={11} weight="bold" /> Review
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Remove Button */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          removeQueueItem(idx);
-                        }}
-                        title={t("slipScanner.removeSlip")}
-                        className="opacity-0 group-hover:opacity-100 rounded-md p-1 text-[var(--color-ink-soft)] hover:bg-rose-500/10 hover:text-rose-500 transition"
-                      >
-                        <Trash size={12} />
-                      </button>
-                    </div>
-                  );
-                })}
-
-                {/* Add More Slips Button in Strip */}
-                <input
-                  ref={addMoreInputRef}
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  onChange={handleFileInput}
-                  className="hidden"
-                />
-                <button
-                  type="button"
-                  onClick={() => addMoreInputRef.current?.click()}
-                  className="flex items-center gap-1 rounded-xl border border-dashed border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:border-emerald-500 hover:text-emerald-600 transition shrink-0"
-                >
-                  <Plus size={14} weight="bold" />
-                  <span>{t("slipScanner.addMore")}</span>
-                </button>
-              </div>
+              <SlipQueueStrip
+                queue={queue}
+                activeIndex={activeIndex}
+                onSelect={setActiveIndex}
+                onRemove={removeQueueItem}
+                onAddFiles={enqueueFiles}
+              />
             )}
 
             {/* Modal Body */}
