@@ -5,16 +5,8 @@ import { getUnpaidBillOccurrences } from "./recurringBills";
 
 export { getDaysInMonth } from "./dates";
 
-/**
- * Returns the current date formatted as YYYY-MM-DD in local system time
- */
-export function getLocalTodayISO(): string {
-  const d = new Date();
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
+import { getLocalTodayISO } from "./dates";
+export { getLocalTodayISO };
 
 /**
  * Returns number of days in a given month (1-indexed month)

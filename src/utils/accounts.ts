@@ -1,8 +1,9 @@
 import type { Account, AccountType, Transaction, Transfer } from "../types";
+import { getLocalTodayISO } from "./dates";
 
 export const DEFAULT_ACCOUNT_ID = "acc-main";
 
-export function createDefaultAccount(name: string, createdAt = new Date().toISOString().slice(0, 10)): Account {
+export function createDefaultAccount(name: string, createdAt = getLocalTodayISO()): Account {
   return { id: DEFAULT_ACCOUNT_ID, name, type: "bank", openingBalance: 0, archived: false, createdAt };
 }
 

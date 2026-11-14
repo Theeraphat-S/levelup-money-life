@@ -1,6 +1,7 @@
 import type { Account, Allocation, GamificationState, PresetItem, Quest, RecurringBill, SavingsGoal, TaxProfile, Transaction, TransactionCategory, Transfer } from "../types";
 import { TRANSACTION_CATEGORIES } from "../types";
 import type { CategoryDef } from "../utils/categories";
+import { getLocalTodayISO } from "../utils/dates";
 
 // Built-in ids, or custom ids created by the category manager ("cat-…")
 function isKnownCategoryId(value: string): boolean {
@@ -39,7 +40,7 @@ export function exportToCSV(transactions: Transaction[], filename?: string): voi
   const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  const dateStr = new Date().toISOString().slice(0, 10);
+  const dateStr = getLocalTodayISO();
   link.setAttribute("href", url);
   link.setAttribute("download", filename || `levelup_transactions_${dateStr}.csv`);
   document.body.appendChild(link);
@@ -94,7 +95,7 @@ export function parseCSV(csvText: string): Transaction[] {
     let id: string = crypto.randomUUID();
     let name = "Entry";
     let amount = 0;
-    let date = new Date().toISOString().slice(0, 10);
+    let date = getLocalTodayISO();
     let category: TransactionCategory = "Food";
     let cleared = false;
     let notes = "";
@@ -169,7 +170,7 @@ export function exportBackupJSON(data: Omit<BackupData, "version" | "exportedAt"
   const blob = new Blob([jsonStr], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  const dateStr = new Date().toISOString().slice(0, 10);
+  const dateStr = getLocalTodayISO();
   link.setAttribute("href", url);
   link.setAttribute("download", `levelup_backup_${dateStr}.json`);
   document.body.appendChild(link);

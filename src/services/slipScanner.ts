@@ -1,4 +1,5 @@
 import type { TransactionCategory } from "../types";
+import { getLocalTodayISO } from "../utils/dates";
 
 export interface ParsedSlipResult {
   bankName: string;
@@ -135,7 +136,7 @@ const MONTH_PATTERN = "ม\\.?ค\\.?|ก\\.?พ\\.?|มี\\.?ค\\.?|เม\\.
  * Parses Thai bank date strings and converts Buddhist Era (พ.ศ.) to ISO YYYY-MM-DD.
  */
 export function parseThaiDateString(text: string): { date: string; time?: string; dateDetected: boolean } {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getLocalTodayISO();
   if (!text) return { date: today, dateDetected: false };
 
   // Normalize text: replace newlines with space, multiple spaces with single space
@@ -525,7 +526,7 @@ Analyze this uploaded slip image and return ONLY a valid JSON object strictly ma
     bankName: parsed.bankName || "Thai Bank",
     transactionType: parsed.transactionType === "income" ? "income" : "expense",
     amount: typeof parsed.amount === "number" ? Math.abs(parsed.amount) : parseFloat(parsed.amount) || 0,
-    date: parsed.date || new Date().toISOString().slice(0, 10),
+    date: parsed.date || getLocalTodayISO(),
     hasDetectedDate: Boolean(parsed.date),
     time: parsed.time,
     sender: parsed.sender,
@@ -583,7 +584,7 @@ export async function parseSlipImage(
     bankName: extracted.bankName || "Thai Bank",
     transactionType: extracted.transactionType || "expense",
     amount: extracted.amount || 0,
-    date: extracted.date || new Date().toISOString().slice(0, 10),
+    date: extracted.date || getLocalTodayISO(),
     hasDetectedDate: extracted.hasDetectedDate ?? false,
     time: extracted.time,
     sender: extracted.sender,
