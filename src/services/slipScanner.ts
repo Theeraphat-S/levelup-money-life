@@ -1,4 +1,3 @@
-import { createWorker } from "tesseract.js";
 import type { TransactionCategory } from "../types";
 
 export interface ParsedSlipResult {
@@ -567,6 +566,8 @@ export async function parseSlipImage(
   const preprocessedUrl = await preprocessImage(imageSource);
 
   onProgress?.("Loading OCR Engine (Thai & English)...", 40);
+  // Loaded on demand: tesseract.js is large and only needed when scanning without Gemini.
+  const { createWorker } = await import("tesseract.js");
   const worker = await createWorker(["tha", "eng"]);
 
   onProgress?.("Reading slip text & signatures...", 70);

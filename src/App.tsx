@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, useRef } from "react";
+import { lazy, Suspense, type ComponentType, useEffect, useState, useMemo, useRef } from "react";
 import { AnimatePresence, motion, MotionConfig, useReducedMotion, type HTMLMotionProps } from "motion/react";
 import { SPRING, DURATION, easeOut } from "./constants/motion";
 import { CalendarDots, Sparkle } from "./components/icons";
@@ -10,7 +10,6 @@ import { QuickCommandBar } from "./components/QuickCommandBar";
 import { GettingStarted } from "./components/GettingStarted";
 import { UndoToast } from "./components/UndoToast";
 import { QuickAddModal } from "./components/QuickAddModal";
-import { SlipScanModal } from "./components/SlipScanModal";
 import { DataManagerModal } from "./components/DataManagerModal";
 import { AccountManagerModal } from "./components/AccountManagerModal";
 import { CategoryManagerModal } from "./components/CategoryManagerModal";
@@ -28,12 +27,6 @@ import { LevelUpCelebration } from "./components/LevelUpCelebration";
 
 // Views
 import { DashboardOverview } from "./components/views/DashboardOverview";
-import { TransactionLedger } from "./components/views/TransactionLedger";
-import { BudgetPlanner } from "./components/views/BudgetPlanner";
-import { SavingsGoalsView } from "./components/views/SavingsGoalsView";
-import { TaxPlannerView } from "./components/views/TaxPlannerView";
-import { AnalyticsHub } from "./components/views/AnalyticsHub";
-import { QuestsGrowth } from "./components/views/QuestsGrowth";
 
 // Domain Hooks
 import { useTheme } from "./hooks/useTheme";
@@ -96,6 +89,17 @@ import {
   sanitizeTransfers,
 } from "./utils/accounts";
 
+// Heavy screens load on first visit so start-up only parses the dashboard.
+const named = <K extends string, M extends Record<K, ComponentType<any>>>(load: () => Promise<M>, key: K) =>
+  lazy(() => load().then((m) => ({ default: m[key] })));
+const TransactionLedger = named(() => import("./components/views/TransactionLedger"), "TransactionLedger");
+const BudgetPlanner = named(() => import("./components/views/BudgetPlanner"), "BudgetPlanner");
+const SavingsGoalsView = named(() => import("./components/views/SavingsGoalsView"), "SavingsGoalsView");
+const TaxPlannerView = named(() => import("./components/views/TaxPlannerView"), "TaxPlannerView");
+const AnalyticsHub = named(() => import("./components/views/AnalyticsHub"), "AnalyticsHub");
+const QuestsGrowth = named(() => import("./components/views/QuestsGrowth"), "QuestsGrowth");
+const SlipScanModal = named(() => import("./components/SlipScanModal"), "SlipScanModal");
+
 const { today, currentMonthISO } = getInitialDates();
 
 export default function App() {
@@ -129,6 +133,9 @@ export default function App() {
     setSlipInitialFiles,
     openSlipScan,
   } = useBankSlipListener();
+  // Mount the scanner (and fetch its chunk) on first open, then keep it for exit animations.
+  const [slipScanLoaded, setSlipScanLoaded] = useState(false);
+  if (isSlipScanOpen && !slipScanLoaded) setSlipScanLoaded(true);
 
   const {
     gamification,
@@ -661,6 +668,7 @@ export default function App() {
         />}
 
         {/* Dynamic View Transitions */}
+        <Suspense fallback={<div className="min-h-[50vh]" aria-busy="true" />}>
         <AnimatePresence mode="wait">
           {activeTab === "dashboard" && (
             <motion.div key="dashboard" {...viewMotionProps}>
@@ -776,6 +784,7 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
+        </Suspense>
 
         {/* Footer */}
         <footer className="mt-10 flex flex-wrap items-center justify-between border-t border-[var(--color-line)] pt-4 text-xs text-[var(--color-ink-soft)]">
@@ -797,6 +806,8 @@ export default function App() {
           defaultAccountId={defaultAccountId}
         />
 
+        {slipScanLoaded && (
+          <Suspense fallback={null}>
         <SlipScanModal
           isOpen={isSlipScanOpen}
           onClose={() => {
@@ -808,6 +819,8 @@ export default function App() {
           initialFiles={slipInitialFiles}
           accounts={accounts}
         />
+          </Suspense>
+        )}
 
         <DataManagerModal
           isOpen={isDataManagerOpen}
