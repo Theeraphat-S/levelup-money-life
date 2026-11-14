@@ -9,7 +9,6 @@ import {
   YAxis,
   ResponsiveContainer,
   Tooltip,
-  Legend,
 } from "recharts";
 import {
   ChartBar,
@@ -17,7 +16,6 @@ import {
   Fire,
   Lightbulb,
   PiggyBank,
-  Receipt,
   TrendDown,
   TrendUp,
 } from "../icons";

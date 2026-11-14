@@ -147,7 +147,6 @@ export default function App() {
     setUnlockedAchievementIds,
     closeLevelUpModal,
     initGamification,
-    totalXp,
     streakDays,
     unlockedAchievementIds,
   } = useGamification();
@@ -215,7 +214,6 @@ export default function App() {
   const {
     taxProfile,
     setTaxProfile,
-    setTaxProfileState,
     initTaxProfile,
   } = useTaxProfile();
 

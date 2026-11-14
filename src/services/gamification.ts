@@ -1,4 +1,4 @@
-import type { Achievement, Allocation, GamificationState, Quest, SavingsGoal, Transaction } from "../types";
+import type { Achievement, Allocation, Quest, SavingsGoal, Transaction } from "../types";
 
 export const INITIAL_ACHIEVEMENTS: Achievement[] = [
   {

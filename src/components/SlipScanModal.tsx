@@ -2,13 +2,11 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { SPRING, DURATION, easeOut } from "../constants/motion";
 import {
-  ArrowCounterClockwise,
   ArrowRight,
   Buildings,
   Check,
   CheckCircle,
   Coins,
-  CurrencyCircleDollar,
   GearSix,
   Lightning,
   Plus,
@@ -426,7 +424,6 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
 
   const totalSlips = queue.length;
   const unsavedCount = queue.filter((q) => q.status !== "saved").length;
-  const readyCount = queue.filter((q) => q.status === "ready" || q.status === "saved").length;
 
   return (
     <AnimatePresence>

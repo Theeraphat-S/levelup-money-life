@@ -2,16 +2,10 @@ import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { easeOut } from "../../constants/motion";
 import {
-  AirplaneTilt,
   ArrowDown,
   ArrowUp,
   Calculator,
-  Car,
   CheckCircle,
-  Gift,
-  GraduationCap,
-  House,
-  Laptop,
   PencilSimple,
   PiggyBank,
   Plus,
@@ -34,7 +28,6 @@ import {
   calculateEmergencyFundTarget,
   calculateSavingsPace,
   SAVINGS_MILESTONES,
-  SAVINGS_MILESTONE_XP,
   XP_PER_SAVINGS_DEPOSIT,
 } from "../../utils/savingsGoals";
 
@@ -79,7 +72,6 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
   onDeposit,
   onWithdraw,
   transactions,
-  activeMonth,
   accounts = [],
 }) => {
   const { t } = useTranslation();

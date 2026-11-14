@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { getAllocations, saveAllocations, saveSetting } from "../services/db";
+import { saveAllocations, saveSetting } from "../services/db";
 import type { Allocation } from "../types";
 
 export function useBudgetAllocations() {

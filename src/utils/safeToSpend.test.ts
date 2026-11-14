@@ -117,21 +117,8 @@ describe("safeToSpend", () => {
   });
 
   it("handles caution status when today expenses exceed daily safe-to-spend", () => {
-    const transactions: Transaction[] = [
-      {
-        id: "t1",
-        name: "Fancy Dinner",
-        amount: -2500,
-        date: "2026-08-24",
-        category: "Food",
-        cleared: true,
-      },
-    ];
-
     const income = 48000;
-    // Spendable budget 38,400 - 2,500 = 35,900
-    // 8 days left -> 35,900 / 8 = 4,488 THB/day
-    // But if today's logged expense is 5,000 THB:
+    // Today's logged expense is 5,000 THB:
     const heavyTx: Transaction[] = [
       {
         id: "t1",

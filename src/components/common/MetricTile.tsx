@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { SPRING } from "../../constants/motion";
 import { AnimatedCounter } from "./AnimatedCounter";

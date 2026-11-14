@@ -181,7 +181,7 @@ export function parseThaiDateString(text: string): { date: string; time?: string
   }
 
   // 2. ISO format YYYY-MM-DD or YYYY/MM/DD (e.g. 2026-03-23, 2569/03/23)
-  const isoRegex = /\b([0-9]{4})[\/\.-]([0-9]{1,2})[\/\.-]([0-9]{1,2})(?:[\s,T-]+([0-9]{1,2}:[0-9]{2}))?/i;
+  const isoRegex = /\b([0-9]{4})[/.-]([0-9]{1,2})[/.-]([0-9]{1,2})(?:[\s,T-]+([0-9]{1,2}:[0-9]{2}))?/i;
   const isoMatch = normalized.match(isoRegex);
   if (isoMatch) {
     let y = parseInt(isoMatch[1], 10);
@@ -199,7 +199,7 @@ export function parseThaiDateString(text: string): { date: string; time?: string
   }
 
   // 3. Numeric date pattern DD/MM/YYYY or DD-MM-YYYY or DD.MM.YYYY
-  const ddmmyyyyRegex = /(?:(?:วันที่(?:ทำรายการ)?|วันที|ว\/ด\/ป|date)[\s:.]*)?([0-9]{1,2})[\/\.-]([0-9]{1,2})[\/\.-]([0-9]{2,4})(?:[\s,T-]+([0-9]{1,2}:[0-9]{2}))?/i;
+  const ddmmyyyyRegex = /(?:(?:วันที่(?:ทำรายการ)?|วันที|ว\/ด\/ป|date)[\s:.]*)?([0-9]{1,2})[/.-]([0-9]{1,2})[/.-]([0-9]{2,4})(?:[\s,T-]+([0-9]{1,2}:[0-9]{2}))?/i;
   const ddmmyyyyMatch = normalized.match(ddmmyyyyRegex);
   if (ddmmyyyyMatch) {
     const d = parseInt(ddmmyyyyMatch[1], 10);

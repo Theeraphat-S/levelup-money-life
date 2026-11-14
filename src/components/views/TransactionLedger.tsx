@@ -6,8 +6,6 @@ import {
   ArrowsLeftRight,
   ArrowUp,
   ArrowUUpLeft,
-  CheckCircle,
-  Circle,
   Coins,
   Funnel,
   MagnifyingGlass,

@@ -1,6 +1,4 @@
 import type {
-  TaxAllowances,
-  TaxAssessableIncome,
   TaxBracketDetail,
   TaxCalculationResult,
   TaxDeductionBreakdown,

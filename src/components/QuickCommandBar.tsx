@@ -1,18 +1,11 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  ArrowRight,
-  ArrowsClockwise,
-  Check,
   Command,
   GearSix,
   Info,
   Lightning,
-  Plus,
-  Receipt,
-  ShieldCheck,
   Sparkle,
-  TrendUp,
   X,
 } from "./icons";
 import { useTranslation } from "react-i18next";

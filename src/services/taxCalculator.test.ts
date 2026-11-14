@@ -3,10 +3,8 @@ import {
   calculateThaiTax,
   getDefaultTaxProfile,
   PERSONAL_ALLOWANCE,
-  SPOUSE_ALLOWANCE,
   RETIREMENT_GROUP_CAP,
   THAI_ESG_ABSOLUTE_CAP,
-  LIFE_HEALTH_COMBINED_CAP,
 } from "./taxCalculator";
 import type { TaxProfile } from "../types";
 

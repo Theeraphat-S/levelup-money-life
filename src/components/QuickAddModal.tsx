@@ -4,7 +4,6 @@ import { getLocalTodayISO } from "../utils/safeToSpend";
 import { motion, AnimatePresence } from "motion/react";
 import { SPRING } from "../constants/motion";
 import {
-  Check,
   Coins,
   Receipt,
   Sparkle,
