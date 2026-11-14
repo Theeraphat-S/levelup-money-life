@@ -14,7 +14,7 @@ import { DataManagerModal } from "./components/DataManagerModal";
 import { AccountManagerModal } from "./components/AccountManagerModal";
 import { CategoryManagerModal } from "./components/CategoryManagerModal";
 import { SettingsModal } from "./components/SettingsModal";
-import { isDesktopApp, sendDesktopNotification, setCloseToTray, setLaunchAtLogin } from "./services/desktop";
+import { isDesktopApp, sendDesktopNotification, setCloseToTray, setLaunchAtLogin, setTrayLabels } from "./services/desktop";
 import {
   DEFAULT_DESKTOP_SETTINGS,
   reminderDateKey,
@@ -294,6 +294,11 @@ export default function App() {
     const timer = window.setInterval(check, 60_000);
     return () => window.clearInterval(timer);
   }, [loading, t]);
+
+  // Tray menu follows the UI language
+  useEffect(() => {
+    void setTrayLabels(t("tray.open"), t("tray.quit")).catch(console.error);
+  }, [t]); // t changes identity when the language changes
 
   // Daily quests restart at local midnight, even when the app stays open overnight
   useEffect(() => {
@@ -786,7 +791,7 @@ export default function App() {
 
         {/* Footer */}
         <footer className="mt-10 flex flex-wrap items-center justify-between border-t border-[var(--color-line)] pt-4 text-xs text-[var(--color-ink-soft)]">
-          <span className="font-mono">LevelUp Money Life · v0.3.0 Pro · Local-First (SQLite)</span>
+          <span className="font-mono">LevelUp Money Life · v{__APP_VERSION__} · Local-First (SQLite)</span>
           <span className="inline-flex items-center gap-1.5 font-mono">
             <CalendarDots size={14} /> {today}
           </span>

@@ -121,7 +121,7 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
             </div>
             <div>
               <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[var(--amber-ink)]">
-                Discipline Streak
+                {t("quests.streakBadge")}
               </span>
               <h2 className="text-xl font-bold tracking-tight text-[var(--color-ink)] flex items-center gap-1.5">
                 <AnimatedCounter value={gamification.streakDays} duration={0.3} />
@@ -323,7 +323,7 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
                 {t("quests.achievementsTitle")}
               </h3>
               <p className="text-xs text-[var(--color-ink-soft)]">
-                Unlock permanent financial trophies as your habits grow.
+                {t("quests.achievementsSubtitle")}
               </p>
             </div>
             <span className="rounded-full bg-[var(--jade-soft)] px-3 py-1 font-mono text-xs font-bold text-[var(--jade-ink)] border border-[var(--jade)]/30">
