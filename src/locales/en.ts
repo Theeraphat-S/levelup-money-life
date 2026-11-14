@@ -868,6 +868,7 @@ const en = {
       applyButton: "Create / Update Emergency Goal",
     },
     milestoneAlert: "Milestone Reached! +{{xp}} Bonus XP!",
+    milestoneReward: "+{{xp}} XP ({{percent}}% milestone!)",
     accountLabel: "Kept in account (optional)",
     accountNone: "Not linked",
     accountHint: "Deposits move money from your default account into this one. They still count as savings.",

@@ -870,6 +870,7 @@ const th: LocaleShape = {
       applyButton: "สร้าง/อัปเดตกระปุกฉุกเฉินทันที",
     },
     milestoneAlert: "แตะ Milestone สำเร็จ! รับโบนัส +{{xp}} XP!",
+    milestoneReward: "+{{xp}} XP (ถึงเป้า {{percent}}%!)",
     accountLabel: "เก็บเงินไว้ในบัญชี (ไม่บังคับ)",
     accountNone: "ไม่ผูกบัญชี",
     accountHint: "เมื่อฝาก เงินจะย้ายจากบัญชีเริ่มต้นมาเข้าบัญชีนี้ และยังนับเป็นเงินออมเหมือนเดิม",
