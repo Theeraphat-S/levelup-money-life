@@ -122,7 +122,9 @@ describe("importTransactions", () => {
     const onAwardXp = vi.fn();
     const tx: Transaction = { id: "same", name: "Rent", amount: -100, date: "2026-12-01", category: "Home", cleared: true };
     await act(async () => { await result.current.importTransactions([tx]); });
-    await act(async () => { await result.current.importTransactions([tx, tx], { onAwardXp }); });
+    let added = -1;
+    await act(async () => { added = await result.current.importTransactions([tx, tx], { onAwardXp }); });
+    expect(added).toBe(0);
     expect(result.current.transactions).toHaveLength(1);
     expect(onAwardXp).not.toHaveBeenCalled();
   });

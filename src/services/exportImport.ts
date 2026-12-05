@@ -182,6 +182,7 @@ export function parseBackupJSON(jsonStr: string): BackupData {
     ["savingsGoals", parsed.savingsGoals, (g) => isText(g.id) && typeof g.title === "string" &&
       Number.isFinite(g.targetAmount) && Number.isFinite(g.currentAmount) && isText(g.icon) && isText(g.status) &&
       isText(g.category) && isText(g.createdAt) && isText(g.updatedAt)],
+    ["recurringBills", parsed.recurringBills, (b) => isText(b.id) && Number.isFinite(b.amount) && Array.isArray(b.payments)],
   ];
   for (const [name, list, check] of checks) {
     if (!allValid(list, check)) throw new Error(`Invalid ${name} in backup file`);

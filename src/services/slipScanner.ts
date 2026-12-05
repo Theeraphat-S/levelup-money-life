@@ -588,13 +588,8 @@ export async function parseSlipImage(
   const worker = await getOcrWorker();
 
   onProgress?.("Reading slip text & signatures...", 70);
-  let data: Awaited<ReturnType<typeof worker.recognize>>["data"];
-  try {
-    ({ data } = await worker.recognize(preprocessedUrl));
-  } catch (err) {
-    await releaseOcrWorker();
-    throw err;
-  }
+  // A bad image fails only its own job; the shared worker keeps serving the rest of the batch.
+  const { data } = await worker.recognize(preprocessedUrl);
 
   onProgress?.("Parsing bank fields and amounts...", 90);
   const extracted = extractThaiBankSlipData(data.text);

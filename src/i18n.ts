@@ -590,6 +590,7 @@ const resources = {
         resetConfirm: "Are you sure you want to reset all data? This cannot be undone.",
         importSuccess: "Successfully imported {{count}} records!",
         importError: "Failed to parse file. Please verify format.",
+        resetFailed: "Reset did not finish. Some data may be unchanged. Please try again.",
       },
       levelUpModal: {
         title: "LEVEL UP!",
@@ -1446,6 +1447,7 @@ const resources = {
         resetConfirm: "คุณแน่ใจหรือไม่ว่าต้องการรีเซ็ตข้อมูลทั้งหมด? การกระทำนี้ไม่สามารถย้อนกลับได้",
         importSuccess: "นำเข้าข้อมูลสำเร็จ {{count}} รายการ!",
         importError: "ไม่สามารถอ่านไฟล์ได้ กรุณาตรวจสอบรูปแบบไฟล์",
+        resetFailed: "รีเซ็ตไม่สำเร็จ ข้อมูลบางส่วนอาจยังไม่ถูกเปลี่ยน กรุณาลองอีกครั้ง",
       },
       levelUpModal: {
         title: "LEVEL UP!",

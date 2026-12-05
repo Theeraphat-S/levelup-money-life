@@ -836,7 +836,7 @@ export default function App() {
           defaultAccountId={defaultAccountId}
           categories={categories}
           onRestoreBackup={handleRestoreBackup}
-          onImportTransactions={(txs) => { void importTransactions(assignMissingAccounts(txs, accounts, defaultAccountId), { onAwardXp: addXp }).catch(() => {}); }}
+          onImportTransactions={(txs) => importTransactions(assignMissingAccounts(txs, accounts, defaultAccountId), { onAwardXp: addXp })}
           onResetData={handleResetData}
         />
 

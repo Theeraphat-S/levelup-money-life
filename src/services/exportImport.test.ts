@@ -78,5 +78,6 @@ describe("backup validation", () => {
     const tx = { id: "a", name: "A", amount: "abc", date: "2026-12-05", category: "Food", cleared: true };
     expect(() => parseBackupJSON(JSON.stringify({ transactions: [tx] }))).toThrow("Invalid transactions");
     expect(() => parseBackupJSON(JSON.stringify({ transactions: [], savingsGoals: [{ id: "g" }] }))).toThrow("Invalid savingsGoals");
+    expect(() => parseBackupJSON(JSON.stringify({ transactions: [], recurringBills: [{ id: "x", amount: 100 }] }))).toThrow("Invalid recurringBills");
   });
 });

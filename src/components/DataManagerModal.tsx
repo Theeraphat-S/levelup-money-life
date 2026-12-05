@@ -38,8 +38,8 @@ interface DataManagerModalProps {
   defaultAccountId?: string;
   categories?: CategoryDef[];
   onRestoreBackup: (data: BackupData) => void;
-  onImportTransactions: (imported: Transaction[]) => void;
-  onResetData: () => void;
+  onImportTransactions: (imported: Transaction[]) => Promise<number>; // resolves to rows actually added
+  onResetData: () => Promise<void>;
 }
 
 export const DataManagerModal: React.FC<DataManagerModalProps> = ({
@@ -113,11 +113,10 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
           setFeedback({ type: "error", msg: t("dataManager.importError") });
           return;
         }
-        onImportTransactions(parsed);
-        setFeedback({
-          type: "success",
-          msg: t("dataManager.importSuccess", { count: parsed.length }),
-        });
+        onImportTransactions(parsed).then(
+          (count) => setFeedback({ type: "success", msg: t("dataManager.importSuccess", { count }) }),
+          () => setFeedback({ type: "error", msg: t("dataManager.importError") })
+        );
       } catch {
         setFeedback({ type: "error", msg: t("dataManager.importError") });
       }
@@ -148,10 +147,14 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
     e.target.value = "";
   };
 
-  const handleResetConfirm = () => {
-    if (window.confirm(t("dataManager.resetConfirm"))) {
-      onResetData();
+  const handleResetConfirm = async () => {
+    if (!window.confirm(t("dataManager.resetConfirm"))) return;
+    try {
+      await onResetData();
       setFeedback({ type: "success", msg: "Data reset to initial state." });
+    } catch (err) {
+      console.error("Reset failed:", err);
+      setFeedback({ type: "error", msg: t("dataManager.resetFailed") });
     }
   };
 

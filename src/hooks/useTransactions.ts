@@ -159,6 +159,7 @@ export function useTransactions() {
       if (hooks?.onAwardXp && fresh.length > 0) {
         hooks.onAwardXp(fresh.length * 10);
       }
+      return fresh.length;
     },
     [persistTransactions]
   );
