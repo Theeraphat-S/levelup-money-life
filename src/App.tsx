@@ -634,7 +634,7 @@ export default function App() {
           onFirstTransaction={() => { setQuickAddType("expense"); setIsQuickAddOpen(true); }}
           onDismiss={() => { setShowSetup(false); void saveSetting("setupComplete", true); }}
         />}
-        {saveStatus !== "idle" && <div role={saveStatus === "failed" ? "alert" : "status"} className={`mb-4 rounded-xl border px-4 py-3 text-sm ${saveStatus === "failed" ? "border-[var(--rose)] text-[var(--rose-ink)]" : "border-[var(--color-line)] text-[var(--color-ink-soft)]"}`}>
+        {saveStatus !== "idle" && <div role={saveStatus === "failed" ? "alert" : "status"} className={`mb-4 rounded-md border px-4 py-3 text-sm ${saveStatus === "failed" ? "border-[var(--rose)] text-[var(--rose-ink)]" : "border-[var(--color-line)] text-[var(--color-ink-soft)]"}`}>
           {t(saveStatus === "failed" ? "ux.saveFailed" : saveStatus === "saving" ? "ux.saving" : "ux.saved")}
           {saveStatus === "failed" && <button type="button" onClick={() => { void retrySave().catch(() => {}); }} className="ml-3 underline font-semibold transition active:scale-[0.98] cursor-pointer">{t("ux.retry")}</button>}
         </div>}
@@ -881,10 +881,10 @@ export default function App() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 15, scale: 0.95 }}
               transition={SPRING.overlay}
-              className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-2xl border border-emerald-500/30 bg-[var(--color-surface)] px-4 py-3 shadow-xl backdrop-blur-md"
+              className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-lg border border-[var(--amber)]/40 bg-[var(--color-surface)] px-4 py-3 shadow-xl backdrop-blur-md"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
-                <Sparkle size={16} weight="fill" className="text-emerald-500" />
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--amber-soft)] text-[var(--amber-ink)]">
+                <Sparkle size={16} weight="fill" className="text-[var(--amber)]" />
               </div>
               <span className="text-xs font-semibold text-[var(--color-ink)]">
                 {toastNotice.message}

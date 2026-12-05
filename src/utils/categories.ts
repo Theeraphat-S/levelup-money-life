@@ -12,7 +12,7 @@ export type CategoryDef = {
   monthlyLimit?: number; // Spending cap per month; undefined = no limit
 };
 
-// Every colour keeps ≥ 3:1 contrast on both the light (#FEFFFC) and dark (#0D2927) surfaces
+// Every colour keeps ≥ 3:1 contrast on both the light (#F8F9FC) and dark (#171F38) surfaces
 export const CATEGORY_PALETTE = [
   "#3F8A6E", "#B5822F", "#3F7DB5", "#6F8A45", "#C0577F", "#7466C2", "#C96A2E",
   "#B05D58", "#2A8C8C", "#9A7048", "#4E9A47", "#A055A8", "#62808C", "#A88A1F",

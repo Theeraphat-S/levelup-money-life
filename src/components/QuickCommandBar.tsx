@@ -321,19 +321,17 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative mb-6 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-[var(--shadow-tile)] transition-all duration-300"
+      className="relative mb-6 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-[var(--shadow-tile)] transition-all duration-300"
     >
-      {/* 1px Inner Glass Highlight */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10" />
 
       {/* Top Header Row: Title & Safe-to-Spend Realtime Metric */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-3.5">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary-ink)] border border-[var(--primary)]/20 shadow-xs">
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--primary-soft)] text-[var(--primary-ink)] border border-[var(--primary)]/20">
             <Lightning size={16} weight="fill" />
           </div>
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink)] flex items-center gap-1.5">
+            <h2 className="text-xs font-bold text-[var(--color-ink)] flex items-center gap-1.5">
               <span>{t("quickBar.presets")}</span>
               <span className="font-mono text-xs font-normal text-[var(--color-ink-soft)] lowercase">
                 · {t("ux.loggingDate", { date: todayStr })}
@@ -347,7 +345,7 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
           <button
             type="button"
             onClick={() => setIsSafeInfoExpanded((prev) => !prev)}
-            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold transition shadow-xs cursor-pointer ${statusColorClass}`}
+            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold transition cursor-pointer ${statusColorClass}`}
             title="Click to toggle safe-to-spend breakdown"
             aria-expanded={isSafeInfoExpanded}
           >
@@ -371,14 +369,14 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden mb-3.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-3 text-xs"
+            className="overflow-hidden mb-3.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-3 text-xs"
           >
             <p className="mb-3 leading-relaxed">{t("ux.budgetExplanation", { amount: thb.format(income) })}</p>
             {safeStats.shortfall > 0 && <p className="mb-3 font-semibold text-[var(--rose-ink)]">{t("safeToSpend.shortfall", { amount: thb.format(safeStats.shortfall) })}</p>}
             {!hasBudget && onConfigureBudget && <button type="button" onClick={onConfigureBudget} className="mb-3 text-sm font-semibold underline">{t("ux.reviewBudget")}</button>}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div>
-                <div className="text-xs font-semibold text-[var(--color-ink-soft)] uppercase">
+                <div className="text-xs font-semibold text-[var(--color-ink-soft)]">
                   {t("safeToSpend.monthBudget", { amount: "" }).replace(":", "")}
                 </div>
                 <div className="font-mono font-bold text-[var(--color-ink)]">
@@ -386,7 +384,7 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
                 </div>
               </div>
               <div>
-                <div className="text-xs font-semibold text-[var(--color-ink-soft)] uppercase">
+                <div className="text-xs font-semibold text-[var(--color-ink-soft)]">
                   {t("safeToSpend.monthSpentLabel")}
                 </div>
                 <div className="font-mono font-bold text-[var(--rose-ink)]">
@@ -394,19 +392,19 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
                 </div>
               </div>
               <div>
-                <div className="text-xs font-semibold text-[var(--color-ink-soft)] uppercase">
+                <div className="text-xs font-semibold text-[var(--color-ink-soft)]">
                   {t("safeToSpend.unpaidBills")}
                 </div>
                 <div className="font-mono font-bold text-[var(--color-ink)]">฿{thb.format(safeStats.unpaidBillsTotal)}</div>
               </div>
               <div>
-                <div className="text-xs font-semibold text-[var(--color-ink-soft)] uppercase">
+                <div className="text-xs font-semibold text-[var(--color-ink-soft)]">
                   {t("safeToSpend.plannedSavings")}
                 </div>
                 <div className="font-mono font-bold text-[var(--color-ink)]">฿{thb.format(safeStats.plannedSavingsAmount)}</div>
               </div>
               <div>
-                <div className="text-xs font-semibold text-[var(--color-ink-soft)] uppercase">
+                <div className="text-xs font-semibold text-[var(--color-ink-soft)]">
                   {t("safeToSpend.monthLeftLabel")}
                 </div>
                 <div className="font-mono font-bold text-[var(--jade-ink)]">
@@ -414,7 +412,7 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
                 </div>
               </div>
               <div hidden={activeMonth !== todayStr.slice(0, 7)}>
-                <div className="text-xs font-semibold text-[var(--color-ink-soft)] uppercase">
+                <div className="text-xs font-semibold text-[var(--color-ink-soft)]">
                   {t("safeToSpend.daysLeft", { days: safeStats.daysRemainingInMonth })}
                 </div>
                 <div className="font-mono font-semibold text-[var(--color-ink-soft)]">
@@ -432,7 +430,7 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
       {/* Main Single-Line Natural Language Command Bar */}
       <div className="relative">
         <div
-          className={`flex items-center rounded-2xl border bg-[var(--color-surface)] px-3.5 py-2.5 transition-all duration-200 shadow-xs ${
+          className={`flex items-center rounded-lg border bg-[var(--color-surface)] px-3.5 py-2.5 transition-all duration-200 ${
             isFocused
               ? "border-[var(--primary)] ring-3 ring-[var(--primary)]/15"
               : "border-[var(--color-line)] hover:border-[var(--color-line-subtle)]"
@@ -474,7 +472,7 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
                 type="button"
                 onClick={() => setInputVal("")}
                 aria-label={t("ux.clearInput")}
-                className="rounded-lg p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] transition"
+                className="rounded-md p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] transition"
               >
                 <X size={15} />
               </button>
@@ -489,7 +487,7 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
               <button
                 type="button"
                 onClick={handleCommitInput}
-                className="inline-flex items-center gap-1 rounded-xl bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] px-3 py-1.5 text-xs font-bold shadow-xs hover:opacity-90 active:scale-95 transition cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md bg-[var(--color-primary)] text-[var(--color-primary-contrast)] px-3 py-1.5 text-xs font-bold hover:opacity-90 active:scale-95 transition cursor-pointer"
               >
                 <Sparkle size={13} weight="fill" />
                 <span>{t("quickBar.enterToLog")}</span>
@@ -512,7 +510,7 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
               {parsedTx.name}
             </span>
             <span
-              className={`font-mono font-bold px-2.5 py-0.5 rounded-lg border ${
+              className={`font-mono font-bold px-2.5 py-0.5 rounded-md border ${
                 parsedTx.type === "income"
                   ? "bg-[var(--jade-soft)] text-[var(--jade-ink)] border-[var(--jade)]/30"
                   : "bg-[var(--rose-soft)] text-[var(--rose-ink)] border-[var(--rose)]/30"
@@ -521,13 +519,13 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
               {parsedTx.type === "income" ? "+" : "-"}฿{thb.format(Math.abs(parsedTx.amount))}
             </span>
             <span
-              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 font-medium border border-[var(--color-line)] bg-[var(--color-surface)] text-xs"
+              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-0.5 font-medium border border-[var(--color-line)] bg-[var(--color-surface)] text-xs"
             >
               <CategoryIcon category={parsedTx.category} size={12} />
               {categories.label(parsedTx.category)}
             </span>
             {parsedAccount && (
-              <span className="inline-flex items-center gap-1 rounded-lg border border-[var(--primary)]/30 bg-[var(--primary-soft)] px-2.5 py-0.5 font-semibold text-[var(--primary-ink)]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--primary)]/30 bg-[var(--primary-soft)] px-2.5 py-0.5 font-semibold text-[var(--primary-ink)]">
                 {t("accounts.fieldLabel")}: {parsedAccount.name}
               </span>
             )}
@@ -556,9 +554,9 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
               transition={{ duration: 0.15 }}
-              className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-1.5 shadow-xl backdrop-blur-md"
+              className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-1.5 shadow-xl backdrop-blur-md"
             >
-              <div className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)] flex items-center justify-between">
+              <div className="px-2.5 py-1 text-xs font-bold text-[var(--color-ink-soft)] flex items-center justify-between">
                 <span>{t("quickBar.autocompleteHint")}</span>
                 <span>{autocompleteList.length} matches</span>
               </div>
@@ -576,7 +574,7 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
                       aria-selected={isHighlighted}
                       onClick={() => handleSelectAutocomplete(item)}
                       onMouseEnter={() => setHighlightedIndex(index)}
-                      className={`flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs transition ${
+                      className={`flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-xs transition ${
                         isHighlighted
                           ? "bg-[var(--primary-soft)] text-[var(--primary-ink)] font-semibold"
                           : "hover:bg-[var(--color-surface-subtle)] text-[var(--color-ink)]"
@@ -623,7 +621,7 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => handleTapPreset(preset)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface)] hover:border-[var(--primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] shadow-xs transition-all cursor-pointer group"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface)] hover:border-[var(--primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition-all cursor-pointer group"
           >
             <PresetIcon icon={preset.icon} category={preset.category} size={14} className="h-6 w-6 group-hover:scale-110 transition-transform" />
             <span className="truncate">{preset.name}</span>
@@ -638,7 +636,7 @@ export const QuickCommandBar: React.FC<QuickCommandBarProps> = ({
           type="button"
           onClick={() => setIsPresetModalOpen(true)}
           title={t("quickBar.managePresets")}
-          className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-dashed border-[var(--color-line)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] transition shadow-xs cursor-pointer"
+          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-dashed border-[var(--color-line)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] transition cursor-pointer"
         >
           <GearSix size={14} weight="bold" />
           <span className="hidden sm:inline">{t("quickBar.managePresets")}</span>

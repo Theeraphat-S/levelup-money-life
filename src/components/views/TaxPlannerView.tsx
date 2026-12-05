@@ -101,7 +101,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
       <BentoCard>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--primary)]/30 bg-[var(--primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--primary-ink)] shadow-xs mb-2">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--primary)]/30 bg-[var(--primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--primary-ink)] mb-2">
               <Calculator size={14} weight="fill" className="text-[var(--primary)]" />
               <span>{t("tax.yearLabel")} {taxProfile.taxYear} (PIT)</span>
             </div>
@@ -117,7 +117,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
             <button
               type="button"
               onClick={syncSalaryFromBudget}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--primary)]/30 bg-[var(--primary-soft)] px-3 py-2 text-xs font-semibold text-[var(--primary-ink)] transition hover:opacity-90 active:scale-[0.98] shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--primary)]/30 bg-[var(--primary-soft)] px-3 py-2 text-xs font-semibold text-[var(--primary-ink)] transition hover:opacity-90 active:scale-[0.98] cursor-pointer"
             >
               <ArrowsClockwise size={14} weight="bold" />
               <span>{t("tax.syncSalary", { salary: thb.format(monthlyIncome) })}</span>
@@ -126,7 +126,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
             <button
               type="button"
               onClick={resetDefaults}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs font-semibold text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs font-semibold text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] cursor-pointer"
             >
               {t("tax.resetDefaults")}
             </button>
@@ -188,7 +188,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
           {result.brackets.map((brk) => (
             <div
               key={brk.bracketIndex}
-              className={`relative overflow-hidden rounded-xl border p-3.5 transition-all ${
+              className={`relative overflow-hidden rounded-md border p-3.5 transition-all ${
                 brk.isCurrentMarginal
                   ? "border-[var(--primary)] bg-[var(--primary-soft)] ring-2 ring-[var(--primary)]/30"
                   : brk.taxableInBracket > 0
@@ -197,7 +197,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]">
+                <span className="text-xs font-bold text-[var(--color-ink-soft)]">
                   {t("tax.brackets.tier", { index: brk.bracketIndex })}
                 </span>
                 <span
@@ -205,7 +205,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                     brk.rate === 0
                       ? "bg-[var(--jade-soft)] text-[var(--jade-ink)]"
                       : brk.isCurrentMarginal
-                      ? "bg-[var(--primary)] text-white"
+                      ? "bg-[var(--primary)] text-[var(--color-primary-contrast)]"
                       : "bg-[var(--color-surface)] text-[var(--color-ink)] border border-[var(--color-line)]"
                   }`}
                 >
@@ -246,7 +246,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
         </h3>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Retirement Group Meter */}
-          <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-3.5">
+          <div className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-3.5">
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className="text-[var(--color-ink)]">{t("tax.meters.retirementCap")}</span>
               <span className="font-mono text-[var(--primary-ink)]">
@@ -258,7 +258,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
             </div>
             <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--color-line)]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#4D8E75] to-[#1C5954]"
+                className="h-full rounded-full bg-[var(--color-primary)]"
                 style={{
                   width: `${Math.min(
                     100,
@@ -272,7 +272,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
           </div>
 
           {/* ThaiESG Fund Meter (Independent 300k Pool) */}
-          <div className="rounded-xl border border-[var(--color-line)] bg-[var(--jade-soft)] p-3.5">
+          <div className="rounded-md border border-[var(--color-line)] bg-[var(--jade-soft)] p-3.5">
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className="inline-flex items-center gap-1 text-[var(--jade-ink)]">
                 <TreeEvergreen size={14} weight="fill" className="text-[var(--jade-ink)]" />
@@ -303,7 +303,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
           </div>
 
           {/* Life + Health Combined Meter */}
-          <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-3.5">
+          <div className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-3.5">
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className="text-[var(--color-ink)]">{t("tax.meters.lifeHealthCap")}</span>
               <span className="font-mono text-[var(--jade-ink)]">
@@ -361,7 +361,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
             {result.advice.map((adv) => (
               <div
                 key={adv.id}
-                className="flex flex-col justify-between rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-4 shadow-xs"
+                className="flex flex-col justify-between rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-4"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -388,7 +388,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                 <button
                   type="button"
                   onClick={() => applyAdvice(adv)}
-                  className="mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 active:scale-[0.98] cursor-pointer"
+                  className="mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-[var(--primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-primary-contrast)] transition hover:opacity-90 active:scale-[0.98] cursor-pointer"
                 >
                   <Sparkle size={13} weight="fill" />
                   <span>{t("tax.advisor.applyButton")} (+฿{thb.format(adv.recommendedAmount)})</span>
@@ -414,9 +414,9 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
               key={tab.id}
               type="button"
               onClick={() => setActiveAccordion(tab.id)}
-              className={`inline-flex items-center gap-1.5 shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                 activeAccordion === tab.id
-                  ? "bg-[#1C5954] text-white dark:bg-[#76AA9D] dark:text-[#071B1A]"
+                  ? "bg-[var(--color-primary)] text-[var(--color-primary-contrast)]"
                   : "text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)]"
               }`}
             >
@@ -435,7 +435,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                 <label className="text-xs font-semibold text-[var(--color-ink)]">
                   {t("tax.inputs.salary40_1")}
                 </label>
-                <div className="mt-1 flex items-center rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
+                <div className="mt-1 flex items-center rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
                   <span className="font-mono text-sm font-bold text-[var(--color-ink-soft)] mr-2">฿</span>
                   <input
                     type="number"
@@ -452,7 +452,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                 <label className="text-xs font-semibold text-[var(--color-ink)]">
                   {t("tax.inputs.bonus40_1")}
                 </label>
-                <div className="mt-1 flex items-center rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
+                <div className="mt-1 flex items-center rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
                   <span className="font-mono text-sm font-bold text-[var(--color-ink-soft)] mr-2">฿</span>
                   <input
                     type="number"
@@ -469,7 +469,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                 <label className="text-xs font-semibold text-[var(--color-ink)]">
                   {t("tax.inputs.freelance40_2")}
                 </label>
-                <div className="mt-1 flex items-center rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
+                <div className="mt-1 flex items-center rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
                   <span className="font-mono text-sm font-bold text-[var(--color-ink-soft)] mr-2">฿</span>
                   <input
                     type="number"
@@ -486,7 +486,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                 <label className="text-xs font-semibold text-[var(--color-ink)]">
                   {t("tax.inputs.withholdingTax")}
                 </label>
-                <div className="mt-1 flex items-center rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
+                <div className="mt-1 flex items-center rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
                   <span className="font-mono text-sm font-bold text-[var(--color-ink-soft)] mr-2">฿</span>
                   <input
                     type="number"
@@ -504,7 +504,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
           {/* Tab 2: Personal & Family */}
           {activeAccordion === "personal" && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="flex items-center gap-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-3.5">
+              <div className="flex items-center gap-3 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-3.5">
                 <input
                   type="checkbox"
                   id="spouseCheckbox"
@@ -527,7 +527,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   max="20"
                   value={taxProfile.allowances.childrenCount || 0}
                   onChange={(e) => updateAllowance("childrenCount", parseInt(e.target.value, 10) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -541,7 +541,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   max="20"
                   value={taxProfile.allowances.children2018OnwardsCount || 0}
                   onChange={(e) => updateAllowance("children2018OnwardsCount", parseInt(e.target.value, 10) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -555,7 +555,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   max="4"
                   value={taxProfile.allowances.parentsCount || 0}
                   onChange={(e) => updateAllowance("parentsCount", parseInt(e.target.value, 10) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -569,7 +569,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   max="10"
                   value={taxProfile.allowances.disabledDependentsCount || 0}
                   onChange={(e) => updateAllowance("disabledDependentsCount", parseInt(e.target.value, 10) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -584,7 +584,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="1000"
                   value={taxProfile.allowances.antenatalAndDeliveryCost || 0}
                   onChange={(e) => updateAllowance("antenatalAndDeliveryCost", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
             </div>
@@ -604,7 +604,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="500"
                   value={taxProfile.allowances.socialSecurity || 0}
                   onChange={(e) => updateAllowance("socialSecurity", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -619,7 +619,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="1000"
                   value={taxProfile.allowances.lifeInsurance || 0}
                   onChange={(e) => updateAllowance("lifeInsurance", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -634,7 +634,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="1000"
                   value={taxProfile.allowances.healthInsurance || 0}
                   onChange={(e) => updateAllowance("healthInsurance", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -649,7 +649,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="1000"
                   value={taxProfile.allowances.parentsHealthInsurance || 0}
                   onChange={(e) => updateAllowance("parentsHealthInsurance", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
             </div>
@@ -658,7 +658,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
           {/* Tab 4: Retirement & ThaiESG */}
           {activeAccordion === "retirement" && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="col-span-full rounded-xl border border-[var(--color-line)] bg-[var(--jade-soft)] p-3">
+              <div className="col-span-full rounded-md border border-[var(--color-line)] bg-[var(--jade-soft)] p-3">
                 <label className="flex items-center gap-1.5 text-xs font-bold text-[var(--jade-ink)]">
                   <Star size={14} weight="fill" />
                   <span>{t("tax.inputs.thaiESG")}</span>
@@ -670,7 +670,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="5000"
                   value={taxProfile.allowances.thaiESG || 0}
                   onChange={(e) => updateAllowance("thaiESG", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -685,7 +685,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="5000"
                   value={taxProfile.allowances.rmf || 0}
                   onChange={(e) => updateAllowance("rmf", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -700,7 +700,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="5000"
                   value={taxProfile.allowances.ssf || 0}
                   onChange={(e) => updateAllowance("ssf", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -715,7 +715,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="5000"
                   value={taxProfile.allowances.pvdOrGpf || 0}
                   onChange={(e) => updateAllowance("pvdOrGpf", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -730,7 +730,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="5000"
                   value={taxProfile.allowances.annuityInsurance || 0}
                   onChange={(e) => updateAllowance("annuityInsurance", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -745,7 +745,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="1000"
                   value={taxProfile.allowances.nsf || 0}
                   onChange={(e) => updateAllowance("nsf", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
             </div>
@@ -765,7 +765,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="1000"
                   value={taxProfile.allowances.homeLoanInterest || 0}
                   onChange={(e) => updateAllowance("homeLoanInterest", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -779,7 +779,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="500"
                   value={taxProfile.allowances.educationAndHospitalDonations || 0}
                   onChange={(e) => updateAllowance("educationAndHospitalDonations", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -793,7 +793,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="500"
                   value={taxProfile.allowances.generalDonations || 0}
                   onChange={(e) => updateAllowance("generalDonations", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
 
@@ -808,7 +808,7 @@ export const TaxPlannerView: React.FC<TaxPlannerViewProps> = ({
                   step="500"
                   value={taxProfile.allowances.politicalPartyDonations || 0}
                   onChange={(e) => updateAllowance("politicalPartyDonations", parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
+                  className="mt-1 w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-sm font-bold text-[var(--color-ink)] outline-none"
                 />
               </div>
             </div>

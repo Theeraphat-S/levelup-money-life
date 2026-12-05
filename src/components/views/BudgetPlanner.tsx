@@ -160,7 +160,7 @@ export const BudgetPlanner: React.FC<BudgetPlannerProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 shadow-xs">
+            <div className="flex items-center gap-2 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2">
               <label className="text-xs font-semibold text-[var(--color-ink-soft)]">
                 {t("plan.incomeLabel")}:
               </label>
@@ -181,7 +181,7 @@ export const BudgetPlanner: React.FC<BudgetPlannerProps> = ({
               <button
                 type="button"
                 onClick={onManageCategories}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition"
               >
                 <Tag size={15} weight="duotone" className="text-[var(--primary)]" />
                 <span>{t("categories.manage")}</span>
@@ -191,7 +191,7 @@ export const BudgetPlanner: React.FC<BudgetPlannerProps> = ({
             <button
               type="button"
               onClick={apply503020}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition"
             >
               <MagicWand size={15} weight="duotone" className="text-[var(--primary)]" />
               <span>{t("plan.preset503020")}</span>
@@ -201,7 +201,7 @@ export const BudgetPlanner: React.FC<BudgetPlannerProps> = ({
               <button
                 type="button"
                 onClick={autoBalance}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] px-3 py-2 text-xs font-semibold hover:opacity-90 transition shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-primary)] text-[var(--color-primary-contrast)] px-3 py-2 text-xs font-semibold hover:opacity-90 transition"
               >
                 <Scales size={15} />
                 <span>{t("plan.autoBalance")}</span>
@@ -298,7 +298,7 @@ export const BudgetPlanner: React.FC<BudgetPlannerProps> = ({
                 </div>
 
                 {/* Progress bar */}
-                <div className="rounded-xl border border-[var(--color-line)] p-3 bg-[var(--color-surface-subtle)]">
+                <div className="rounded-md border border-[var(--color-line)] p-3 bg-[var(--color-surface-subtle)]">
                   <div className="flex items-center justify-between text-xs font-semibold">
                     <span className="text-[var(--color-ink-soft)]">{t("plan.actualSpent")}:</span>
                     <span className={`font-mono font-bold ${isOver ? "text-[var(--rose-ink)]" : "text-[var(--color-ink)]"}`}>
@@ -338,7 +338,7 @@ export const BudgetPlanner: React.FC<BudgetPlannerProps> = ({
                 {/* Category breakdown under bucket */}
                 <div className="pt-2">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]">
+                    <span className="text-xs font-bold text-[var(--color-ink-soft)]">
                       {t("categories.included")}
                     </span>
                     {limitTotal > 0 && (

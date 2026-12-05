@@ -8,6 +8,7 @@ import {
   Calculator,
   Car,
   CheckCircle,
+  Circle,
   Gift,
   GraduationCap,
   House,
@@ -272,7 +273,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
         <div className="flex items-center gap-2.5 flex-wrap">
           <TactileButton
             onClick={() => setIsEmergencyCalcOpen(true)}
-            className="flex items-center gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink)] shadow-xs hover:border-[var(--jade)]/40 hover:bg-[var(--jade-soft)]/20"
+            className="flex items-center gap-2 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--jade)]/40 hover:bg-[var(--jade-soft)]/20"
           >
             <ShieldCheck size={16} className="text-[var(--jade)]" weight="fill" />
             <span>{t("savings.emergencyCalc")}</span>
@@ -280,7 +281,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
 
           <TactileButton
             onClick={openCreateModal}
-            className="flex items-center gap-2 rounded-xl bg-[#1C5954] px-4 py-2 text-xs font-bold text-[#FEFFFC] shadow-sm hover:brightness-110 dark:bg-[#76AA9D] dark:text-[#071B1A]"
+            className="flex items-center gap-2 rounded-md bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-[var(--color-primary-contrast)] hover:brightness-110"
           >
             <Plus size={16} weight="bold" />
             <span>{t("savings.newGoal")}</span>
@@ -295,7 +296,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
             <span className="text-xs font-semibold text-[var(--color-ink-soft)]">
               {t("savings.totalSaved")}
             </span>
-            <div className="grid h-8 w-8 place-items-center rounded-xl bg-[var(--jade-soft)] text-[var(--jade)]">
+            <div className="grid h-8 w-8 place-items-center rounded-md bg-[var(--jade-soft)] text-[var(--jade)]">
               <PiggyBank size={18} weight="fill" />
             </div>
           </div>
@@ -313,7 +314,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
             <span className="text-xs font-semibold text-[var(--color-ink-soft)]">
               {t("savings.activeGoals")}
             </span>
-            <div className="grid h-8 w-8 place-items-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)]">
+            <div className="grid h-8 w-8 place-items-center rounded-md bg-[var(--primary-soft)] text-[var(--primary)]">
               <Target size={18} weight="bold" />
             </div>
           </div>
@@ -332,7 +333,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
             <span className="text-xs font-semibold text-[var(--color-ink-soft)]">
               {t("savings.completedGoals")}
             </span>
-            <div className="grid h-8 w-8 place-items-center rounded-xl bg-[var(--amber-soft)] text-[var(--amber)]">
+            <div className="grid h-8 w-8 place-items-center rounded-md bg-[var(--amber-soft)] text-[var(--amber)]">
               <CheckCircle size={18} weight="fill" />
             </div>
           </div>
@@ -348,7 +349,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
             <span className="text-xs font-semibold text-[var(--color-ink-soft)]">
               {t("savings.requiredPace")}
             </span>
-            <div className="grid h-8 w-8 place-items-center rounded-xl bg-[var(--color-surface-subtle)] text-[var(--color-ink-soft)]">
+            <div className="grid h-8 w-8 place-items-center rounded-md bg-[var(--color-surface-subtle)] text-[var(--color-ink-soft)]">
               <Calculator size={18} weight="bold" />
             </div>
           </div>
@@ -386,7 +387,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div
-                      className="grid h-11 w-11 place-items-center rounded-2xl border text-xl"
+                      className="grid h-11 w-11 place-items-center rounded-lg border text-xl"
                       style={{
                         backgroundColor: goal.color ? `${goal.color}15` : "var(--jade-soft)",
                         borderColor: goal.color ? `${goal.color}30` : "var(--color-line)",
@@ -419,7 +420,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                       onClick={() => openEditModal(goal)}
                       title={t("savings.edit")}
                       aria-label={t("savings.edit")}
-                      className="p-1.5 rounded-lg text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] active:scale-[0.98] transition"
+                      className="p-1.5 rounded-md text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] active:scale-[0.98] transition"
                     >
                       <PencilSimple size={15} />
                     </button>
@@ -432,7 +433,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                       }}
                       title={t("savings.delete")}
                       aria-label={t("savings.delete")}
-                      className="p-1.5 rounded-lg text-[var(--color-ink-faint)] hover:bg-[var(--rose-soft)] hover:text-[var(--rose)] active:scale-[0.98] transition"
+                      className="p-1.5 rounded-md text-[var(--color-ink-faint)] hover:bg-[var(--rose-soft)] hover:text-[var(--rose)] active:scale-[0.98] transition"
                     >
                       <Trash size={15} />
                     </button>
@@ -456,7 +457,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                   {/* Multi-milestone Progress Bar */}
                   <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[var(--color-line-subtle)] border border-[var(--color-line)]/40">
                     <motion.div
-                      className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#1C5954] to-[#4D8E75] dark:from-[#76AA9D] dark:to-[#8BB999]"
+                      className="h-full w-full origin-left rounded-full bg-[var(--color-jade)]"
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: Math.min(pace.progressPercent, 100) / 100 }}
                       transition={
@@ -480,7 +481,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                               : "text-[var(--color-ink-faint)]"
                           }`}
                         >
-                          {isReached ? "✓" : "○"} {m}%
+                          {isReached ? <CheckCircle size={12} weight="fill" aria-hidden /> : <Circle size={12} aria-hidden />} {m}%
                         </span>
                       );
                     })}
@@ -488,7 +489,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                 </div>
 
                 {/* Smart Pace Information */}
-                <div className="mt-4 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)]/70 p-3 text-xs">
+                <div className="mt-4 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)]/70 p-3 text-xs">
                   {pace.status === "completed" ? (
                     <div className="flex items-center gap-2 text-[var(--jade-ink)] font-semibold">
                       <Sparkle size={16} weight="fill" className="text-[var(--amber)]" />
@@ -539,7 +540,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     setDepositModalGoal(goal);
                     setDepositAmount(1000);
                   }}
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-[var(--jade-soft)] border border-[var(--jade)]/30 px-3 py-2 text-xs font-bold text-[var(--jade-ink)] shadow-xs hover:bg-[var(--jade-soft)]/80"
+                  className="flex-1 flex items-center justify-center gap-1.5 rounded-md bg-[var(--jade-soft)] border border-[var(--jade)]/30 px-3 py-2 text-xs font-bold text-[var(--jade-ink)] hover:bg-[var(--jade-soft)]/80"
                 >
                   <ArrowDown size={14} weight="bold" />
                   <span>{t("savings.deposit")}</span>
@@ -554,7 +555,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     setWithdrawAmount(Math.min(1000, goal.currentAmount));
                   }}
                   disabled={goal.currentAmount <= 0}
-                  className="flex items-center justify-center gap-1 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-ink-soft)] shadow-xs hover:bg-[var(--color-surface-subtle)] disabled:opacity-40"
+                  className="flex items-center justify-center gap-1 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] disabled:opacity-40"
                 >
                   <ArrowUp size={14} weight="bold" />
                   <span>{t("savings.withdraw")}</span>
@@ -568,14 +569,13 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
       {/* DEPOSIT MODAL */}
       <AnimatePresence>
         {depositModalGoal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#10162B]/40 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-diffuse)] overflow-hidden"
+              className="relative w-full max-w-md rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-diffuse)] overflow-hidden"
             >
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10" />
               <div className="flex items-center justify-between pb-3 border-b border-[var(--color-line)]">
                 <h3 className="text-base font-bold text-[var(--color-ink)] flex items-center gap-2">
                   <ArrowDown size={18} className="text-[var(--jade)]" weight="bold" />
@@ -585,7 +585,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                   type="button"
                   onClick={() => setDepositModalGoal(null)}
                   aria-label={t("common.close")}
-                  className="rounded-lg p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] active:scale-[0.98] transition"
+                  className="rounded-md p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] active:scale-[0.98] transition"
                 >
                   <X size={18} />
                 </button>
@@ -601,7 +601,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     min={1}
                     value={depositAmount}
                     onChange={(e) => setDepositAmount(Number(e.target.value))}
-                    className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2.5 font-mono text-base font-bold text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--jade)]/40"
+                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2.5 font-mono text-base font-bold text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--jade)]/40"
                   />
                   {/* Quick Chips */}
                   <div className="flex gap-2 mt-2 flex-wrap">
@@ -610,7 +610,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                         key={chip}
                         type="button"
                         onClick={() => setDepositAmount(chip)}
-                        className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-2.5 py-1 font-mono text-xs text-[var(--color-ink-soft)] hover:bg-[var(--jade-soft)] hover:text-[var(--jade-ink)] active:scale-[0.98] transition"
+                        className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-2.5 py-1 font-mono text-xs text-[var(--color-ink-soft)] hover:bg-[var(--jade-soft)] hover:text-[var(--jade-ink)] active:scale-[0.98] transition"
                       >
                         +฿{thb.format(chip)}
                       </button>
@@ -627,11 +627,11 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     value={depositNote}
                     onChange={(e) => setDepositNote(e.target.value)}
                     placeholder={t("savings.notePlaceholderDeposit")}
-                    className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--jade)]/40"
+                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--jade)]/40"
                   />
                 </div>
 
-                <div className="rounded-xl border border-[var(--jade)]/20 bg-[var(--jade-soft)]/30 p-3 text-xs text-[var(--jade-ink)] flex items-center justify-between">
+                <div className="rounded-md bg-[var(--amber-soft)] p-3 text-xs text-[var(--amber-ink)] flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <Sparkle size={16} weight="fill" />
                     <span>{t("savings.rewardXpLabel")}</span>
@@ -648,14 +648,14 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
               <div className="mt-6 flex items-center justify-end gap-2.5">
                 <TactileButton
                   onClick={() => setDepositModalGoal(null)}
-                  className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
+                  className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
                 >
                   {t("savings.cancel")}
                 </TactileButton>
                 <TactileButton
                   onClick={handleSubmitDeposit}
                   disabled={depositAmount <= 0}
-                  className="rounded-xl bg-[#1C5954] px-4 py-2 text-xs font-bold text-[#FEFFFC] shadow-sm hover:brightness-110 dark:bg-[#76AA9D] dark:text-[#071B1A]"
+                  className="rounded-md bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-[var(--color-primary-contrast)] hover:brightness-110"
                 >
                   {t("savings.confirmDeposit", { xp: XP_PER_SAVINGS_DEPOSIT })}
                 </TactileButton>
@@ -668,14 +668,13 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
       {/* WITHDRAW MODAL */}
       <AnimatePresence>
         {withdrawModalGoal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#10162B]/40 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-diffuse)] overflow-hidden"
+              className="relative w-full max-w-md rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-diffuse)] overflow-hidden"
             >
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10" />
               <div className="flex items-center justify-between pb-3 border-b border-[var(--color-line)]">
                 <h3 className="text-base font-bold text-[var(--color-ink)] flex items-center gap-2">
                   <ArrowUp size={18} className="text-[var(--amber)]" weight="bold" />
@@ -685,7 +684,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                   type="button"
                   onClick={() => setWithdrawModalGoal(null)}
                   aria-label={t("common.close")}
-                  className="rounded-lg p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] active:scale-[0.98] transition"
+                  className="rounded-md p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] active:scale-[0.98] transition"
                 >
                   <X size={18} />
                 </button>
@@ -707,7 +706,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     max={withdrawModalGoal.currentAmount}
                     value={withdrawAmount}
                     onChange={(e) => setWithdrawAmount(Number(e.target.value))}
-                    className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2.5 font-mono text-base font-bold text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)]/40"
+                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2.5 font-mono text-base font-bold text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)]/40"
                   />
                 </div>
 
@@ -720,7 +719,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     value={withdrawNote}
                     onChange={(e) => setWithdrawNote(e.target.value)}
                     placeholder={t("savings.notePlaceholderWithdraw")}
-                    className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
+                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
                   />
                 </div>
               </div>
@@ -728,14 +727,14 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
               <div className="mt-6 flex items-center justify-end gap-2.5">
                 <TactileButton
                   onClick={() => setWithdrawModalGoal(null)}
-                  className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
+                  className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
                 >
                   {t("savings.cancel")}
                 </TactileButton>
                 <TactileButton
                   onClick={handleSubmitWithdraw}
                   disabled={withdrawAmount <= 0 || withdrawAmount > withdrawModalGoal.currentAmount}
-                  className="rounded-xl bg-[var(--amber-ink)] px-4 py-2 text-xs font-bold text-[#FEFFFC] shadow-sm hover:brightness-110"
+                  className="rounded-md bg-[var(--amber-ink)] px-4 py-2 text-xs font-bold text-[var(--color-primary-contrast)] hover:brightness-110"
                 >
                   {t("savings.confirmWithdraw")}
                 </TactileButton>
@@ -748,14 +747,13 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
       {/* GOAL CREATE / EDIT MODAL */}
       <AnimatePresence>
         {isGoalModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#10162B]/40 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-diffuse)] overflow-hidden"
+              className="relative w-full max-w-md rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-diffuse)] overflow-hidden"
             >
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10" />
               <div className="flex items-center justify-between pb-3 border-b border-[var(--color-line)]">
                 <h3 className="text-base font-bold text-[var(--color-ink)]">
                   {editingGoal ? t("savings.editModalTitle") : t("savings.createModalTitle")}
@@ -764,7 +762,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                   type="button"
                   onClick={() => setIsGoalModalOpen(false)}
                   aria-label={t("common.close")}
-                  className="rounded-lg p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] active:scale-[0.98] transition"
+                  className="rounded-md p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] active:scale-[0.98] transition"
                 >
                   <X size={18} />
                 </button>
@@ -781,7 +779,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     value={formTitle}
                     onChange={(e) => setFormTitle(e.target.value)}
                     placeholder={t("savings.goalTitlePlaceholder")}
-                    className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--jade)]/40"
+                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--jade)]/40"
                   />
                 </div>
 
@@ -793,7 +791,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     <select
                       value={formCategory}
                       onChange={(e) => setFormCategory(e.target.value as SavingsGoalCategory)}
-                      className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
+                      className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
                     >
                       <option value="emergency">{t("savings.categories.emergency")}</option>
                       <option value="purchase">{t("savings.categories.purchase")}</option>
@@ -810,7 +808,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     <select
                       value={formIcon}
                       onChange={(e) => setFormIcon(e.target.value)}
-                      className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
+                      className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
                     >
                       {SAVINGS_GOAL_ICON_KEYS.map((key) => (
                         <option key={key} value={key}>{t(`savings.icons.${key}`)}</option>
@@ -829,7 +827,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     required
                     value={formTargetAmount}
                     onChange={(e) => setFormTargetAmount(Number(e.target.value))}
-                    className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 font-mono text-sm font-bold text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--jade)]/40"
+                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 font-mono text-sm font-bold text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--jade)]/40"
                   />
                 </div>
 
@@ -841,7 +839,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     type="date"
                     value={formTargetDate}
                     onChange={(e) => setFormTargetDate(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
+                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
                   />
                 </div>
 
@@ -855,7 +853,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                       value={formAccountId}
                       onChange={(e) => setFormAccountId(e.target.value)}
                       aria-describedby="goal-account-hint"
-                      className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
+                      className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
                     >
                       <option value="">{t("savings.accountNone")}</option>
                       {activeAccounts.filter((a) => a.type !== "credit").map((a) => (
@@ -870,13 +868,13 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                   <TactileButton
                     type="button"
                     onClick={() => setIsGoalModalOpen(false)}
-                    className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
+                    className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
                   >
                     {t("savings.cancel")}
                   </TactileButton>
                   <TactileButton
                     type="submit"
-                    className="rounded-xl bg-[#1C5954] px-4 py-2 text-xs font-bold text-[#FEFFFC] shadow-sm hover:brightness-110 dark:bg-[#76AA9D] dark:text-[#071B1A]"
+                    className="rounded-md bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-[var(--color-primary-contrast)] hover:brightness-110"
                   >
                     {t("savings.save")}
                   </TactileButton>
@@ -890,14 +888,13 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
       {/* EMERGENCY FUND CALCULATOR MODAL */}
       <AnimatePresence>
         {isEmergencyCalcOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#10162B]/40 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-diffuse)] overflow-hidden"
+              className="relative w-full max-w-md rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-diffuse)] overflow-hidden"
             >
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10" />
               <div className="flex items-center justify-between pb-3 border-b border-[var(--color-line)]">
                 <h3 className="text-base font-bold text-[var(--color-ink)] flex items-center gap-2">
                   <ShieldCheck size={20} className="text-[var(--jade)]" weight="fill" />
@@ -907,7 +904,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                   type="button"
                   onClick={() => setIsEmergencyCalcOpen(false)}
                   aria-label={t("common.close")}
-                  className="rounded-lg p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] active:scale-[0.98] transition"
+                  className="rounded-md p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] active:scale-[0.98] transition"
                 >
                   <X size={18} />
                 </button>
@@ -918,7 +915,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                   {t("savings.emergencyModal.desc")}
                 </p>
 
-                <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-3 flex items-center justify-between">
+                <div className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-3 flex items-center justify-between">
                   <span className="text-xs text-[var(--color-ink-soft)]">
                     {t("savings.emergencyModal.monthlySpending")}:
                   </span>
@@ -935,7 +932,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setEmergencyMonths(3)}
-                      className={`p-3 rounded-xl border text-left active:scale-[0.98] transition ${
+                      className={`p-3 rounded-md border text-left active:scale-[0.98] transition ${
                         emergencyMonths === 3
                           ? "border-[var(--jade)] bg-[var(--jade-soft)] text-[var(--jade-ink)]"
                           : "border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-soft)]"
@@ -950,7 +947,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setEmergencyMonths(6)}
-                      className={`p-3 rounded-xl border text-left active:scale-[0.98] transition ${
+                      className={`p-3 rounded-md border text-left active:scale-[0.98] transition ${
                         emergencyMonths === 6
                           ? "border-[var(--jade)] bg-[var(--jade-soft)] text-[var(--jade-ink)]"
                           : "border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-soft)]"
@@ -964,7 +961,7 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[var(--jade)]/30 bg-[var(--jade-soft)]/30 p-4">
+                <div className="rounded-md border border-[var(--jade)]/30 bg-[var(--jade-soft)]/30 p-4">
                   <span className="text-xs font-semibold text-[var(--jade-ink)] block">
                     {t("savings.emergencyModal.recommendedTarget")}:
                   </span>
@@ -977,13 +974,13 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
               <div className="mt-6 flex items-center justify-end gap-2.5">
                 <TactileButton
                   onClick={() => setIsEmergencyCalcOpen(false)}
-                  className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
+                  className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
                 >
                   {t("savings.cancel")}
                 </TactileButton>
                 <TactileButton
                   onClick={handleApplyEmergencyFund}
-                  className="rounded-xl bg-[#1C5954] px-4 py-2 text-xs font-bold text-[#FEFFFC] shadow-sm hover:brightness-110 dark:bg-[#76AA9D] dark:text-[#071B1A]"
+                  className="rounded-md bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-[var(--color-primary-contrast)] hover:brightness-110"
                 >
                   {t("savings.emergencyModal.applyButton")}
                 </TactileButton>

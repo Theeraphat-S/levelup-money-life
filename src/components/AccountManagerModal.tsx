@@ -80,7 +80,7 @@ function parseDay(value: string): number | undefined | null {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--primary)] shadow-xs";
+  "w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--primary)]";
 const labelClass = "block text-xs font-semibold text-[var(--color-ink-soft)] mb-1";
 
 export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
@@ -264,7 +264,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#10162B]/40 backdrop-blur-xs"
           />
 
           <motion.div
@@ -277,9 +277,8 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={SPRING.overlay}
-            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl z-10 max-h-[90dvh] flex flex-col"
+            className="relative w-full max-w-2xl overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl z-10 max-h-[90dvh] flex flex-col"
           >
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10" />
 
             <div className="flex items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-6 py-4">
               <div>
@@ -292,7 +291,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label={t("ux.close")}
-                className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]"
+                className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]"
               >
                 <X size={18} />
               </button>
@@ -300,7 +299,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
 
             <div className="p-6 overflow-y-auto space-y-6 flex-1">
               {/* Net worth */}
-              <section className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-4 py-3">
+              <section className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-4 py-3">
                 <div className="text-xs font-semibold text-[var(--color-ink-soft)]">{t("accounts.netWorth")}</div>
                 <div
                   className={`font-mono text-2xl font-bold tabular-nums ${netWorth < 0 ? "text-[var(--rose-ink)]" : "text-[var(--color-ink)]"}`}
@@ -314,7 +313,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
               {/* Account list */}
               <section>
                 <div className="flex items-center justify-between mb-3 gap-2">
-                  <h3 className="text-xs font-bold text-[var(--color-ink)] uppercase tracking-wider">
+                  <h3 className="text-xs font-bold text-[var(--color-ink)]">
                     {t("accounts.title")} ({activeAccounts.length})
                   </h3>
                   <div className="flex items-center gap-2">
@@ -331,7 +330,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                     <button
                       type="button"
                       onClick={() => { setFormError(""); setCheckId(null); setDraft({ ...EMPTY_DRAFT }); }}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)] text-[var(--primary-contrast)] px-2.5 py-1 text-xs font-semibold shadow-xs hover:opacity-90 transition"
+                      className="inline-flex items-center gap-1 rounded-md bg-[var(--primary)] text-[var(--primary-contrast)] px-2.5 py-1 text-xs font-semibold hover:opacity-90 transition"
                     >
                       <Plus size={14} weight="bold" />
                       <span>{t("accounts.add")}</span>
@@ -349,14 +348,14 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                     return (
                       <li
                         key={account.id}
-                        className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${
+                        className={`flex items-center justify-between gap-3 rounded-md border p-3 ${
                           draft?.id === account.id
                             ? "border-[var(--primary)] bg-[var(--primary-soft)]"
                             : "border-[var(--color-line)] bg-[var(--color-surface-subtle)]"
                         } ${account.archived ? "opacity-60" : ""}`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-surface)] border border-[var(--color-line)] text-[var(--primary)]">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--color-surface)] border border-[var(--color-line)] text-[var(--primary)]">
                             <Icon size={18} weight="duotone" />
                           </span>
                           <div className="min-w-0">
@@ -401,7 +400,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                                 onClick={() => { setDraft(null); setCheckId(account.id); }}
                                 title={t("accounts.check")}
                                 aria-label={`${t("accounts.check")}: ${account.name}`}
-                                className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition"
+                                className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition"
                               >
                                 <Scales size={15} />
                               </button>
@@ -412,7 +411,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                                 onClick={() => onSetDefault(account.id)}
                                 title={t("accounts.makeDefault")}
                                 aria-label={`${t("accounts.makeDefault")}: ${account.name}`}
-                                className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition"
+                                className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition"
                               >
                                 <Star size={15} />
                               </button>
@@ -423,7 +422,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                                 onClick={() => startEdit(account)}
                                 title={t("accounts.edit")}
                                 aria-label={`${t("accounts.edit")}: ${account.name}`}
-                                className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition"
+                                className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition"
                               >
                                 <PencilSimple size={15} />
                               </button>
@@ -434,7 +433,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                                 onClick={() => onSetArchived(account.id, false)}
                                 title={t("accounts.unarchive")}
                                 aria-label={`${t("accounts.unarchive")}: ${account.name}`}
-                                className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition"
+                                className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition"
                               >
                                 <ArrowCounterClockwise size={15} />
                               </button>
@@ -444,7 +443,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                                 onClick={() => handleRemove(account)}
                                 title={referenced ? `${t("accounts.archive")} — ${t("accounts.archiveHint")}` : t("accounts.delete")}
                                 aria-label={`${referenced ? t("accounts.archive") : t("accounts.delete")}: ${account.name}`}
-                                className="rounded-lg p-1.5 text-[var(--rose-ink)] hover:bg-[var(--rose-soft)] transition"
+                                className="rounded-md p-1.5 text-[var(--rose-ink)] hover:bg-[var(--rose-soft)] transition"
                               >
                                 {referenced ? <Archive size={15} /> : <Trash size={15} />}
                               </button>
@@ -476,10 +475,10 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
               {draft && (
                 <form
                   onSubmit={handleSaveAccount}
-                  className="rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary-soft)]/20 p-4 space-y-4"
+                  className="rounded-lg border border-[var(--primary)]/30 bg-[var(--primary-soft)]/20 p-4 space-y-4"
                 >
                   <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-2.5">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--primary-ink)]">
+                    <h3 className="text-xs font-bold text-[var(--primary-ink)]">
                       {draft.id ? t("accounts.editTitle") : t("accounts.add")}
                     </h3>
                     <button
@@ -503,7 +502,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                             type="button"
                             aria-pressed={selected}
                             onClick={() => setDraft({ ...draft, type })}
-                            className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-semibold transition ${
+                            className={`flex items-center justify-center gap-1.5 rounded-md border px-2 py-2 text-xs font-semibold transition ${
                               selected
                                 ? "border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary-ink)]"
                                 : "border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]"
@@ -551,7 +550,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
 
                   <div>
                     <label htmlFor="account-alias" className={labelClass}>{t("accounts.alias")}</label>
-                    <div className="flex items-center rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 shadow-xs focus-within:border-[var(--primary)] sm:max-w-[50%]">
+                    <div className="flex items-center rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 focus-within:border-[var(--primary)] sm:max-w-[50%]">
                       <span className="font-mono text-sm text-[var(--color-ink-soft)]" aria-hidden>@</span>
                       <input
                         id="account-alias"
@@ -604,7 +603,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                   <div className="flex justify-end">
                     <button
                       type="submit"
-                      className="rounded-xl bg-[var(--primary)] text-[var(--primary-contrast)] px-4 py-2 text-xs font-semibold shadow-xs hover:opacity-90 transition"
+                      className="rounded-md bg-[var(--primary)] text-[var(--primary-contrast)] px-4 py-2 text-xs font-semibold hover:opacity-90 transition"
                     >
                       {t("accounts.save")}
                     </button>
@@ -616,10 +615,10 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
               {activeAccounts.length >= 2 && (
                 <section className="space-y-3">
                   <div>
-                    <h3 className="text-xs font-bold text-[var(--color-ink)] uppercase tracking-wider">{t("accounts.transferTitle")}</h3>
+                    <h3 className="text-xs font-bold text-[var(--color-ink)]">{t("accounts.transferTitle")}</h3>
                     <p className="text-xs text-[var(--color-ink-soft)] mt-0.5">{t("accounts.transferHint")}</p>
                   </div>
-                  <form onSubmit={handleTransfer} className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-4 space-y-3">
+                  <form onSubmit={handleTransfer} className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-4 space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-end gap-2">
                       <div>
                         <span className={labelClass}>{t("accounts.from")}</span>
@@ -665,7 +664,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                     <div className="flex justify-end">
                       <button
                         type="submit"
-                        className="rounded-xl bg-[var(--primary)] text-[var(--primary-contrast)] px-4 py-2 text-xs font-semibold shadow-xs hover:opacity-90 transition"
+                        className="rounded-md bg-[var(--primary)] text-[var(--primary-contrast)] px-4 py-2 text-xs font-semibold hover:opacity-90 transition"
                       >
                         {t("accounts.recordTransfer")}
                       </button>
@@ -677,7 +676,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                     {recentTransfers.length === 0 ? (
                       <p className="text-xs text-[var(--color-ink-soft)]">{t("accounts.noTransfers")}</p>
                     ) : (
-                      <ul className="divide-y divide-[var(--color-line)] rounded-xl border border-[var(--color-line)]">
+                      <ul className="divide-y divide-[var(--color-line)] rounded-md border border-[var(--color-line)]">
                         {recentTransfers.map((transfer) => (
                           <li key={transfer.id} className="flex items-center justify-between gap-3 px-3 py-2 text-xs">
                             <div className="min-w-0">
@@ -697,7 +696,7 @@ export const AccountManagerModal: React.FC<AccountManagerModalProps> = ({
                                 onClick={() => onDeleteTransfer(transfer.id)}
                                 aria-label={t("accounts.deleteTransfer")}
                                 title={t("accounts.deleteTransfer")}
-                                className="rounded-lg p-1 text-[var(--rose-ink)] hover:bg-[var(--rose-soft)] transition"
+                                className="rounded-md p-1 text-[var(--rose-ink)] hover:bg-[var(--rose-soft)] transition"
                               >
                                 <Trash size={14} />
                               </button>

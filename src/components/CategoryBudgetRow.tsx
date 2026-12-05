@@ -51,7 +51,7 @@ export const CategoryBudgetRow: React.FC<CategoryBudgetRowProps> = ({ categoryId
   };
 
   return (
-    <div className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-2 py-1.5 text-xs">
+    <div className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-2 py-1.5 text-xs">
       <div className="flex items-center justify-between gap-2">
         <span className="flex min-w-0 items-center gap-1.5">
           <CategoryIcon category={categoryId} />

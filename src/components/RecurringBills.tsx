@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, CalendarDots, CheckCircle, CreditCard, PencilSimple, Plus, Receipt, Trash, X } from "./icons";
+import { CalendarDots, CheckCircle, CreditCard, PencilSimple, Plus, Receipt, Trash, X } from "./icons";
 import { useTranslation } from "react-i18next";
 import { useCategories } from "../hooks/useCategories";
 import { useDialogFocus } from "../hooks/useDialogFocus";
@@ -231,13 +231,13 @@ export const RecurringBillsManager: React.FC<RecurringBillsProps> = ({
           </h2>
           <p className="mt-1 text-xs text-[var(--color-ink-soft)]">{t("bills.subtitle")}</p>
         </div>
-        <button type="button" onClick={openNewBill} className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C5954] px-3 py-2 text-xs font-bold text-[#FEFFFC] shadow-xs transition hover:opacity-90 active:scale-[0.98] dark:bg-[#76AA9D] dark:text-[#071B1A]">
+        <button type="button" onClick={openNewBill} className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-primary)] px-3 py-2 text-xs font-bold text-[var(--color-primary-contrast)] transition hover:opacity-90 active:scale-[0.98]">
           <Plus size={15} weight="bold" /> {t("bills.add")}
         </button>
       </div>
 
       {bills.filter((bill) => bill.active).length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--color-line)] p-6 text-center text-sm text-[var(--color-ink-soft)]">
+        <div className="rounded-lg border border-dashed border-[var(--color-line)] p-6 text-center text-sm text-[var(--color-ink-soft)]">
           <Receipt size={48} className="mx-auto mb-2 opacity-60" />
           {t("bills.empty")}
         </div>
@@ -246,7 +246,7 @@ export const RecurringBillsManager: React.FC<RecurringBillsProps> = ({
           {bills.filter((bill) => bill.active).map((bill) => {
             const nextOccurrence = occurrences.find((occurrence) => occurrence.bill.id === bill.id);
             return (
-              <article key={bill.id} className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-3.5 sm:flex sm:items-center sm:justify-between sm:gap-3">
+              <article key={bill.id} className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-3.5 sm:flex sm:items-center sm:justify-between sm:gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="truncate text-sm font-bold text-[var(--color-ink)]">{bill.name}</h3>
@@ -262,9 +262,9 @@ export const RecurringBillsManager: React.FC<RecurringBillsProps> = ({
                 <div className="mt-3 flex items-center justify-between gap-3 sm:mt-0 sm:justify-end">
                   <span className="whitespace-nowrap font-mono text-sm font-bold text-[var(--color-ink)]">฿{thb.format(bill.amount)}</span>
                   <div className="flex items-center gap-1">
-                    {nextOccurrence && <button type="button" onClick={() => openPayment(nextOccurrence)} className="inline-flex items-center gap-1 rounded-xl border border-[var(--jade)]/40 bg-[var(--jade-soft)] px-2.5 py-1.5 text-xs font-bold text-[var(--jade-ink)] transition hover:opacity-80 active:scale-[0.98]"><CheckCircle size={14} weight="fill" />{t("bills.markPaid")}</button>}
-                    <button type="button" aria-label={t("bills.edit", { name: bill.name })} onClick={() => openEditBill(bill)} className="rounded-lg p-2 text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] active:scale-[0.98]"><PencilSimple size={15} /></button>
-                    <button type="button" aria-label={t("bills.delete", { name: bill.name })} onClick={() => removeBill(bill)} className="rounded-lg p-2 text-[var(--color-ink-soft)] transition hover:bg-[var(--rose-soft)] hover:text-[var(--rose-ink)] active:scale-[0.98]"><Trash size={15} /></button>
+                    {nextOccurrence && <button type="button" onClick={() => openPayment(nextOccurrence)} className="inline-flex items-center gap-1 rounded-md border border-[var(--jade)]/40 bg-[var(--jade-soft)] px-2.5 py-1.5 text-xs font-bold text-[var(--jade-ink)] transition hover:opacity-80 active:scale-[0.98]"><CheckCircle size={14} weight="fill" />{t("bills.markPaid")}</button>}
+                    <button type="button" aria-label={t("bills.edit", { name: bill.name })} onClick={() => openEditBill(bill)} className="rounded-md p-2 text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] active:scale-[0.98]"><PencilSimple size={15} /></button>
+                    <button type="button" aria-label={t("bills.delete", { name: bill.name })} onClick={() => removeBill(bill)} className="rounded-md p-2 text-[var(--color-ink-soft)] transition hover:bg-[var(--rose-soft)] hover:text-[var(--rose-ink)] active:scale-[0.98]"><Trash size={15} /></button>
                   </div>
                 </div>
               </article>
@@ -275,12 +275,12 @@ export const RecurringBillsManager: React.FC<RecurringBillsProps> = ({
 
       {cardBills.length > 0 && (
         <div className="space-y-2">
-          <h3 className="flex items-center gap-1.5 pt-2 text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]">
+          <h3 className="flex items-center gap-1.5 pt-2 text-xs font-bold text-[var(--color-ink-soft)]">
             <CreditCard size={15} weight="duotone" className="text-[var(--primary)]" />
             {t("bills.cardSection")}
           </h3>
           {cardBills.map((cardBill) => (
-            <article key={`${cardBill.account.id}-${cardBill.dueDate}`} className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-3.5 sm:flex sm:items-center sm:justify-between sm:gap-3">
+            <article key={`${cardBill.account.id}-${cardBill.dueDate}`} className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-3.5 sm:flex sm:items-center sm:justify-between sm:gap-3">
               <div className="min-w-0">
                 <h4 className="truncate text-sm font-bold text-[var(--color-ink)]">{t("bills.cardBillName", { name: cardBill.account.name })}</h4>
                 <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
@@ -294,7 +294,7 @@ export const RecurringBillsManager: React.FC<RecurringBillsProps> = ({
               <div className="mt-3 flex items-center justify-between gap-3 sm:mt-0 sm:justify-end">
                 <span className="whitespace-nowrap font-mono text-sm font-bold text-[var(--color-ink)]">฿{thb.format(cardBill.remaining)}</span>
                 {cardBill.remaining > 0 && onPayCard && (
-                  <button type="button" onClick={() => openCardPayment(cardBill)} className="inline-flex items-center gap-1 rounded-xl border border-[var(--jade)]/40 bg-[var(--jade-soft)] px-2.5 py-1.5 text-xs font-bold text-[var(--jade-ink)] transition hover:opacity-80 active:scale-[0.98]">
+                  <button type="button" onClick={() => openCardPayment(cardBill)} className="inline-flex items-center gap-1 rounded-md border border-[var(--jade)]/40 bg-[var(--jade-soft)] px-2.5 py-1.5 text-xs font-bold text-[var(--jade-ink)] transition hover:opacity-80 active:scale-[0.98]">
                     <CheckCircle size={14} weight="fill" />{t("bills.payCard")}
                   </button>
                 )}
@@ -306,56 +306,56 @@ export const RecurringBillsManager: React.FC<RecurringBillsProps> = ({
 
       {dialog && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onKeyDown={(event) => { if (event.key === "Escape" && !saving) setDialog(null); }}>
-          <button type="button" aria-label={t("ux.close")} onClick={() => setDialog(null)} className="fixed inset-0 cursor-default bg-black/40 backdrop-blur-xs" />
-          <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="bill-dialog-title" tabIndex={-1} className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl">
+          <button type="button" aria-label={t("ux.close")} onClick={() => setDialog(null)} className="fixed inset-0 cursor-default bg-[#10162B]/40 backdrop-blur-xs" />
+          <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="bill-dialog-title" tabIndex={-1} className="relative z-10 w-full max-w-lg overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-5 py-4">
               <h2 id="bill-dialog-title" className="text-base font-bold text-[var(--color-ink)]">
                 {formDialog
                   ? (dialog.bill ? t("bills.editTitle") : t("bills.addTitle"))
                   : t("bills.paymentTitle", { name: paymentDialog ? dialog.occurrence.bill.name : cardDialog ? t("bills.cardBillName", { name: dialog.cardBill.account.name }) : "" })}
               </h2>
-              <button type="button" aria-label={t("ux.close")} onClick={() => setDialog(null)} className="rounded-lg p-1.5 text-[var(--color-ink-soft)] transition hover:bg-[var(--color-line-subtle)] active:scale-[0.98]"><X size={18} /></button>
+              <button type="button" aria-label={t("ux.close")} onClick={() => setDialog(null)} className="rounded-md p-1.5 text-[var(--color-ink-soft)] transition hover:bg-[var(--color-line-subtle)] active:scale-[0.98]"><X size={18} /></button>
             </div>
             {formDialog ? (
               <form onSubmit={saveBill} className="space-y-4 p-5">
-                <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.name")}</span><input autoFocus required maxLength={80} value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]" /></label>
+                <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.name")}</span><input autoFocus required maxLength={80} value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]" /></label>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.amount")}</span><input required type="number" min="0.01" step="0.01" value={form.amount} onChange={(event) => setForm({ ...form, amount: event.target.value })} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 font-mono text-sm text-[var(--color-ink)]" /></label>
-                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("quickAdd.categoryLabel")}</span><select value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value as BillForm["category"] })} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]">{categories.expenseIds({ excludeSavings: true, keep: form.category }).map((category) => <option key={category} value={category}>{categories.label(category)}</option>)}</select></label>
+                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.amount")}</span><input required type="number" min="0.01" step="0.01" value={form.amount} onChange={(event) => setForm({ ...form, amount: event.target.value })} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 font-mono text-sm text-[var(--color-ink)]" /></label>
+                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("quickAdd.categoryLabel")}</span><select value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value as BillForm["category"] })} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]">{categories.expenseIds({ excludeSavings: true, keep: form.category }).map((category) => <option key={category} value={category}>{categories.label(category)}</option>)}</select></label>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.frequency")}</span><select value={form.recurrence} onChange={(event) => setForm({ ...form, recurrence: event.target.value as BillForm["recurrence"] })} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]"><option value="monthly">{t("bills.monthly")}</option><option value="yearly">{t("bills.yearly")}</option></select></label>
-                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.dueDay")}</span><input required type="number" min="1" max="31" value={form.dueDay} onChange={(event) => setForm({ ...form, dueDay: event.target.value })} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]" /></label>
+                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.frequency")}</span><select value={form.recurrence} onChange={(event) => setForm({ ...form, recurrence: event.target.value as BillForm["recurrence"] })} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]"><option value="monthly">{t("bills.monthly")}</option><option value="yearly">{t("bills.yearly")}</option></select></label>
+                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.dueDay")}</span><input required type="number" min="1" max="31" value={form.dueDay} onChange={(event) => setForm({ ...form, dueDay: event.target.value })} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]" /></label>
                 </div>
-                {form.recurrence === "yearly" && <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.dueMonth")}</span><select value={form.dueMonth} onChange={(event) => setForm({ ...form, dueMonth: event.target.value })} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]">{Array.from({ length: 12 }, (_, index) => index + 1).map((month) => <option key={month} value={month}>{t(`calendar.months.${month - 1}`)}</option>)}</select></label>}
+                {form.recurrence === "yearly" && <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.dueMonth")}</span><select value={form.dueMonth} onChange={(event) => setForm({ ...form, dueMonth: event.target.value })} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]">{Array.from({ length: 12 }, (_, index) => index + 1).map((month) => <option key={month} value={month}>{t(`calendar.months.${month - 1}`)}</option>)}</select></label>}
                 <label className="flex items-start gap-2 text-xs text-[var(--color-ink-soft)]"><input type="checkbox" checked={form.estimated} onChange={(event) => setForm({ ...form, estimated: event.target.checked })} className="mt-0.5" /><span>{t("bills.estimatedHelp")}</span></label>
                 {formError && <p role="alert" className="text-xs font-semibold text-[var(--rose-ink)]">{formError}</p>}
-                <div className="flex justify-end gap-2 border-t border-[var(--color-line)] pt-4"><button type="button" onClick={() => setDialog(null)} className="rounded-xl border border-[var(--color-line)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] active:scale-[0.98]">{t("quickAdd.cancel")}</button><button type="submit" className="rounded-xl bg-[#1C5954] px-3 py-2 text-xs font-bold text-white active:scale-[0.98] dark:bg-[#76AA9D] dark:text-[#071B1A]">{t("bills.save")}</button></div>
+                <div className="flex justify-end gap-2 border-t border-[var(--color-line)] pt-4"><button type="button" onClick={() => setDialog(null)} className="rounded-md border border-[var(--color-line)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] active:scale-[0.98]">{t("quickAdd.cancel")}</button><button type="submit" className="rounded-md bg-[var(--color-primary)] px-3 py-2 text-xs font-bold text-[var(--color-primary-contrast)] active:scale-[0.98]">{t("bills.save")}</button></div>
               </form>
             ) : paymentDialog && (
               <form onSubmit={submitPayment} className="space-y-4 p-5">
                 <p className="text-sm text-[var(--color-ink-soft)]">{t("bills.paymentHelp", { dueDate: dialog.occurrence.dueDate })}</p>
                 {activeAccounts.length > 1 && (
-                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.payFrom")}</span><select value={payFromId} onChange={(event) => setPayFromId(event.target.value)} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]">{activeAccounts.map((account) => <option key={account.id} value={account.id}>{account.name} · {t(`accounts.types.${account.type}`)}</option>)}</select></label>
+                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.payFrom")}</span><select value={payFromId} onChange={(event) => setPayFromId(event.target.value)} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]">{activeAccounts.map((account) => <option key={account.id} value={account.id}>{account.name} · {t(`accounts.types.${account.type}`)}</option>)}</select></label>
                 )}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.actualAmount")}</span><input autoFocus required type="number" min="0.01" step="0.01" value={paymentAmount} onChange={(event) => setPaymentAmount(event.target.value)} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 font-mono text-sm text-[var(--color-ink)]" /></label>
-                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.paidOn")}</span><input required type="date" max={today} value={paymentDate} onChange={(event) => setPaymentDate(event.target.value)} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]" /></label>
+                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.actualAmount")}</span><input autoFocus required type="number" min="0.01" step="0.01" value={paymentAmount} onChange={(event) => setPaymentAmount(event.target.value)} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 font-mono text-sm text-[var(--color-ink)]" /></label>
+                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.paidOn")}</span><input required type="date" max={today} value={paymentDate} onChange={(event) => setPaymentDate(event.target.value)} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]" /></label>
                 </div>
                 {formError && <p role="alert" className="text-xs font-semibold text-[var(--rose-ink)]">{formError}</p>}
-                <div className="flex justify-end gap-2 border-t border-[var(--color-line)] pt-4"><button type="button" onClick={() => setDialog(null)} disabled={saving} className="rounded-xl border border-[var(--color-line)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] active:scale-[0.98]">{t("quickAdd.cancel")}</button><button type="submit" disabled={saving} className="rounded-xl bg-[#1C5954] px-3 py-2 text-xs font-bold text-white disabled:opacity-60 active:scale-[0.98] dark:bg-[#76AA9D] dark:text-[#071B1A]">{saving ? t("ux.saving") : t("bills.confirmPayment")}</button></div>
+                <div className="flex justify-end gap-2 border-t border-[var(--color-line)] pt-4"><button type="button" onClick={() => setDialog(null)} disabled={saving} className="rounded-md border border-[var(--color-line)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] active:scale-[0.98]">{t("quickAdd.cancel")}</button><button type="submit" disabled={saving} className="rounded-md bg-[var(--color-primary)] px-3 py-2 text-xs font-bold text-[var(--color-primary-contrast)] disabled:opacity-60 active:scale-[0.98]">{saving ? t("ux.saving") : t("bills.confirmPayment")}</button></div>
               </form>
             )}
             {cardDialog && (
               <form onSubmit={submitCardPayment} className="space-y-4 p-5">
                 <p className="text-sm text-[var(--color-ink-soft)]">{t("bills.cardPaymentHelp", { dueDate: dialog.cardBill.dueDate })}</p>
-                <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.payFrom")}</span><select value={payFromId} onChange={(event) => setPayFromId(event.target.value)} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]">{cardPaySources.map((account) => <option key={account.id} value={account.id}>{account.name} · {t(`accounts.types.${account.type}`)}</option>)}</select></label>
+                <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.payFrom")}</span><select value={payFromId} onChange={(event) => setPayFromId(event.target.value)} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]">{cardPaySources.map((account) => <option key={account.id} value={account.id}>{account.name} · {t(`accounts.types.${account.type}`)}</option>)}</select></label>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.actualAmount")}</span><input autoFocus required type="number" min="0.01" step="0.01" value={paymentAmount} onChange={(event) => setPaymentAmount(event.target.value)} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 font-mono text-sm text-[var(--color-ink)]" /></label>
-                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.paidOn")}</span><input required type="date" max={today} value={paymentDate} onChange={(event) => setPaymentDate(event.target.value)} className="w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]" /></label>
+                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.actualAmount")}</span><input autoFocus required type="number" min="0.01" step="0.01" value={paymentAmount} onChange={(event) => setPaymentAmount(event.target.value)} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 font-mono text-sm text-[var(--color-ink)]" /></label>
+                  <label className="block space-y-1 text-xs font-semibold text-[var(--color-ink-soft)]"><span>{t("bills.paidOn")}</span><input required type="date" max={today} value={paymentDate} onChange={(event) => setPaymentDate(event.target.value)} className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]" /></label>
                 </div>
                 {formError && <p role="alert" className="text-xs font-semibold text-[var(--rose-ink)]">{formError}</p>}
-                <div className="flex justify-end gap-2 border-t border-[var(--color-line)] pt-4"><button type="button" onClick={() => setDialog(null)} className="rounded-xl border border-[var(--color-line)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] active:scale-[0.98]">{t("quickAdd.cancel")}</button><button type="submit" className="rounded-xl bg-[#1C5954] px-3 py-2 text-xs font-bold text-white active:scale-[0.98] dark:bg-[#76AA9D] dark:text-[#071B1A]">{t("bills.confirmPayment")}</button></div>
+                <div className="flex justify-end gap-2 border-t border-[var(--color-line)] pt-4"><button type="button" onClick={() => setDialog(null)} className="rounded-md border border-[var(--color-line)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] active:scale-[0.98]">{t("quickAdd.cancel")}</button><button type="submit" className="rounded-md bg-[var(--color-primary)] px-3 py-2 text-xs font-bold text-[var(--color-primary-contrast)] active:scale-[0.98]">{t("bills.confirmPayment")}</button></div>
               </form>
             )}
           </div>
@@ -384,17 +384,17 @@ export const UpcomingBillsSummary: React.FC<{
   if (bills.filter((bill) => bill.active).length === 0 && cardBills.length === 0) return null;
 
   return (
-    <section className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4" aria-label={t("bills.upcoming")}>
+    <section className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-4" aria-label={t("bills.upcoming")}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--color-ink)]"><CalendarDots size={18} weight="duotone" className="text-[var(--primary)]" />{t("bills.upcoming")}</h2>
-        <button type="button" onClick={() => setActiveTab("budget")} className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary-ink)] transition hover:underline active:scale-[0.98]">{t("bills.manage")}<ArrowRight size={13} /></button>
+        <button type="button" onClick={() => setActiveTab("budget")} className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary-ink)] transition hover:underline active:scale-[0.98]">{t("bills.manage")}</button>
       </div>
       {visible.length === 0 ? (
-        <p className="mt-3 rounded-xl bg-[var(--color-surface-subtle)] p-3 text-xs text-[var(--color-ink-soft)]">{t("bills.allPaid")}</p>
+        <p className="mt-3 rounded-md bg-[var(--color-surface-subtle)] p-3 text-xs text-[var(--color-ink-soft)]">{t("bills.allPaid")}</p>
       ) : (
         <div className="mt-3 space-y-2">
           {visible.map((item) => (
-            <div key={item.key} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
+            <div key={item.key} className="flex items-center justify-between gap-3 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
               <div className="min-w-0"><p className="truncate text-xs font-semibold text-[var(--color-ink)]">{item.name}</p><p className={`text-[11px] ${item.overdue ? "font-semibold text-[var(--rose-ink)]" : "text-[var(--color-ink-soft)]"}`}>{item.overdue ? t("bills.overdue") : t("bills.dueOn", { date: item.dueDate })}{item.estimated ? ` · ${t("bills.estimated")}` : ""}</p></div>
               <span className="whitespace-nowrap font-mono text-xs font-bold text-[var(--color-ink)]">฿{thb.format(item.amount)}</span>
             </div>

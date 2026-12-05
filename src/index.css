@@ -3,10 +3,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Outfit has no Thai glyphs, so Thai text falls through to Anuphan. */
-  --font-sans: "Outfit Variable", "Anuphan Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  /* Numbers use the sans face with tabular figures (see .font-mono below) instead of a monospace font. */
-  --font-mono: var(--font-sans);
+  /* Passbook identity: Sarabun reads like a Thai bank document; Bai Jamjuree sets amounts and headings.
+     Both carry Thai and Latin, so no cross-font fallback. */
+  --font-sans: "Sarabun", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "Bai Jamjuree", "Sarabun", ui-sans-serif, system-ui, sans-serif;
+  /* .font-mono marks money and counts: the display face with tabular figures, not a monospace font. */
+  --font-mono: var(--font-display);
 
   /* Nature-Inspired FinTech Command Center Bento Tokens */
   --color-ink: var(--ink);
@@ -16,7 +18,7 @@
   --color-line-subtle: var(--line-subtle);
   --color-surface: var(--surface);
   --color-surface-subtle: var(--surface-subtle);
-  --color-base: var(--base);
+  /* No --color-base here: in @theme it would make `text-base` (a font size) also paint text the page colour. */
 
   /* Curated Semantic Accents */
   --color-primary: var(--primary);
@@ -55,56 +57,54 @@
   --shadow-tile: var(--shadow-tile);
   --shadow-press: var(--shadow-press);
   --shadow-glow-teal: var(--shadow-glow-teal);
-  --ring-accent: 0 0 0 3px rgba(28, 89, 84, 0.25);
+  --ring-accent: 0 0 0 3px rgba(43, 58, 143, 0.28);
 }
 
 :root {
-  /* High-Agency Nature-Inspired Light Mode */
-  --base: #F5F8F4;              /* Mist Green background */
-  --surface: #FEFFFC;           /* Pure crisp card surface */
-  --surface-subtle: #EAF1EB;    /* Mist subtle secondary surface */
-  --ink: #142D2B;               /* Deep Ink primary text */
-  --ink-soft: #49605C;          /* Slate Forest secondary text */
-  --ink-faint: #6B827E;         /* Muted Forest faint text */
-  --line: #D9E5DD;              /* Light Sage border line */
-  --line-subtle: #E5EFE8;       /* Subtle sub-divider */
+  /* Passbook (light): blue-grey page, navy printing ink, red and green ledger ink, gold for the game layer */
+  --base: #E9EDF4;              /* Passbook page */
+  --surface: #F8F9FC;           /* Printed slip */
+  --surface-subtle: #EEF1F7;    /* Ruled band */
+  --ink: #1B2340;               /* Navy printing ink */
+  --ink-soft: #4A5372;          /* Faded ink */
+  --ink-faint: #5F6886;         /* Pencil note; 4.5:1 on the page */
+  --line: #C9D0DE;              /* Ruled line */
+  --line-subtle: #DDE2EC;       /* Dashed row rule */
 
-  /* Semantic Accents (Light) */
-  --primary: #1C5954;           /* Deep Teal primary action */
-  --primary-soft: rgba(28, 89, 84, 0.10);
-  --primary-ink: #1C5954;
-  --primary-contrast: #FEFFFC;
+  --primary: #2B3A8F;           /* Bank stamp ink: actions and focus */
+  --primary-soft: rgba(43, 58, 143, 0.10);
+  --primary-ink: #2B3A8F;
+  --primary-contrast: #F8F9FC;
 
-  --jade: #4D8E75;              /* Soft Jade growth/income/XP */
-  --jade-soft: rgba(77, 142, 117, 0.12);
-  --jade-ink: #285444;
+  --jade: #1F7A55;              /* Green ledger ink: income and growth */
+  --jade-soft: rgba(31, 122, 85, 0.11);
+  --jade-ink: #165C40;
 
-  --amber: #C99A4B;             /* Muted Amber warning/pending */
-  --amber-soft: rgba(201, 154, 75, 0.12);
-  --amber-ink: #8A601B;
+  --amber: #B07C12;             /* Gold leaf: XP, levels, pending */
+  --amber-soft: rgba(192, 138, 26, 0.14);
+  --amber-ink: #7A5408;
 
-  --rose: #B96D69;              /* Clay Rose expense/error */
-  --rose-soft: rgba(185, 109, 105, 0.12);
-  --rose-ink: #873632;
+  --rose: #B3261E;              /* Red ledger ink: spending and errors */
+  --rose-soft: rgba(179, 38, 30, 0.09);
+  --rose-ink: #8C1D17;
 
-  /* Amount icon accent — higher contrast than base rose/jade */
-  --amount-icon-rose: #A03C38;  /* Deep Clay Red — readable on white */
-  --amount-icon-jade: #2D7A5A;  /* Deep Jade Green — readable on white */
+  --amount-icon-rose: #A3221B;
+  --amount-icon-jade: #1A6B4A;
 
-  --moss: #879B62;              /* Moss secondary category */
-  --moss-soft: rgba(135, 155, 98, 0.12);
-  --moss-ink: #4E5E32;
+  --moss: #6B5CA5;              /* 500-baht violet: secondary category */
+  --moss-soft: rgba(107, 92, 165, 0.12);
+  --moss-ink: #4B3F80;
 
-  --shadow-diffuse: 0 20px 40px -15px rgba(20, 45, 43, 0.07);
-  --shadow-tile: 0 1px 3px 0 rgba(20, 45, 43, 0.05), 0 1px 2px -1px rgba(20, 45, 43, 0.05);
-  --shadow-press: 0 1px 2px rgba(20, 45, 43, 0.08);
-  --shadow-glow-teal: 0 0 24px -4px rgba(28, 89, 84, 0.22);
+  /* Printed paper is flat: one hairline lift, no soft glow */
+  --shadow-diffuse: 0 1px 0 rgba(27, 35, 64, 0.06);
+  --shadow-tile: 0 1px 0 rgba(27, 35, 64, 0.05);
+  --shadow-press: 0 1px 1px rgba(27, 35, 64, 0.08);
+  --shadow-glow-teal: none;
 
-  --color-bg-gradient-1: rgba(77, 142, 117, 0.06);
-  --color-bg-gradient-2: rgba(28, 89, 84, 0.04);
+  --guilloche: #9AA6D6;         /* Banknote engraving behind the safe-to-spend figure */
 
-  --scrollbar-thumb: #CBDAD1;
-  --scrollbar-thumb-hover: #AABFB4;
+  --scrollbar-thumb: #C3CADB;
+  --scrollbar-thumb-hover: #A3ACC4;
 
   /* Universal --color-* custom properties mapped to active theme */
   --color-base: var(--base);
@@ -134,52 +134,49 @@
 }
 
 .dark, [data-theme="dark"] {
-  /* High-Contrast Obsidian Ink Green (Dark Mode) */
-  --base: #071B1A;              /* Ink Green deep base */
-  --surface: #0D2927;           /* Ink Forest card surface */
-  --surface-subtle: #143532;    /* Forest subtle secondary surface */
-  --ink: #EDF7F1;               /* Crisp Sage primary text */
-  --ink-soft: #C2D3CB;          /* Muted Sage secondary text */
-  --ink-faint: #8FA79D;         /* Faint Sage helper text */
-  --line: #294943;              /* Defined Forest border line */
-  --line-subtle: #1D3D3A;       /* Forest sub-divider */
+  /* Passbook (dark): the same ink and paper, inverted to a night-navy page */
+  --base: #10162B;
+  --surface: #171F38;
+  --surface-subtle: #1E2744;
+  --ink: #E8ECF5;
+  --ink-soft: #B5BDD3;
+  --ink-faint: #8F98B5;
+  --line: #2E3958;
+  --line-subtle: #253050;
 
-  /* Semantic Accents (Dark) */
-  --primary: #76AA9D;           /* Soft Sage Teal primary action */
-  --primary-soft: rgba(118, 170, 157, 0.16);
-  --primary-ink: #76AA9D;
-  --primary-contrast: #071B1A;
+  --primary: #9DAAF0;
+  --primary-soft: rgba(157, 170, 240, 0.16);
+  --primary-ink: #B4BEF5;
+  --primary-contrast: #10162B;
 
-  --jade: #8BB999;              /* Light Jade growth/income/XP */
-  --jade-soft: rgba(139, 185, 153, 0.16);
-  --jade-ink: #8BB999;
+  --jade: #6FC79C;
+  --jade-soft: rgba(111, 199, 156, 0.15);
+  --jade-ink: #8ED6B1;
 
-  --amber: #D7AE68;             /* Warm Gold Amber warning/pending */
-  --amber-soft: rgba(215, 174, 104, 0.16);
-  --amber-ink: #D7AE68;
+  --amber: #E0B656;
+  --amber-soft: rgba(224, 182, 86, 0.16);
+  --amber-ink: #EBC876;
 
-  --rose: #D58A83;              /* Soft Terracotta Rose expense/error */
-  --rose-soft: rgba(213, 138, 131, 0.16);
-  --rose-ink: #D58A83;
+  --rose: #F08A80;
+  --rose-soft: rgba(240, 138, 128, 0.14);
+  --rose-ink: #F5A39B;
 
-  /* Amount icon accent — higher contrast than base rose/jade on dark bg */
-  --amount-icon-rose: #F0A49E;  /* Bright Coral — readable on dark green */
-  --amount-icon-jade: #7DD6A8;  /* Bright Mint — readable on dark green */
+  --amount-icon-rose: #F5A39B;
+  --amount-icon-jade: #8ED6B1;
 
-  --moss: #A7B67B;              /* Sage Moss secondary category */
-  --moss-soft: rgba(167, 182, 123, 0.16);
-  --moss-ink: #A7B67B;
+  --moss: #B2A6E6;
+  --moss-soft: rgba(178, 166, 230, 0.16);
+  --moss-ink: #C6BDF0;
 
-  --shadow-diffuse: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
-  --shadow-tile: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
-  --shadow-press: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-glow-teal: 0 0 28px -4px rgba(118, 170, 157, 0.3);
+  --shadow-diffuse: 0 1px 0 rgba(0, 0, 0, 0.35);
+  --shadow-tile: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --shadow-press: 0 1px 1px rgba(0, 0, 0, 0.4);
+  --shadow-glow-teal: none;
 
-  --color-bg-gradient-1: rgba(77, 142, 117, 0.10);
-  --color-bg-gradient-2: rgba(28, 89, 84, 0.08);
+  --guilloche: #3B4A86;
 
-  --scrollbar-thumb: #294943;
-  --scrollbar-thumb-hover: #3A635B;
+  --scrollbar-thumb: #2E3958;
+  --scrollbar-thumb-hover: #45537A;
 }
 
 @layer base {
@@ -190,7 +187,11 @@
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    font-feature-settings: "ss01", "cv01";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
   }
 
   /* Thai stacks vowels and tone marks above and below the line, so it needs more leading. */
@@ -216,10 +217,7 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    background:
-      radial-gradient(60rem 50rem at 0% 0%, var(--color-bg-gradient-1), transparent 60%),
-      radial-gradient(50rem 45rem at 100% 100%, var(--color-bg-gradient-2), transparent 55%),
-      var(--color-base);
+    background: var(--color-base);
     color: var(--color-ink);
     transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     overflow-x: hidden;
@@ -245,7 +243,7 @@
 }
 
 ::selection {
-  background: rgba(28, 89, 84, 0.25);
+  background: rgba(43, 58, 143, 0.22);
   color: inherit;
 }
 
@@ -337,3 +335,7 @@ input[type="range"]::-moz-range-thumb {
 
 button:focus-visible, input:focus-visible:not([role="combobox"]):not(#quick-amount), select:focus-visible, textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 table { font-variant-numeric: tabular-nums; }
+
+/* Horizontal strips (section tabs, preset chips) scroll by swipe or wheel without a visible bar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

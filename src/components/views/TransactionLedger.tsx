@@ -244,13 +244,13 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
   return (
     <BentoCard
       noPadding
-      className="overflow-hidden shadow-sm border border-[var(--color-line)] rounded-3xl"
+      className="overflow-hidden border border-[var(--color-line)] rounded-lg"
     >
       {/* Header Deck */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-line)] bg-[var(--color-surface)] p-6">
         <div>
           <div className="flex items-center gap-3">
-            <h2 className="text-xl font-bold tracking-tight text-[var(--color-ink)] dark:text-white">
+            <h2 className="text-xl font-bold tracking-tight text-[var(--color-ink)]">
               {t("ledger.title")}
             </h2>
             <span className="rounded-full bg-[var(--primary-soft)] px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--primary-ink)]">
@@ -268,7 +268,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
           <button
             type="button"
             onClick={() => setIsMonthScoped(!isMonthScoped)}
-            className={`rounded-xl border px-3 py-1.5 text-xs font-semibold shadow-xs transition ${
+            className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
               isMonthScoped
                 ? "border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary-ink)]"
                 : "border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]"
@@ -281,7 +281,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
           <button
             type="button"
             onClick={onOpenQuickAdd}
-            className="flex items-center gap-1.5 rounded-xl border border-[var(--primary)] bg-[var(--primary)] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:brightness-105 active:scale-95"
+            className="flex items-center gap-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] px-3.5 py-1.5 text-xs font-bold text-[var(--color-primary-contrast)] transition hover:brightness-105 active:scale-95"
           >
             <Plus size={15} weight="bold" />
             {t("ledger.newEntry")}
@@ -314,7 +314,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
       {/* Filter and Search Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-6 py-3">
         {/* Search */}
-        <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 shadow-xs focus-within:border-[var(--primary)]">
+        <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 focus-within:border-[var(--primary)]">
           <MagnifyingGlass size={15} className="text-[var(--color-ink-soft)]" />
           <input
             type="text"
@@ -395,9 +395,9 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
       {/* Main Table */}
       {editError && <p role="alert" className="mb-3 text-sm text-[var(--rose-ink)]">{editError}</p>}
       <div className="overflow-x-auto">
-        <table className="min-w-full border-separate border-spacing-0 text-sm">
+        <table className="min-w-full border-collapse text-sm">
           <thead>
-            <tr className="border-b border-[var(--color-line)] text-left text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]">
+            <tr className="border-b-[1.5px] border-[var(--color-ink)] text-left font-[family-name:var(--font-display)] text-xs font-semibold text-[var(--color-ink-soft)]">
               <th
                 onClick={() => toggleSort("name")}
                 className="cursor-pointer px-6 py-3 hover:text-[var(--color-ink)]"
@@ -440,7 +440,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
               <th className="px-6 py-3 text-right">{t("expense.actions")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--color-line)]">
+          <tbody className="divide-y divide-dashed divide-[var(--color-line)]">
             <AnimatePresence initial={false}>
               {items.map((item) => {
                 if (item.kind === "transfer") {
@@ -459,7 +459,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
                         <div className="font-medium text-[var(--color-ink)]">{tr.notes || t("ledger.transfer")}</div>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--color-ink-soft)]">
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--color-ink-soft)]">
                           <ArrowsLeftRight size={13} aria-hidden />
                           {t("ledger.transfer")}
                         </span>
@@ -488,7 +488,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
                           <button
                             type="button"
                             onClick={() => onDeleteTransfer(tr.id)}
-                            className="rounded-lg p-1.5 text-[var(--color-ink-soft)] transition hover:bg-[var(--rose-soft)] hover:text-[var(--rose-ink)]"
+                            className="rounded-md p-1.5 text-[var(--color-ink-soft)] transition hover:bg-[var(--rose-soft)] hover:text-[var(--rose-ink)]"
                             aria-label={t("accounts.deleteTransfer")}
                           >
                             <Trash size={15} />
@@ -533,7 +533,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
                     {/* Category */}
                     <td className="px-4 py-3 whitespace-nowrap">
                       {isPositive ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--jade)]/30 bg-[var(--jade-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--jade-ink)]">
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--jade)]/30 bg-[var(--jade-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--jade-ink)]">
                           <span className="h-1.5 w-1.5 rounded-full bg-[var(--jade)]" />
                           {categories.label(row.category)}
                         </span>
@@ -634,7 +634,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
                       <button
                         type="button"
                         onClick={() => deleteRow(row)}
-                        className="rounded-lg p-1.5 text-[var(--color-ink-soft)] transition hover:bg-[var(--rose-soft)] hover:text-[var(--rose-ink)]"
+                        className="rounded-md p-1.5 text-[var(--color-ink-soft)] transition hover:bg-[var(--rose-soft)] hover:text-[var(--rose-ink)]"
                         aria-label={t("expense.delete")}
                       >
                         <Trash size={15} />
@@ -661,7 +661,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({
             <button
               type="button"
               onClick={activeFilterCount ? clearFilters : onOpenQuickAdd}
-              className="mt-4 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
+              className="mt-4 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
             >
               {t(activeFilterCount ? "expense.clearFilters" : "ux.addEntry")}
             </button>

@@ -114,13 +114,13 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
       {/* Top Streak & Gamification Banner */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Streak Flame Banner (5 cols) */}
-        <BentoCard className="lg:col-span-5 bg-gradient-to-br from-[var(--amber-soft)] via-[var(--color-surface)] to-[var(--color-surface)]">
+        <BentoCard className="lg:col-span-5 ">
           <div className="flex items-start gap-4">
-            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-[var(--amber)]/30 bg-[var(--amber-soft)] text-[var(--amber)] shadow-sm">
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-lg border border-[var(--amber)]/30 bg-[var(--amber-soft)] text-[var(--amber)]">
               <Fire size={32} weight="fill" />
             </div>
             <div>
-              <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[var(--amber-ink)]">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--amber-ink)]">
                 Discipline Streak
               </span>
               <h2 className="text-xl font-bold tracking-tight text-[var(--color-ink)] flex items-center gap-1.5">
@@ -159,7 +159,7 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
               return (
                 <div
                   key={r.level}
-                  className={`rounded-xl border p-2.5 transition ${
+                  className={`rounded-md border p-2.5 transition ${
                     isPassed
                       ? "border-[var(--jade)]/40 bg-[var(--jade-soft)] text-[var(--jade-ink)]"
                       : "border-[var(--color-line)] bg-[var(--color-surface-subtle)] text-[var(--color-ink-soft)] opacity-60"
@@ -198,7 +198,7 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
             <TactileButton
               type="button"
               onClick={() => setIsAdding((p) => !p)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] px-3 py-1.5 text-xs font-semibold hover:opacity-90 transition shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-primary)] text-[var(--color-primary-contrast)] px-3 py-1.5 text-xs font-semibold hover:opacity-90 transition"
             >
               <Plus size={14} weight="bold" />
               <span>{t("quests.add")}</span>
@@ -212,7 +212,7 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="mb-3 flex items-center justify-between border-b border-[var(--amber)]/30 bg-[var(--amber-soft)] px-4 py-2 text-xs text-[var(--amber-ink)] rounded-xl"
+              className="mb-3 flex items-center justify-between border-b border-[var(--amber)]/30 bg-[var(--amber-soft)] px-4 py-2 text-xs text-[var(--amber-ink)] rounded-md"
             >
               <span>{t("quests.deleted")}</span>
               <button
@@ -235,18 +235,18 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
               placeholder={t("quests.placeholder")}
               value={newQuestTitle}
               onChange={(e) => setNewQuestTitle(e.target.value)}
-              className="flex-1 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs text-[var(--color-ink)] outline-none focus:border-[var(--primary)] shadow-xs"
+              className="flex-1 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs text-[var(--color-ink)] outline-none focus:border-[var(--primary)]"
             />
             <TactileButton
               type="submit"
-              className="rounded-xl bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] px-3.5 py-2 text-xs font-bold shadow-xs hover:opacity-90"
+              className="rounded-md bg-[var(--color-primary)] text-[var(--color-primary-contrast)] px-3.5 py-2 text-xs font-bold hover:opacity-90"
             >
               {t("quests.save")}
             </TactileButton>
             <button
               type="button"
               onClick={() => setIsAdding(false)}
-              className="rounded-xl border border-[var(--color-line)] px-3 py-2 text-xs text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] cursor-pointer"
+              className="rounded-md border border-[var(--color-line)] px-3 py-2 text-xs text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] cursor-pointer"
             >
               {t("quests.cancel")}
             </button>
@@ -261,7 +261,7 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
           {quests.map((quest) => (
             <div
               key={quest.id}
-              className={`flex items-center justify-between rounded-xl border p-3.5 transition ${
+              className={`flex items-center justify-between rounded-md border p-3.5 transition ${
                 quest.done
                   ? "border-[var(--jade)]/30 bg-[var(--jade-soft)]/50 text-[var(--color-ink-soft)]"
                   : "border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
@@ -292,13 +292,13 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
               </button>
 
               <div className="flex items-center gap-2 pl-2">
-                <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[var(--jade-ink)] bg-[var(--jade-soft)] px-2.5 py-1 rounded-lg border border-[var(--jade)]/25">
+                <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[var(--amber-ink)] bg-[var(--amber-soft)] px-2.5 py-1 rounded-full">
                   <Sparkle size={12} weight="fill" /> +{quest.xp} XP
                 </span>
                 <button
                   type="button"
                   onClick={() => deleteQuest(quest)}
-                  className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--rose-soft)] hover:text-[var(--rose-ink)] transition"
+                  className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--rose-soft)] hover:text-[var(--rose-ink)] transition"
                 >
                   <Trash size={14} />
                 </button>
@@ -340,15 +340,15 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
             return (
               <div
                 key={ach.id}
-                className={`rounded-2xl border p-4 transition ${
+                className={`rounded-lg border p-4 transition ${
                   ach.unlocked
-                    ? "border-[var(--jade)]/30 bg-[var(--jade-soft)]/40 shadow-xs"
+                    ? "border-[var(--jade)]/30 bg-[var(--jade-soft)]/40"
                     : "border-[var(--color-line)] bg-[var(--color-surface-subtle)] opacity-70"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div
-                    className={`grid h-9 w-9 place-items-center rounded-xl border text-base ${
+                    className={`grid h-9 w-9 place-items-center rounded-md border text-base ${
                       ach.unlocked
                         ? "border-[var(--amber)]/40 bg-[var(--amber-soft)] text-[var(--amber)]"
                         : "border-[var(--color-line)] bg-[var(--color-surface-subtle)] text-[var(--color-ink-faint)]"
@@ -357,7 +357,7 @@ export const QuestsGrowth: React.FC<QuestsGrowthProps> = ({
                     <Trophy size={18} weight={ach.unlocked ? "fill" : "duotone"} />
                   </div>
 
-                  <span className="font-mono text-xs font-bold text-[var(--jade-ink)] bg-[var(--jade-soft)] px-2 py-0.5 rounded-md border border-[var(--jade)]/25">
+                  <span className="font-mono text-xs font-semibold text-[var(--amber-ink)] bg-[var(--amber-soft)] px-2 py-0.5 rounded-full">
                     +{ach.xpReward} XP
                   </span>
                 </div>

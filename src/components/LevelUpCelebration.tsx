@@ -29,7 +29,7 @@ export const LevelUpCelebration: React.FC<LevelUpCelebrationProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#10162B]/60 backdrop-blur-sm"
           />
 
           <motion.div
@@ -37,10 +37,8 @@ export const LevelUpCelebration: React.FC<LevelUpCelebrationProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
             transition={SPRING.celebrate}
-            className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-[var(--jade)]/30 bg-[var(--color-surface)] p-6 text-center shadow-2xl z-10"
+            className="relative w-full max-w-sm overflow-hidden rounded-lg border border-[var(--jade)]/30 bg-[var(--color-surface)] p-6 text-center shadow-2xl z-10"
           >
-            {/* 1px Inner Liquid Glass Highlight */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10" />
 
             {/* Background Glow */}
             <div className="pointer-events-none absolute -inset-x-20 -top-20 h-40 bg-[var(--jade)]/10 dark:bg-[var(--jade)]/20 blur-3xl" />
@@ -49,7 +47,7 @@ export const LevelUpCelebration: React.FC<LevelUpCelebrationProps> = ({
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ ...SPRING.celebrate, delay: 0.15 }}
-              className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-[var(--jade)]/40 bg-[var(--jade-soft)] text-[var(--jade)] shadow-lg"
+              className="mx-auto grid h-16 w-16 place-items-center rounded-lg border border-[var(--jade)]/40 bg-[var(--jade-soft)] text-[var(--jade)] shadow-lg"
             >
               <LordIcon name="confetti" size={48} fallback={<Trophy size={36} weight="fill" />} />
             </motion.div>
@@ -60,7 +58,7 @@ export const LevelUpCelebration: React.FC<LevelUpCelebrationProps> = ({
               transition={{ delay: 0.25 }}
               className="mt-4"
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--jade)]/30 bg-[var(--jade-soft)] px-3 py-0.5 text-xs font-bold text-[var(--jade-ink)] uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--jade)]/30 bg-[var(--jade-soft)] px-3 py-0.5 text-xs font-bold text-[var(--jade-ink)]">
                 <Sparkle size={13} weight="fill" className="text-[var(--jade)]" />
                 {t("levelUpModal.title")}
               </span>
@@ -76,7 +74,7 @@ export const LevelUpCelebration: React.FC<LevelUpCelebrationProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full rounded-xl bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] py-3 text-xs font-bold shadow-md transition hover:opacity-90 active:scale-[0.98]"
+                className="w-full rounded-md bg-[var(--color-primary)] text-[var(--color-primary-contrast)] py-3 text-xs font-bold shadow-md transition hover:opacity-90 active:scale-[0.98]"
               >
                 {t("levelUpModal.continue")}
               </button>

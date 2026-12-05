@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { ArrowRight, Bank } from "./icons";
+import { Bank } from "./icons";
 import { useTranslation } from "react-i18next";
 import type { Account, Transaction, Transfer } from "../types";
 import { ACCOUNT_TYPE_ORDER, computeAccountBalances, computeNetWorth } from "../utils/accounts";
@@ -35,7 +35,6 @@ export const AccountBalancesCard: React.FC<AccountBalancesCardProps> = ({ accoun
           </h2>
           <button type="button" onClick={onOpenAccounts} className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary-ink)] transition hover:underline">
             {t("dashboard.manageAccounts")}
-            <ArrowRight size={13} />
           </button>
         </div>
       }
@@ -50,7 +49,7 @@ export const AccountBalancesCard: React.FC<AccountBalancesCardProps> = ({ accoun
           const balance = balances[account.id] ?? 0;
           const owed = account.type === "credit" && balance <= 0;
           return (
-            <li key={account.id} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs">
+            <li key={account.id} className="flex items-center justify-between gap-3 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs">
               <span className="flex min-w-0 items-center gap-2">
                 <Icon size={16} weight="duotone" className="shrink-0 text-[var(--primary)]" aria-hidden />
                 <span className="truncate font-semibold text-[var(--color-ink)]">{account.name}</span>

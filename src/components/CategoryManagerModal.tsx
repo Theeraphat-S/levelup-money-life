@@ -28,7 +28,7 @@ interface CategoryManagerModalProps {
 type Draft = { id?: string; name: string; bucket: BudgetBucket; icon: string; color: string; limit: string };
 
 const inputClass =
-  "w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--primary)] shadow-xs";
+  "w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--primary)]";
 const labelClass = "block text-xs font-semibold text-[var(--color-ink-soft)] mb-1";
 
 export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOpen, onClose, onSave, isUsed }) => {
@@ -131,7 +131,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-black/40 backdrop-blur-xs" />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-[#10162B]/40 backdrop-blur-xs" />
           <motion.div
             ref={dialogRef}
             role="dialog"
@@ -142,22 +142,22 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={SPRING.overlay}
-            className="relative z-10 flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl"
+            className="relative z-10 flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-6 py-4">
               <div>
                 <h2 id="category-modal-title" className="text-base font-bold tracking-tight text-[var(--color-ink)]">{t("categories.title")}</h2>
                 <p className="mt-0.5 text-xs text-[var(--color-ink-soft)]">{t("categories.subtitle")}</p>
               </div>
-              <button type="button" onClick={onClose} aria-label={t("ux.close")} className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]">
+              <button type="button" onClick={onClose} aria-label={t("ux.close")} className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]">
                 <X size={18} />
               </button>
             </div>
 
             <div className="flex-1 space-y-5 overflow-y-auto p-6">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink)]">{t("categories.title")} ({list.length})</span>
-                <button type="button" onClick={startCreate} className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)] px-2.5 py-1 text-xs font-semibold text-[var(--primary-contrast)] shadow-xs transition hover:opacity-90">
+                <span className="text-xs font-bold text-[var(--color-ink)]">{t("categories.title")} ({list.length})</span>
+                <button type="button" onClick={startCreate} className="inline-flex items-center gap-1 rounded-md bg-[var(--primary)] px-2.5 py-1 text-xs font-semibold text-[var(--primary-contrast)] transition hover:opacity-90">
                   <Plus size={14} weight="bold" />
                   {t("categories.add")}
                 </button>
@@ -172,10 +172,10 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
                   return (
                     <li
                       key={c.id}
-                      className={`flex items-center justify-between gap-2 rounded-xl border p-2.5 ${draft?.id === c.id ? "border-[var(--primary)] bg-[var(--primary-soft)]" : "border-[var(--color-line)] bg-[var(--color-surface-subtle)]"} ${c.hidden ? "opacity-60" : ""}`}
+                      className={`flex items-center justify-between gap-2 rounded-md border p-2.5 ${draft?.id === c.id ? "border-[var(--primary)] bg-[var(--primary-soft)]" : "border-[var(--color-line)] bg-[var(--color-surface-subtle)]"} ${c.hidden ? "opacity-60" : ""}`}
                     >
                       <div className="flex min-w-0 items-center gap-2">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)]">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--color-line)] bg-[var(--color-surface)]">
                           <CategoryIcon category={c.id} size={17} />
                         </span>
                         <div className="min-w-0">
@@ -187,7 +187,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-0.5">
-                        <button type="button" onClick={() => startEdit(c)} aria-label={`${t("categories.edit")}: ${categories.label(c.id)}`} className="rounded-lg p-1.5 text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)]">
+                        <button type="button" onClick={() => startEdit(c)} aria-label={`${t("categories.edit")}: ${categories.label(c.id)}`} className="rounded-md p-1.5 text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)]">
                           <PencilSimple size={14} />
                         </button>
                         {!locked && (
@@ -196,7 +196,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
                             onClick={() => toggleHidden(c)}
                             aria-label={`${c.hidden ? t("categories.show") : t("categories.hide")}: ${categories.label(c.id)}`}
                             title={c.hidden ? t("categories.show") : t("categories.hide")}
-                            className="rounded-lg p-1.5 text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)]"
+                            className="rounded-md p-1.5 text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)]"
                           >
                             {c.hidden ? <Eye size={14} /> : <EyeSlash size={14} />}
                           </button>
@@ -208,7 +208,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
                             aria-label={`${t("categories.delete")}: ${categories.label(c.id)}`}
                             title={used ? t("categories.usedHint") : t("categories.delete")}
                             disabled={used}
-                            className="rounded-lg p-1.5 text-[var(--rose-ink)] transition hover:bg-[var(--rose-soft)] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="rounded-md p-1.5 text-[var(--rose-ink)] transition hover:bg-[var(--rose-soft)] disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             <Trash size={14} />
                           </button>
@@ -221,9 +221,9 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
               <p className="text-xs text-[var(--color-ink-soft)]">{t("categories.lockedHint")}</p>
 
               {draft && (
-                <form onSubmit={save} className="space-y-4 rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary-soft)]/20 p-4">
+                <form onSubmit={save} className="space-y-4 rounded-lg border border-[var(--primary)]/30 bg-[var(--primary-soft)]/20 p-4">
                   <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-2.5">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--primary-ink)]">{draft.id ? t("categories.edit") : t("categories.add")}</h3>
+                    <h3 className="text-xs font-bold text-[var(--primary-ink)]">{draft.id ? t("categories.edit") : t("categories.add")}</h3>
                     <button type="button" onClick={() => setDraft(null)} className="text-xs text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]">{t("accounts.cancel")}</button>
                   </div>
 
@@ -258,7 +258,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
 
                   <fieldset>
                     <legend className={labelClass}>{t("categories.icon")}</legend>
-                    <div className="flex max-h-28 flex-wrap gap-1 overflow-y-auto rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-1.5">
+                    <div className="flex max-h-28 flex-wrap gap-1 overflow-y-auto rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] p-1.5">
                       {PICKER_ICON_KEYS.map((key) => {
                         const selected = draft.icon === key;
                         return (
@@ -268,7 +268,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
                             aria-pressed={selected}
                             aria-label={key}
                             onClick={() => setDraft({ ...draft, icon: key })}
-                            className={`flex h-8 w-8 items-center justify-center rounded-lg transition ${selected ? "bg-[var(--primary-soft)] ring-2 ring-[var(--primary)]" : "hover:bg-[var(--color-surface-subtle)]"}`}
+                            className={`flex h-8 w-8 items-center justify-center rounded-md transition ${selected ? "bg-[var(--primary-soft)] ring-2 ring-[var(--primary)]" : "hover:bg-[var(--color-surface-subtle)]"}`}
                           >
                             <AppIcon name={key} size={17} weight="duotone" color={draft.color} />
                           </button>
@@ -316,7 +316,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ isOp
                   {error && <p role="alert" className="text-xs font-semibold text-[var(--rose-ink)]">{error}</p>}
 
                   <div className="flex justify-end">
-                    <button type="submit" className="rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-[var(--primary-contrast)] shadow-xs transition hover:opacity-90">
+                    <button type="submit" className="rounded-md bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-[var(--primary-contrast)] transition hover:opacity-90">
                       {t("categories.save")}
                     </button>
                   </div>

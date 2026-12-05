@@ -147,14 +147,14 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
         aria-label={ariaLabel || (typeof selectedOption?.label === "string" ? selectedOption.label : undefined)}
         onClick={() => !disabled && setIsOpen(!isOpen)}
         onKeyDown={handleKeyDown}
-        className={`group relative flex w-full items-center justify-between gap-2 rounded-xl border font-medium transition-all duration-200 outline-none select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`group relative flex w-full items-center justify-between gap-2 rounded-md border font-medium transition-all duration-200 outline-none select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
           isSmall
             ? "px-2.5 py-1 text-xs"
             : "px-3 py-1.5 text-xs sm:text-sm"
         } ${
           isOpen
             ? "border-[var(--primary)] bg-[var(--color-surface)] shadow-[0_0_0_2px_rgba(77,142,117,0.15)]"
-            : "border-[var(--color-line)] bg-[var(--color-surface)] hover:border-[var(--primary)]/70 hover:bg-[var(--color-surface-hover)] shadow-xs"
+            : "border-[var(--color-line)] bg-[var(--color-surface)] hover:border-[var(--primary)]/70 hover:bg-[var(--color-surface-hover)]"
         }`}
       >
         <div className="flex items-center gap-2 truncate">
@@ -200,7 +200,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
             animate={{ opacity: 1, y: 4, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={SPRING.state}
-            className={`absolute z-50 min-w-[160px] max-h-64 overflow-y-auto rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)]/95 p-1 backdrop-blur-xl shadow-2xl outline-none ${
+            className={`absolute z-50 min-w-[160px] max-h-64 overflow-y-auto rounded-md border border-[var(--color-line)] bg-[var(--color-surface)]/95 p-1 backdrop-blur-xl shadow-2xl outline-none ${
               align === "right" ? "right-0" : "left-0"
             } ${menuClassName}`}
           >
@@ -221,7 +221,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
                     }
                   }}
                   onMouseEnter={() => !opt.disabled && setHighlightedIndex(idx)}
-                  className={`group flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer select-none transition-all duration-150 ${
+                  className={`group flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer select-none transition-all duration-150 ${
                     opt.disabled
                       ? "opacity-40 cursor-not-allowed"
                       : isSelected

@@ -19,17 +19,18 @@ export type TransactionCategory = BuiltInCategory | (string & {});
 export type BudgetBucket = "Needs" | "Wants" | "Savings";
 
 export const BUCKET_COLORS: Record<BudgetBucket, string> = {
-  Needs: "#1C5954",   // Deep Teal
-  Wants: "#879B62",   // Moss
-  Savings: "#4D8E75", // Soft Jade
+  // Mid-tone inks so charts read on both the light page and the night-navy page
+  Needs: "#5A6DD8",   // Stamp blue
+  Wants: "#7A68C2",   // 500-baht violet
+  Savings: "#2E8B62", // Ledger green
 };
 
 export const CHART_PALETTE = [
-  "#4D8E75", // 1. Soft Jade
-  "#1C5954", // 2. Deep Teal
-  "#879B62", // 3. Moss
-  "#C99A4B", // 4. Muted Amber
-  "#B96D69", // 5. Clay Rose
+  "#2E8B62", // 1. Ledger green
+  "#5A6DD8", // 2. Stamp blue
+  "#7A68C2", // 3. 500-baht violet
+  "#B07C12", // 4. Gold leaf
+  "#C2453C", // 5. Ledger red
 ] as const;
 
 export type Transaction = {

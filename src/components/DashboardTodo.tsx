@@ -160,14 +160,14 @@ export const DashboardTodo: React.FC<DashboardTodoProps> = ({
       }
     >
       {visible.length === 0 ? (
-        <p className="flex items-center gap-2 rounded-xl bg-[var(--jade-soft)] px-3 py-2.5 text-sm font-semibold text-[var(--jade-ink)]">
+        <p className="flex items-center gap-2 rounded-md bg-[var(--jade-soft)] px-3 py-2.5 text-sm font-semibold text-[var(--jade-ink)]">
           <CheckCircle size={18} weight="fill" aria-hidden />
           {t("ux.allClear")}
         </p>
       ) : (
         <ul className="space-y-2">
           {visible.map((item) => (
-            <li key={item.key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
+            <li key={item.key} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2">
               <span className={`flex min-w-0 items-center gap-2 text-xs font-semibold ${toneClass[item.tone]}`}>
                 <span className="shrink-0" aria-hidden>{item.icon}</span>
                 <span>{item.text}</span>

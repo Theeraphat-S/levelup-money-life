@@ -62,7 +62,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, s
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-black/40 backdrop-blur-xs" />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-[#10162B]/40 backdrop-blur-xs" />
           <motion.div
             ref={dialogRef}
             role="dialog"
@@ -73,21 +73,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, s
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={SPRING.overlay}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-6 py-4">
               <div>
                 <h2 id="settings-modal-title" className="text-base font-bold tracking-tight text-[var(--color-ink)]">{t("settings.title")}</h2>
                 <p className="mt-0.5 text-xs text-[var(--color-ink-soft)]">{t("settings.subtitle")}</p>
               </div>
-              <button type="button" onClick={onClose} aria-label={t("ux.close")} className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]">
+              <button type="button" onClick={onClose} aria-label={t("ux.close")} className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]">
                 <X size={18} />
               </button>
             </div>
 
             <div className="space-y-5 p-6">
               {!isDesktop && (
-                <p role="note" className="rounded-xl border border-[var(--amber)]/30 bg-[var(--amber-soft)] px-3 py-2 text-xs font-semibold text-[var(--amber-ink)]">
+                <p role="note" className="rounded-md border border-[var(--amber)]/30 bg-[var(--amber-soft)] px-3 py-2 text-xs font-semibold text-[var(--amber-ink)]">
                   {t("settings.desktopOnly")}
                 </p>
               )}
@@ -108,7 +108,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, s
                     value={settings.reminderTime}
                     disabled={!settings.reminderEnabled}
                     onChange={(e) => e.target.value && onChange({ ...settings, reminderTime: e.target.value })}
-                    className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 font-mono text-sm text-[var(--color-ink)] outline-none focus:border-[var(--primary)] disabled:opacity-50"
+                    className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 font-mono text-sm text-[var(--color-ink)] outline-none focus:border-[var(--primary)] disabled:opacity-50"
                   />
                 </div>
                 <div className="flex items-center gap-3">
@@ -116,7 +116,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, s
                     type="button"
                     disabled={!isDesktop}
                     onClick={async () => setTestResult((await onTestNotification()) ? "sent" : "failed")}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-surface)] disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-surface)] disabled:opacity-50"
                   >
                     <BellRinging size={14} weight="duotone" />
                     {t("settings.testNotification")}

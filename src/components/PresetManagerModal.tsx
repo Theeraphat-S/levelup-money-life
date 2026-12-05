@@ -154,7 +154,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#10162B]/40 backdrop-blur-xs"
           />
 
           <motion.div
@@ -165,10 +165,9 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={SPRING.overlay}
-            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl z-10 max-h-[90vh] flex flex-col"
+            className="relative w-full max-w-2xl overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl z-10 max-h-[90vh] flex flex-col"
           >
             {/* Header Highlight */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10" />
 
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-6 py-4">
@@ -183,7 +182,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]"
+                className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]"
               >
                 <X size={18} />
               </button>
@@ -194,7 +193,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
               {/* Presets List Section */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-[var(--color-ink)] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[var(--color-ink)]">
                     {t("quickBar.presets")} ({presets.length})
                   </span>
                   <div className="flex items-center gap-2">
@@ -209,7 +208,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                     <button
                       type="button"
                       onClick={handleStartCreate}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)] text-[var(--primary-contrast)] px-2.5 py-1 text-xs font-semibold shadow-xs hover:opacity-90 transition"
+                      className="inline-flex items-center gap-1 rounded-md bg-[var(--primary)] text-[var(--primary-contrast)] px-2.5 py-1 text-xs font-semibold hover:opacity-90 transition"
                     >
                       <Plus size={14} weight="bold" />
                       <span>{t("presetModal.addTitle")}</span>
@@ -223,7 +222,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                     return (
                       <div
                         key={preset.id}
-                        className={`flex items-center justify-between rounded-xl border p-3 transition ${
+                        className={`flex items-center justify-between rounded-md border p-3 transition ${
                           isCurrentEditing
                             ? "border-[var(--primary)] bg-[var(--primary-soft)]"
                             : "border-[var(--color-line)] bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface)]"
@@ -255,7 +254,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                             type="button"
                             onClick={() => handleStartEdit(preset)}
                             title={t("presetModal.editTitle")}
-                            className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition"
+                            className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition"
                           >
                             <PencilSimple size={15} />
                           </button>
@@ -263,7 +262,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                             type="button"
                             onClick={() => handleDelete(preset.id)}
                             title={t("presetModal.delete")}
-                            className="rounded-lg p-1.5 text-[var(--rose-ink)] hover:bg-[var(--rose-soft)] transition"
+                            className="rounded-md p-1.5 text-[var(--rose-ink)] hover:bg-[var(--rose-soft)] transition"
                           >
                             <Trash size={15} />
                           </button>
@@ -278,10 +277,10 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
               {(isCreatingNew || editingPreset) && (
                 <form
                   onSubmit={handleSaveForm}
-                  className="rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary-soft)]/20 p-4 space-y-4"
+                  className="rounded-lg border border-[var(--primary)]/30 bg-[var(--primary-soft)]/20 p-4 space-y-4"
                 >
                   <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-2.5">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--primary-ink)]">
+                    <h3 className="text-xs font-bold text-[var(--primary-ink)]">
                       {isCreatingNew ? t("presetModal.addTitle") : t("presetModal.editTitle")}
                     </h3>
                     <button
@@ -301,7 +300,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                     <label className="block text-xs font-semibold text-[var(--color-ink-soft)] mb-1.5">
                       {t("presetModal.iconLabel")}
                     </label>
-                    <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1 rounded-xl bg-[var(--color-surface)] border border-[var(--color-line)]">
+                    <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1 rounded-md bg-[var(--color-surface)] border border-[var(--color-line)]">
                       {PICKER_ICON_KEYS.map((key) => (
                         <button
                           key={key}
@@ -309,9 +308,9 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                           onClick={() => setIcon(key)}
                           aria-label={key}
                           aria-pressed={icon === key}
-                          className={`flex h-8 w-8 items-center justify-center rounded-lg transition ${
+                          className={`flex h-8 w-8 items-center justify-center rounded-md transition ${
                             icon === key
-                              ? "bg-[var(--primary)] text-[var(--primary-contrast)] shadow-xs scale-110"
+                              ? "bg-[var(--primary)] text-[var(--primary-contrast)] scale-110"
                               : "text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
                           }`}
                         >
@@ -333,7 +332,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                         placeholder={t("presetModal.namePlaceholder")}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs text-[var(--color-ink)] outline-none focus:border-[var(--primary)]"
+                        className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs text-[var(--color-ink)] outline-none focus:border-[var(--primary)]"
                       />
                     </div>
 
@@ -341,7 +340,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                       <label className="block text-xs font-semibold text-[var(--color-ink-soft)] mb-1">
                         {t("presetModal.amountLabel")}
                       </label>
-                      <div className="flex items-center rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2">
+                      <div className="flex items-center rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2">
                         <span className="font-mono text-xs font-bold text-[var(--color-ink-soft)] mr-1.5">
                           ฿
                         </span>
@@ -371,9 +370,9 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                           setType("expense");
                           if (category === "Income") setCategory("Food");
                         }}
-                        className={`flex-1 rounded-xl py-1.5 text-xs font-bold transition shadow-xs ${
+                        className={`flex-1 rounded-md py-1.5 text-xs font-bold transition ${
                           type === "expense"
-                            ? "bg-[var(--primary)] text-[var(--primary-contrast)] shadow-xs"
+                            ? "bg-[var(--primary)] text-[var(--primary-contrast)]"
                             : "bg-[var(--color-surface)] border border-[var(--color-line)] text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
                         }`}
                       >
@@ -385,9 +384,9 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                           setType("income");
                           setCategory("Income");
                         }}
-                        className={`flex-1 rounded-xl py-1.5 text-xs font-bold transition shadow-xs ${
+                        className={`flex-1 rounded-md py-1.5 text-xs font-bold transition ${
                           type === "income"
-                            ? "bg-[var(--jade)] text-white shadow-xs"
+                            ? "bg-[var(--jade)] text-[var(--color-primary-contrast)]"
                             : "bg-[var(--color-surface)] border border-[var(--color-line)] text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
                         }`}
                       >
@@ -426,7 +425,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                   )}
 
                   {formError && (
-                    <div className="rounded-xl border border-[var(--rose)]/30 bg-[var(--rose-soft)] px-3 py-2 text-xs font-medium text-[var(--rose-ink)]">
+                    <div className="rounded-md border border-[var(--rose)]/30 bg-[var(--rose-soft)] px-3 py-2 text-xs font-medium text-[var(--rose-ink)]">
                       {formError}
                     </div>
                   )}
@@ -439,13 +438,13 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
                         setIsCreatingNew(false);
                         setEditingPreset(null);
                       }}
-                      className="rounded-xl px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] transition"
+                      className="rounded-md px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] transition"
                     >
                       {t("presetModal.cancel")}
                     </button>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-contrast)] px-4 py-1.5 text-xs font-semibold shadow-xs hover:opacity-90 transition"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-contrast)] px-4 py-1.5 text-xs font-semibold hover:opacity-90 transition"
                     >
                       <Check size={14} weight="bold" />
                       <span>{t("presetModal.save")}</span>
@@ -463,7 +462,7 @@ export const PresetManagerModal: React.FC<PresetManagerModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl bg-[var(--color-surface)] border border-[var(--color-line)] px-4 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] shadow-xs transition"
+                className="rounded-md bg-[var(--color-surface)] border border-[var(--color-line)] px-4 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition"
               >
                 {t("presetModal.cancel")}
               </button>

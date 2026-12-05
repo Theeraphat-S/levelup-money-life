@@ -1,4 +1,4 @@
-﻿# LevelUp Money Life — Design Reference
+# LevelUp Money Life — Design Reference
 
 > **วัตถุประสงค์:** ไฟล์นี้คือ single source of truth สำหรับ AI agent หรือ developer ที่จะทำงานกับ project นี้ อ่านไฟล์เดียวแล้วเข้าใจ design system ทั้งหมดได้โดยไม่ต้องไล่อ่านทุก component
 
@@ -18,6 +18,8 @@
 
 **Anti-references:** ห้ามดูเหมือน bank website (stiff, corporate, cold) และห้าม overloaded fantasy decoration ที่ทำให้ table อ่านยาก
 
+**Visual identity: สมุดบัญชี (Passbook).** แอปหน้าตาเหมือนสมุดบัญชีธนาคารของผู้ใช้เอง: กระดาษสีฟ้าเทา หมึกน้ำเงินกรมท่า รายจ่ายหมึกแดง รายรับหมึกเขียว (ขนบการจดบัญชีแบบไทย) แถวรายการคั่นด้วยเส้นประเหมือนสมุด จุดเด่นที่ตั้งใจให้จำได้มีจุดเดียวคือ **ลายเส้นธนบัตร (guilloche)** หลังตัวเลข "ใช้ได้ต่อวัน" บน Dashboard ทุกอย่างรอบ ๆ ต้องเรียบและเป็นระเบียบ เกม (XP, เลเวล, เควสต์) ใช้ **สีทอง** เท่านั้น เพื่อแยกชั้นเกมออกจากเงินให้เห็นทันที
+
 ---
 
 ## 2. Tech Stack
@@ -30,8 +32,8 @@
 | Animation | Motion v12 (`motion/react`) |
 | Icons (static) | `iconsax-react` via `src/components/icons` (never import it directly in components) |
 | Icons (animated) | Lordicon Wired Outline (free set) via `LordIcon` + `lottie-web` light player |
-| Font (Latin, numerals) | `Outfit Variable` (`@fontsource-variable/outfit`) |
-| Font (Thai) | `Anuphan Variable` (`@fontsource-variable/anuphan`) |
+| Font (body) | `Sarabun` (`@fontsource/sarabun`, 400–800) |
+| Font (amounts, headings, game layer) | `Bai Jamjuree` (`@fontsource/bai-jamjuree`, 500–700) |
 | i18n | `react-i18next` (TH / EN) |
 | Charts | `recharts` |
 | OCR | `tesseract.js` |
@@ -42,88 +44,66 @@
 
 ## 3. Color Tokens
 
-Tokens ถูก define ใน `src/index.css` ทั้ง `:root` (light) และ `.dark` (dark mode)
+Tokens อยู่ใน `src/index.css` ทั้ง `:root` (light) และ `.dark` (dark) ทุก component อ้างผ่าน `var(--…)` เท่านั้น ห้าม hardcode hex ยกเว้น chart palette และ category colors (ข้อ 9) ที่ Recharts ต้องการค่าตรง
 
-### 3.1 Semantic Surface Tokens
-
-| Token | Light value | Dark value | ใช้กับ |
-|---|---|---|---|
-| `--base` | `#F5F8F4` (Mist Green) | `#071B1A` (Ink Green) | page background |
-| `--surface` | `#FEFFFC` (Pure Crisp) | `#0D2927` (Ink Forest) | card / panel bg |
-| `--surface-subtle` | `#EAF1EB` (Mist Subtle) | `#143532` (Forest Subtle) | header/footer ของ card |
-| `--ink` | `#142D2B` (Deep Ink) | `#EDF7F1` (Crisp Sage) | primary text |
-| `--ink-soft` | `#49605C` (Slate Forest) | `#C2D3CB` (Muted Sage) | secondary text, labels |
-| `--ink-faint` | `#6B827E` (Muted Forest) | `#8FA79D` (Faint Sage) | placeholder, hint text |
-| `--line` | `#D9E5DD` (Light Sage) | `#294943` (Defined Forest) | border, divider |
-| `--line-subtle` | `#E5EFE8` (Subtle) | `#1D3D3A` (Forest Sub) | เส้นแบ่งที่ faint มาก |
-
-### 3.2 Semantic Accent Tokens
-
-| Token group | Light | Dark | ความหมาย |
-|---|---|---|---|
-| `--primary` / `--primary-soft` / `--primary-ink` / `--primary-contrast` | `#1C5954` / `rgba(28,89,84,.10)` / `#1C5954` / `#FEFFFC` | `#76AA9D` / `rgba(118,170,157,.16)` / `#76AA9D` / `#071B1A` | Primary action, active tab, CTA button |
-| `--jade` / `--jade-soft` / `--jade-ink` | `#4D8E75` / `rgba(77,142,117,.12)` / `#285444` | `#8BB999` / `rgba(139,185,153,.16)` / `#8BB999` | Income, XP gain, growth, savings |
-| `--amber` / `--amber-soft` / `--amber-ink` | `#C99A4B` / `rgba(201,154,75,.12)` / `#8A601B` | `#D7AE68` / `rgba(215,174,104,.16)` / `#D7AE68` | Warning, pending, streak badge |
-| `--rose` / `--rose-soft` / `--rose-ink` | `#B96D69` / `rgba(185,109,105,.12)` / `#873632` | `#D58A83` / `rgba(213,138,131,.16)` / `#D58A83` | Expense, error, debt |
-| `--moss` / `--moss-soft` / `--moss-ink` | `#879B62` / `rgba(135,155,98,.12)` / `#4E5E32` | `#A7B67B` / `rgba(167,182,123,.16)` / `#A7B67B` | Secondary category (Home, Health) |
-
-### 3.3 Special Tokens
+### 3.1 Surfaces and ink
 
 | Token | Light | Dark | ใช้กับ |
 |---|---|---|---|
-| `--amount-icon-rose` | `#A03C38` | `#F0A49E` | Icon ของ expense amount (contrast สูงกว่า `--rose`) |
-| `--amount-icon-jade` | `#2D7A5A` | `#7DD6A8` | Icon ของ income amount |
+| `--base` | `#E9EDF4` หน้าสมุด | `#10162B` | page background (ไม่มี gradient) |
+| `--surface` | `#F8F9FC` สลิป | `#171F38` | card / panel |
+| `--surface-subtle` | `#EEF1F7` | `#1E2744` | hover แถว, ช่อง input |
+| `--ink` | `#1B2340` หมึกน้ำเงิน | `#E8ECF5` | ข้อความหลัก |
+| `--ink-soft` | `#4A5372` | `#B5BDD3` | label, คำอธิบาย |
+| `--ink-faint` | `#5F6886` | `#8F98B5` | hint (≥ 4.5:1 บนทุก surface) |
+| `--line` | `#C9D0DE` | `#2E3958` | เส้นขอบ, เส้นประคั่นแถว |
+| `--line-subtle` | `#DDE2EC` | `#253050` | เส้นที่จางมาก |
 
-### 3.4 Shadow Tokens
+### 3.2 Accents (ความหมายตายตัว)
 
-| Token | ใช้กับ |
-|---|---|
-| `--shadow-diffuse` | Card hover state, larger containers |
-| `--shadow-tile` | Default card shadow (subtle) |
-| `--shadow-press` | Active/pressed state |
-| `--shadow-glow-teal` | Focus ring glow effect บน primary elements |
+| Token | Light | Dark | ความหมาย |
+|---|---|---|---|
+| `--primary` | `#2B3A8F` หมึกตราประทับ | `#9DAAF0` | action, focus, tab ที่เปิดอยู่ |
+| `--primary-contrast` | `#F8F9FC` | `#10162B` | ข้อความบนพื้น `--primary` / `--jade` / `--rose` แบบทึบ (ห้ามใช้ `text-white`) |
+| `--jade` / `-ink` | `#1F7A55` / `#165C40` | `#6FC79C` / `#8ED6B1` | รายรับ, การเติบโต, สำเร็จ |
+| `--rose` / `-ink` | `#B3261E` / `#8C1D17` | `#F08A80` / `#F5A39B` | รายจ่าย, หนี้, error |
+| `--amber` / `-ink` | `#B07C12` / `#7A5408` | `#E0B656` / `#EBC876` | **XP, เลเวล, streak** และ pending |
+| `--moss` / `-ink` | `#6B5CA5` / `#4B3F80` | `#B2A6E6` / `#C6BDF0` | หมวดรอง (ม่วงแบงก์ 500) |
+| `--guilloche` | `#9AA6D6` | `#3B4A86` | เส้นลายธนบัตรบน Dashboard เท่านั้น |
 
-### 3.5 วิธีใช้ Token ใน Tailwind v4
+ทุก `-soft` คือสีเดียวกันที่ความทึบ 9–16% สำหรับพื้น chip
 
-```tsx
-// ถูก — อ้างอิงผ่าน CSS variable
-className="bg-[var(--color-surface)] text-[var(--color-ink)] border-[var(--color-line)]"
+### 3.3 Shadows
 
-// ผิด — hardcode hex โดยไม่อ้างอิง token
-className="bg-[#FEFFFC] text-[#142D2B]"
-```
-
-> **ข้อยกเว้น:** primary button และ active tab ใช้ hardcode hex เพราะต้องการ light/dark override เฉพาะตัว:
-> `bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A]`
-
----
+กระดาษพิมพ์ไม่ลอย: `--shadow-tile` / `--shadow-diffuse` เป็นเส้น 1px ใต้ขอบเท่านั้น ห้ามใส่ `shadow-xs`/`shadow-sm` บนการ์ดหรือปุ่ม เงาจริงใช้กับ modal ที่ลอยเหนือหน้าเท่านั้น scrim ใช้ `bg-[#10162B]/40` ไม่ใช่ `bg-black`
 
 ## 4. Typography
 
 ### 4.1 Font Stack
 
 ```
---font-sans: "Outfit Variable", "Anuphan Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
---font-mono: var(--font-sans); /* numerals use sans + tabular-nums via .font-mono */
+--font-sans:    "Sarabun", ui-sans-serif, system-ui, sans-serif;      /* เนื้อความ */
+--font-display: "Bai Jamjuree", "Sarabun", ui-sans-serif, sans-serif; /* h1–h4, ตัวเลขเงิน, tab, wordmark */
+--font-mono:    var(--font-display); /* .font-mono = ตัวเลขเงินใน Bai Jamjuree + tabular-nums */
 ```
 
-- **Outfit** — อังกฤษและตัวเลขทั้งแอป (Outfit ไม่มีตัวอักษรไทย)
-- **Anuphan** — ตัวอักษรไทย ถูกเลือกอัตโนมัติผ่าน font stack
-- `font-mono` = ฟอนต์ sans + `tabular-nums` ใช้กับ **ตัวเลขทางการเงิน** (amount, XP, percentage) เพื่อให้หลักเรียงตรงกัน
-- `html[lang="th"]` ถูกตั้งโดย `i18n.ts` และเพิ่ม line-height เป็น 1.6 เพราะสระ/วรรณยุกต์ไทยต้องการพื้นที่แนวตั้ง
+- **Sarabun** — ฟอนต์ของเอกสารราชการและเอกสารการเงินไทย ใช้กับเนื้อความทั้งหมด
+- **Bai Jamjuree** — ไทยทรงเหลี่ยม ใช้กับหัวข้อ (`h1–h4` ได้อัตโนมัติจาก base style) ตัวเลขเงิน และชั้นเกม
+- ทั้งสองมีอักษรไทยในตัว ไม่ต้อง fallback ข้ามฟอนต์
+- `html[lang="th"]` เพิ่ม line-height เป็น 1.6
 
 ### 4.2 Type Scale
 
 | Role | Class | ใช้กับ |
 |---|---|---|
 | Section heading | `text-sm font-semibold tracking-tight` | Card title, section label |
-| Micro label | `text-[11px] font-semibold uppercase tracking-wider` | MetricTile label, badge |
+| Micro label | `text-xs font-semibold` (sentence case, ห้าม uppercase) | MetricTile label, badge |
 | Body text | `text-sm text-[var(--color-ink-soft)] leading-relaxed` | Description, notes |
 | Hint / Caption | `text-[11px] text-[var(--color-ink-faint)]` | Subtext, helper |
 | Metric value | `font-mono text-xl sm:text-2xl font-bold tracking-tight` | Financial numbers |
 | Tab label | `text-xs font-semibold` | Nav tab |
 
-> **Rule:** ห้ามใช้ Inter font — ใช้ Outfit (อังกฤษ/ตัวเลข) และ Anuphan (ไทย) เท่านั้น
+> **Rule:** ใช้ Sarabun กับ Bai Jamjuree เท่านั้น ห้ามใช้ Inter หรือ monospace font จริงกับตัวเลข
 > **Rule:** ตัวเลขการเงิน (บาท, XP, %) ต้องใช้ `font-mono` (tabular-nums) เสมอ
 
 ---
@@ -151,11 +131,9 @@ className="bg-[#FEFFFC] text-[#142D2B]"
 
 | Context | Value |
 |---|---|
-| Card / Panel | `rounded-2xl` |
-| Button pill / badge | `rounded-full` |
-| Button standard | `rounded-xl` |
-| Input field | `rounded-lg` |
-| Icon container | `rounded-lg` |
+| Card, panel, button, input, icon box | `rounded-md` (6px) |
+| Modal / dialog | `rounded-lg` (8px) |
+| Chip, badge, progress bar | `rounded-full` |
 
 ### 5.4 Page Layout Pattern
 
@@ -174,24 +152,22 @@ className="bg-[#FEFFFC] text-[#142D2B]"
 
 ### 6.1 BentoCard
 
-ไฟล์: `src/components/common/BentoCard.tsx`
+ไฟล์: `src/components/common/BentoCard.tsx` — สลิปแผ่นเดียวบนหน้าสมุด
 
 ```tsx
-<BentoCard
-  header={<h2>ชื่อ section</h2>}   // optional — renders bg-surface-subtle strip
-  footer={<p>footer content</p>}    // optional
-  noPadding={false}                  // true = ไม่ใส่ p-5 default padding
->
-  {/* content */}
-</BentoCard>
+<BentoCard header={<h2>…</h2>} footer={…} noPadding={false}>…</BentoCard>
 ```
 
-**Anatomy:**
-- `rounded-2xl border border-line bg-surface shadow-tile`
-- Hover: `shadow-diffuse`
-- Top edge: `1px` inner highlight (`bg-white/40 dark:bg-white/10`) — liquid glass refraction
-- Animate in: `opacity: 0 → 1, y: 12 → 0` ด้วย ease `[0.16, 1, 0.3, 1]`
-- Header strip: `bg-surface-subtle border-b border-line`
+- `rounded-md border border-line bg-surface` ไม่มีเงา ไม่มี hover lift ไม่มี spotlight
+- Header คั่นด้วยเส้นทึบ, footer คั่นด้วยเส้นประ
+- Fade in อย่างเดียว (`opacity`), ปิดเมื่อ reduced motion
+- **ห้ามซ้อนกล่องในการ์ด:** รายการข้างใน (bucket, quest, เป้าหมาย) ใช้ `divide-y divide-dashed divide-[var(--color-line)]`
+
+### 6.1.1 Safe-to-spend hero + Guilloche
+
+ไฟล์: `src/components/views/DashboardOverview.tsx`, `src/components/common/Guilloche.tsx`
+
+ตัวเลขใหญ่สุดในแอป (`font-mono text-5xl sm:text-6xl`) คือ "ใช้ได้ต่อวัน" ของเดือนปัจจุบัน วางทับลายเส้นธนบัตร `<Guilloche>` ซึ่งเป็น motion เดียวที่เล่นเองตอนเปิดหน้า (เส้นวาดเข้ามาครั้งเดียว) ห้ามใช้ Guilloche ที่อื่น
 
 ### 6.2 MetricTile
 
@@ -223,63 +199,47 @@ className="bg-[#FEFFFC] text-[#142D2B]"
 ### 6.3 Modal Pattern
 
 ```tsx
-<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+<div className="fixed inset-0 z-50 flex items-center justify-center bg-[#10162B]/40">
   <motion.div
     initial={{ opacity: 0, scale: 0.96, y: 8 }}
     animate={{ opacity: 1, scale: 1, y: 0 }}
     exit={{ opacity: 0, scale: 0.96, y: 8 }}
-    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-    className="relative w-full max-w-lg rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-[var(--shadow-diffuse)] overflow-hidden"
-  >
-    {/* Liquid glass top edge */}
-    <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10" />
-    ...
-  </motion.div>
+    transition={SPRING.overlay}
+    className="relative w-full max-w-lg overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl"
+  >…</motion.div>
 </div>
 ```
 
-### 6.4 Badge Pattern (Gamification)
+Modal เป็นที่เดียวที่มีเงาจริง เพราะลอยเหนือหน้าสมุด
 
-```tsx
-// Level badge — jade tone
-<div className="inline-flex items-center gap-2 rounded-full border border-[var(--jade)]/30 bg-[var(--jade-soft)] px-3 py-1 text-xs font-semibold text-[var(--jade-ink)] shadow-xs">
-  <Trophy size={14} weight="fill" className="text-[var(--jade)]" />
-  <span>Lv.5 · Strategist</span>
-</div>
+### 6.4 Game layer (XP, level, streak)
 
-// Streak badge — amber tone
-<div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--amber)]/30 bg-[var(--amber-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--amber-ink)] shadow-xs">
-  <Fire size={14} weight="fill" className="text-[var(--amber)]" />
-  <span>7-Day Streak</span>
-</div>
-```
-
-**Badge border rule:** ใช้ `border-[color]/30` เสมอ — ไม่ใช้ solid border บน badge
+ทุกอย่างที่เป็นเกมใช้ทอง: `bg-[var(--amber-soft)] text-[var(--amber-ink)] rounded-full` สำหรับ chip และ `font-mono text-xs font-semibold text-[var(--amber-ink)]` สำหรับ "+15 XP" ในแถว ห้ามใช้เขียว (เขียวคือรายรับ)
 
 ### 6.5 Button Patterns
 
 ```tsx
-// Primary CTA (Quick Add)
-<button className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] px-3.5 py-2 text-xs font-semibold transition hover:opacity-90 active:scale-[0.98] shadow-sm">
+// Primary (หนึ่งปุ่มต่อพื้นที่)
+className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--color-primary-contrast)] transition hover:opacity-90 active:scale-[0.98]"
 
-// Secondary / Ghost button
-<button className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-surface)] active:scale-[0.98] shadow-xs">
+// Secondary
+className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface)] active:scale-[0.98]"
 
-// Tinted CTA (Scan Slip)
-<button className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--primary)]/30 bg-[var(--primary-soft)] px-3 py-2 text-xs font-semibold text-[var(--primary-ink)] transition hover:opacity-90 active:scale-[0.98] shadow-xs">
+// Text link: ไม่มีลูกศร "→" ต่อท้าย
+className="text-xs font-semibold text-[var(--primary-ink)] hover:underline"
 ```
-
-**Active state rule:** ทุก interactive element ต้องมี `active:scale-[0.98]`
 
 ### 6.6 Tab Navigation
 
-```tsx
-// Active tab
-<button className="rounded-xl px-4 py-2 text-xs font-semibold bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] shadow-sm">
+ไฟล์: `src/components/HeaderCommandDeck.tsx` — tab พิมพ์เรียงบนเส้นหมึก 1.5px ตัวที่เปิดอยู่ขีดเส้นใต้ 3px สี `--primary`
 
-// Inactive tab
-<button className="rounded-xl px-4 py-2 text-xs font-semibold bg-[var(--color-surface-subtle)] text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] border border-[var(--color-line)] transition-all">
+```tsx
+<nav className="flex gap-6 overflow-x-auto overflow-y-hidden border-b-[1.5px] border-[var(--color-ink)] no-scrollbar">
+  <button className="-mb-[1.5px] border-b-[3px] border-[var(--color-primary)] pb-2.5 font-[family-name:var(--font-display)] text-sm font-semibold">…</button>
+</nav>
 ```
+
+Header ไม่มีการ์ดครอบ พิมพ์ตรงบนหน้า
 
 ### 6.7 Segmented Pill (Theme / Language switcher)
 
@@ -291,26 +251,16 @@ className="bg-[#FEFFFC] text-[#142D2B]"
 </div>
 ```
 
-### 6.8 Financial Table
+### 6.8 Financial Table (สมุดรายการ)
 
-- ใช้ `divide-y divide-[var(--color-line-subtle)]` แทน card-per-row
-- Amount column: `font-mono` เสมอ
-- Expense amount: `rose-ink` / `amount-icon-rose`
-- Income amount: `jade-ink` / `amount-icon-jade`
-- Category badge: `rounded-full px-2 py-0.5 text-[10px] font-semibold`
+- `border-collapse`, หัวตาราง `border-b-[1.5px] border-[var(--color-ink)]` ใน Bai Jamjuree
+- แถวคั่นด้วย `divide-y divide-dashed divide-[var(--color-line)]`
+- จำนวนเงิน `font-mono`: รายจ่าย `rose-ink`, รายรับ `jade-ink`
+- กรองบัญชีเดียวแล้วแสดงคอลัมน์ "คงเหลือ" จาก `runningBalances`
 
-### 6.9 XP Progress Bar
+### 6.9 Progress bars
 
-```tsx
-<div className="h-2 w-full overflow-hidden rounded-full bg-[var(--color-line)]">
-  <motion.div
-    className="h-full rounded-full bg-gradient-to-r from-[#4D8E75] to-[#1C5954] dark:from-[#8BB999] dark:to-[#76AA9D]"
-    initial={{ width: 0 }}
-    animate={{ width: `${progressPct}%` }}
-    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-  />
-</div>
-```
+`h-1.5 rounded-full bg-[var(--color-line)]` + แถบสีทึบ (ห้าม gradient) ใช้ `scaleX` + `origin-left`: XP = `--amber`, งบ = `--primary`, เป้าออม = `--jade`, เกินงบ = `--rose`
 
 ---
 
@@ -445,7 +395,7 @@ Import จาก `src/components/icons` เท่านั้น ห้าม im
 <Icon className="text-[#4D8E75]" />
 
 // ผิด — emoji แทน icon
-<span>🔥 7 วัน</span>
+<Flame size={12} weight="fill" /><span>7 วัน</span>
 ```
 
 > **ANTI-EMOJI POLICY:** ห้ามใช้ emoji ทุกกรณี ใช้ไอคอนจาก `src/components/icons` เท่านั้น
@@ -454,33 +404,21 @@ Import จาก `src/components/icons` เท่านั้น ห้าม im
 
 ## 9. Category Color Mapping
 
-ดูจาก `src/types.ts`
+สีหมวดเป็นข้อมูลของผู้ใช้ (เก็บใน setting, แก้ได้) ค่าเริ่มต้นอยู่ใน `src/utils/categories.ts` ทุกสีต้องมี contrast ≥ 3:1 บน `--surface` ทั้ง light (`#F8F9FC`) และ dark (`#171F38`)
 
-| Category | Hex | Token | Semantic |
-|---|---|---|---|
-| `Income` | `#4D8E75` | `--jade` | Growth / Positive |
-| `Food` | `#C99A4B` | `--amber` | Daily living |
-| `Transport` | `#1C5954` | `--primary` | Core structure |
-| `Home` | `#879B62` | `--moss` | Domestic |
-| `Health` | `#879B62` | `--moss` | Wellness |
-| `Learning` | `#1C5954` | `--primary` | Growth investment |
-| `Fun` | `#C99A4B` | `--amber` | Lifestyle |
-| `Debt` | `#B96D69` | `--rose` | Obligation |
-| `Savings` | `#4D8E75` | `--jade` | Positive goal |
+### Budget Buckets (`src/types.ts`)
 
-### Budget Buckets
-
-| Bucket | Hex | Token | Categories |
-|---|---|---|---|
-| `Needs` | `#1C5954` | `--primary` | Food, Transport, Home, Health |
-| `Wants` | `#879B62` | `--moss` | Learning, Fun |
-| `Savings` | `#4D8E75` | `--jade` | Debt, Savings |
+| Bucket | Hex | ที่มา |
+|---|---|---|
+| `Needs` | `#5A6DD8` | หมึกตราประทับ (สว่างขึ้นให้อ่านได้บนพื้นมืด) |
+| `Wants` | `#7A68C2` | ม่วงแบงก์ 500 |
+| `Savings` | `#2E8B62` | หมึกเขียว |
 
 ### Chart Palette (Recharts)
 
 ```ts
-CHART_PALETTE = ["#4D8E75", "#1C5954", "#879B62", "#C99A4B", "#B96D69"]
-// Jade → Teal → Moss → Amber → Rose
+CHART_PALETTE = ["#2E8B62", "#5A6DD8", "#7A68C2", "#B07C12", "#C2453C"]
+// เขียว → น้ำเงิน → ม่วง → ทอง → แดง; ทุกสี ≥ 3:1 บนทั้งสอง surface
 ```
 
 ---
@@ -590,7 +528,7 @@ const { t } = useTranslation()
 - ใช้ `min-h-[100dvh]` แทน `h-screen`
 - ใช้ CSS Grid แทน flexbox percentage math
 - ใช้ `font-mono` กับตัวเลขทางการเงินทุกตัว
-- เพิ่ม `1px` inner highlight ที่ขอบบนของทุก card
+- ใช้เส้นประคั่นแถวในการ์ด แทนการซ้อนกล่อง
 - Animate ด้วย `transform` และ `opacity` เท่านั้น
 - ใช้ `active:scale-[0.98]` กับทุก interactive element
 - ใช้ token ผ่าน `var(--token-name)` ไม่ hardcode hex
@@ -601,7 +539,10 @@ const { t } = useTranslation()
 
 ### Don't
 
-- ห้ามใช้ Inter font
+- ห้ามใช้ Inter font หรือฟอนต์อื่นนอกจาก Sarabun / Bai Jamjuree
+- ห้ามใช้ `uppercase` กับ label, ห้ามต่อ "→" ท้ายลิงก์, ห้ามเงาบนการ์ด
+- ห้ามใช้ `text-white` บนพื้นสีทึบ ใช้ `--primary-contrast`
+- ห้ามใช้สีเขียวกับ XP (ทองเท่านั้น)
 - ห้ามใช้ emoji ทุกกรณี
 - ห้ามใช้ `h-screen`
 - ห้ามใช้ `#000000` pure black — ใช้ `--ink` token

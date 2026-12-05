@@ -61,7 +61,7 @@ export function StartupScreen(props: StartupScreenProps) {
               type="button"
               onClick={props.onRetry}
               autoFocus
-              className="mt-6 inline-flex items-center rounded-xl bg-[var(--color-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--color-primary-contrast)] shadow-sm transition hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:shadow-[var(--ring-accent)]"
+              className="mt-6 inline-flex items-center rounded-md bg-[var(--color-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--color-primary-contrast)] transition hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:shadow-[var(--ring-accent)]"
             >
               {t("app.retry")}
             </button>
@@ -71,7 +71,7 @@ export function StartupScreen(props: StartupScreenProps) {
                 <summary className="cursor-pointer select-none rounded hover:text-[var(--color-ink-soft)] focus-visible:outline-none focus-visible:shadow-[var(--ring-accent)]">
                   {t("app.errorDetails")}
                 </summary>
-                <p className="mt-2 break-words rounded-lg bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-[var(--color-ink-soft)]">
+                <p className="mt-2 break-words rounded-md bg-[var(--color-surface-subtle)] px-3 py-2 font-mono text-[var(--color-ink-soft)]">
                   {props.error}
                 </p>
               </details>

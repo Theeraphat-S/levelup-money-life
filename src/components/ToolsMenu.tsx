@@ -97,7 +97,7 @@ export const ToolsMenu: React.FC<ToolsMenuProps> = ({ onOpenTax, onOpenCategorie
         aria-controls="tools-menu"
         onClick={() => setOpen((v) => !v)}
         title={t("tools.title")}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] shadow-xs transition hover:bg-[var(--color-surface)] active:scale-[0.98]"
+        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-surface)] active:scale-[0.98]"
       >
         <Toolbox size={15} weight="duotone" />
         <span className="hidden xl:inline whitespace-nowrap">{t("tools.title")}</span>
@@ -112,7 +112,7 @@ export const ToolsMenu: React.FC<ToolsMenuProps> = ({ onOpenTax, onOpenCategorie
           aria-label={t("tools.title")}
           onKeyDown={onMenuKeyDown}
           style={{ top: position.top, left: position.left, width: MENU_WIDTH }}
-          className="fixed z-50 overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-1.5 shadow-xl"
+          className="fixed z-50 overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-1.5 shadow-xl"
         >
           {items.map((item, index) => {
             const Icon = item.icon;
@@ -124,7 +124,7 @@ export const ToolsMenu: React.FC<ToolsMenuProps> = ({ onOpenTax, onOpenCategorie
                 role="menuitem"
                 tabIndex={-1}
                 onClick={() => { close(false); item.action(); }}
-                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[var(--color-ink)] outline-none transition hover:bg-[var(--color-surface-subtle)] focus:bg-[var(--primary-soft)] focus:text-[var(--primary-ink)]"
+                className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-xs font-semibold text-[var(--color-ink)] outline-none transition hover:bg-[var(--color-surface-subtle)] focus:bg-[var(--primary-soft)] focus:text-[var(--primary-ink)]"
               >
                 <Icon size={16} weight="duotone" className="text-[var(--primary)]" aria-hidden />
                 {item.label}

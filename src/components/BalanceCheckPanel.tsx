@@ -10,7 +10,7 @@ import { getLocalTodayISO } from "../utils/safeToSpend";
 const thb = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
 const inputClass =
-  "w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--primary)] shadow-xs";
+  "w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--primary)]";
 
 type SplitDraft = { name: string; amount: string; category: string };
 
@@ -58,9 +58,9 @@ export const BalanceCheckPanel: React.FC<BalanceCheckPanelProps> = ({ account, r
   };
 
   return (
-    <form onSubmit={apply} className="space-y-4 rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary-soft)]/20 p-4" aria-label={t("accounts.checkTitle", { name: account.name })}>
+    <form onSubmit={apply} className="space-y-4 rounded-lg border border-[var(--primary)]/30 bg-[var(--primary-soft)]/20 p-4" aria-label={t("accounts.checkTitle", { name: account.name })}>
       <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-2.5">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--primary-ink)]">{t("accounts.checkTitle", { name: account.name })}</h3>
+        <h3 className="text-xs font-bold text-[var(--primary-ink)]">{t("accounts.checkTitle", { name: account.name })}</h3>
         <button type="button" onClick={onCancel} className="text-xs text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]">{t("accounts.cancel")}</button>
       </div>
 
@@ -138,7 +138,7 @@ export const BalanceCheckPanel: React.FC<BalanceCheckPanelProps> = ({ account, r
                 type="button"
                 onClick={() => setSplits(splits.filter((_, i) => i !== index))}
                 aria-label={t("accounts.removeSplit")}
-                className="row-start-1 col-start-3 self-center rounded-lg p-1.5 text-[var(--rose-ink)] hover:bg-[var(--rose-soft)] sm:col-start-4"
+                className="row-start-1 col-start-3 self-center rounded-md p-1.5 text-[var(--rose-ink)] hover:bg-[var(--rose-soft)] sm:col-start-4"
               >
                 <Trash size={14} />
               </button>
@@ -164,7 +164,7 @@ export const BalanceCheckPanel: React.FC<BalanceCheckPanelProps> = ({ account, r
         <button
           type="submit"
           disabled={!hasActual}
-          className="rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-[var(--primary-contrast)] shadow-xs transition hover:opacity-90 disabled:opacity-50"
+          className="rounded-md bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-[var(--primary-contrast)] transition hover:opacity-90 disabled:opacity-50"
         >
           {difference === 0 ? t("accounts.confirmMatch") : t("accounts.applyCheck")}
         </button>

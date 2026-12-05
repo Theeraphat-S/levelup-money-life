@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckCircle, Circle, Scales, Sparkle, Target } from "./icons";
+import { CheckCircle, Circle, Scales, Target } from "./icons";
 import { LordIcon } from "./common/LordIcon";
 import { useTranslation } from "react-i18next";
 import { useCategories } from "../hooks/useCategories";
@@ -57,17 +57,17 @@ export const MoneyHabitQuests: React.FC<MoneyHabitQuestsProps> = ({ accounts, tr
   const toneClass = { jade: "text-[var(--jade-ink)]", rose: "text-[var(--rose-ink)]", neutral: "text-[var(--color-ink-soft)]" };
 
   return (
-    <section aria-label={t("quests.system.title")} className="space-y-2">
+    <section aria-label={t("quests.system.title")} className="divide-y divide-dashed divide-[var(--color-line)] border-t border-dashed border-[var(--color-line)]">
       {!compact && (
         <div>
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink)]">{t("quests.system.title")}</h4>
+          <h4 className="text-xs font-bold text-[var(--color-ink)]">{t("quests.system.title")}</h4>
           <p className="text-xs text-[var(--color-ink-soft)]">{t("quests.system.subtitle")}</p>
         </div>
       )}
       {rows.map((row) => (
         <div
           key={row.id}
-          className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${row.done ? "border-[var(--jade)]/30 bg-[var(--jade-soft)]/50" : "border-[var(--color-line)] bg-[var(--color-surface)]"}`}
+          className="flex items-center justify-between gap-3 py-2.5"
         >
           <div className="flex min-w-0 items-center gap-3">
             {row.done
@@ -75,13 +75,11 @@ export const MoneyHabitQuests: React.FC<MoneyHabitQuestsProps> = ({ accounts, tr
               : <Circle size={20} weight="duotone" className="shrink-0 text-[var(--color-ink-soft)]" aria-hidden />}
             <span className="shrink-0 text-[var(--primary)]" aria-hidden>{row.icon}</span>
             <div className="min-w-0">
-              <span className="block text-xs font-semibold text-[var(--color-ink)]">{row.title}</span>
+              <span className="block text-sm font-medium text-[var(--color-ink)]">{row.title}</span>
               <span className={`block text-xs ${toneClass[row.tone]}`}>{row.status}</span>
             </div>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--jade)]/25 bg-[var(--jade-soft)] px-2.5 py-1 font-mono text-xs font-bold text-[var(--jade-ink)]">
-            <Sparkle size={12} weight="fill" aria-hidden /> +{row.xp} XP
-          </span>
+          <span className="shrink-0 font-mono text-xs font-semibold text-[var(--amber-ink)]">+{row.xp} XP</span>
         </div>
       ))}
     </section>

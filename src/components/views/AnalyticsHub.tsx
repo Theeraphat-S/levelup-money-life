@@ -149,7 +149,7 @@ export const AnalyticsHub: React.FC<AnalyticsHubProps> = ({
 
       {/* Money that balance checks could not trace, kept apart from known spending */}
       {unaccounted > 0 && (
-        <div role="note" className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3">
+        <div role="note" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3">
           <span className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)]">
             <CategoryIcon category={UNACCOUNTED_CATEGORY} size={18} />
             {t("analytics.unaccountedTitle")}
@@ -177,7 +177,7 @@ export const AnalyticsHub: React.FC<AnalyticsHubProps> = ({
             {insights.map((ins, i) => (
               <div
                 key={i}
-                className={`rounded-xl border p-3.5 text-xs font-medium leading-relaxed ${
+                className={`rounded-md border p-3.5 text-xs font-medium leading-relaxed ${
                   ins.type === "positive"
                     ? "border-[var(--jade)]/30 bg-[var(--jade-soft)] text-[var(--jade-ink)]"
                     : ins.type === "warning"
@@ -211,13 +211,13 @@ export const AnalyticsHub: React.FC<AnalyticsHubProps> = ({
               </p>
             </div>
 
-            <div className="flex gap-1 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-1 shadow-xs self-start sm:self-auto">
+            <div className="flex gap-1 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-1 self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setChartType("donut")}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold transition ${
                   chartType === "donut"
-                    ? "bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs"
+                    ? "bg-[var(--color-surface)] text-[var(--color-ink)]"
                     : "text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]"
                 }`}
               >
@@ -227,9 +227,9 @@ export const AnalyticsHub: React.FC<AnalyticsHubProps> = ({
               <button
                 type="button"
                 onClick={() => setChartType("bar")}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold transition ${
                   chartType === "bar"
-                    ? "bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs"
+                    ? "bg-[var(--color-surface)] text-[var(--color-ink)]"
                     : "text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]"
                 }`}
               >
@@ -314,7 +314,7 @@ export const AnalyticsHub: React.FC<AnalyticsHubProps> = ({
               {chartType === "donut" && (
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                   <span
-                    className="text-xs font-bold uppercase tracking-wider text-[var(--ink-soft)]"
+                    className="text-xs font-bold text-[var(--ink-soft)]"
                     style={{ color: "var(--ink-soft)" }}
                   >
                     Total Outflow
@@ -336,7 +336,7 @@ export const AnalyticsHub: React.FC<AnalyticsHubProps> = ({
                 return (
                   <div
                     key={item.name}
-                    className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-2.5"
+                    className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-2.5"
                   >
                     <div className="flex items-center justify-between text-xs">
                       <span className="flex items-center gap-2 font-semibold text-[var(--color-ink)]">

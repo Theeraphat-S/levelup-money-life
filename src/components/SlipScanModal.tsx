@@ -440,7 +440,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => { if (!isSaving) onClose(); }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#10162B]/60 backdrop-blur-xs"
           />
 
           {/* Modal Card */}
@@ -449,30 +449,28 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={SPRING.overlay}
-            className="relative w-full max-w-4xl max-h-[92vh] overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl z-10 flex flex-col my-auto"
+            className="relative w-full max-w-4xl max-h-[92vh] overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl z-10 flex flex-col my-auto"
           >
-            {/* 1px Liquid Glass Highlight at top edge */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10 z-20" />
 
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-5 sm:px-6 py-3.5 shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shadow-xs">
+                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[var(--primary-soft)] text-[var(--primary-ink)]">
                   <Receipt size={20} weight="duotone" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                    <h2 className="text-sm sm:text-base font-bold tracking-tight text-[var(--color-ink)]">
                       {totalSlips > 1
                         ? t("slipScanner.batchQueueTitle", { count: totalSlips })
                         : t("slipScanner.title")}
                     </h2>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-500/20">
-                      <Sparkle size={11} weight="fill" className="text-emerald-500" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--amber-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--amber-ink)]">
+                      <Sparkle size={11} weight="fill" className="text-[var(--amber)]" />
                       +{totalSlips > 1 ? unsavedCount * 25 : 25} XP
                     </span>
                   </div>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 truncate max-w-[260px] sm:max-w-md mt-0.5">
+                  <p className="text-xs text-[var(--color-ink-soft)] truncate max-w-[260px] sm:max-w-md mt-0.5">
                     {totalSlips > 1
                       ? t("slipScanner.batchCombo", { xp: unsavedCount * 25 })
                       : t("slipScanner.subtitle")}
@@ -485,7 +483,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                   type="button"
                   onClick={() => setIsSettingsOpen(!isSettingsOpen)}
                   title={t("slipScanner.engineSettings")}
-                  className={`rounded-lg p-2 text-xs transition ${
+                  className={`rounded-md p-2 text-xs transition ${
                     isSettingsOpen
                       ? "bg-[var(--color-surface)] text-[var(--color-ink)] border border-[var(--color-line)]"
                       : "text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]"
@@ -494,13 +492,13 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                   <GearSix
                     size={18}
                     weight={geminiApiKey ? "fill" : "regular"}
-                    className={geminiApiKey ? "text-emerald-500" : ""}
+                    className={geminiApiKey ? "text-[var(--jade)]" : ""}
                   />
                 </button>
                 <button
                   type="button"
                   onClick={() => { if (!isSaving) onClose(); }}
-                  className="rounded-lg p-2 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]"
+                  className="rounded-md p-2 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]"
                 >
                   <X size={18} />
                 </button>
@@ -519,7 +517,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                   <div className="space-y-3 max-w-2xl">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Lightning size={16} weight="fill" className="text-amber-500" />
+                        <Lightning size={16} weight="fill" className="text-[var(--amber)]" />
                         <span className="text-xs font-bold text-[var(--color-ink)]">
                           {t("slipScanner.geminiKeyLabel")}
                         </span>
@@ -537,12 +535,12 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                         value={tempApiKey}
                         onChange={(e) => setTempApiKey(e.target.value)}
                         placeholder={t("slipScanner.geminiKeyPlaceholder")}
-                        className="flex-1 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 font-mono text-xs text-[var(--color-ink)] outline-none focus:border-[var(--color-accent)]"
+                        className="flex-1 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 font-mono text-xs text-[var(--color-ink)] outline-none focus:border-[var(--color-accent)]"
                       />
                       <button
                         type="button"
                         onClick={handleSaveApiKey}
-                        className="rounded-xl bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] px-3.5 py-1.5 text-xs font-semibold transition hover:opacity-90 active:scale-[0.98]"
+                        className="rounded-md bg-[var(--color-primary)] text-[var(--color-primary-contrast)] px-3.5 py-1.5 text-xs font-semibold transition hover:opacity-90 active:scale-[0.98]"
                       >
                         {t("slipScanner.saveKey")}
                       </button>
@@ -550,15 +548,16 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                         <button
                           type="button"
                           onClick={handleClearApiKey}
-                          className="rounded-xl border border-[var(--rose)]/30 bg-[var(--rose-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--rose-ink)] hover:opacity-90"
+                          className="rounded-md border border-[var(--rose)]/30 bg-[var(--rose-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--rose-ink)] hover:opacity-90"
                         >
                           {t("slipScanner.removeKey")}
                         </button>
                       )}
                     </div>
                     {apiKeySavedNotice && (
-                      <p className="text-xs font-semibold text-[var(--jade-ink)]">
-                        ✓ {t("slipScanner.keySaved")}
+                      <p className="flex items-center gap-1 text-xs font-semibold text-[var(--jade-ink)]">
+                        <Check size={12} weight="bold" aria-hidden />
+                        {t("slipScanner.keySaved")}
                       </p>
                     )}
                   </div>
@@ -579,14 +578,14 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                     <div
                       key={item.id}
                       onClick={() => setActiveIndex(idx)}
-                      className={`group relative flex items-center gap-2 rounded-xl border p-1.5 transition-all cursor-pointer shrink-0 ${
+                      className={`group relative flex items-center gap-2 rounded-md border p-1.5 transition-all cursor-pointer shrink-0 ${
                         isCurrent
-                          ? "border-[var(--primary)] bg-[var(--primary-soft)] shadow-xs"
+                          ? "border-[var(--primary)] bg-[var(--primary-soft)]"
                           : "border-[var(--color-line)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-subtle)]"
                       }`}
                     >
                       {/* Mini Thumbnail */}
-                      <div className="h-9 w-7 rounded-md overflow-hidden bg-black/10 shrink-0 flex items-center justify-center">
+                      <div className="h-9 w-7 rounded-md overflow-hidden bg-[#10162B]/10 shrink-0 flex items-center justify-center">
                         <img
                           src={item.previewUrl}
                           alt="Thumbnail"
@@ -636,7 +635,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                           removeQueueItem(idx);
                         }}
                         title={t("slipScanner.removeSlip")}
-                        className="opacity-0 group-hover:opacity-100 rounded-md p-1 text-[var(--color-ink-soft)] hover:bg-rose-500/10 hover:text-rose-500 transition"
+                        className="opacity-0 group-hover:opacity-100 rounded-md p-1 text-[var(--color-ink-soft)] hover:bg-[var(--rose-soft)] hover:text-[var(--rose-ink)] transition"
                       >
                         <Trash size={12} />
                       </button>
@@ -656,7 +655,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                 <button
                   type="button"
                   onClick={() => addMoreInputRef.current?.click()}
-                  className="flex items-center gap-1 rounded-xl border border-dashed border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:border-emerald-500 hover:text-emerald-600 transition shrink-0"
+                  className="flex items-center gap-1 rounded-md border border-dashed border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:border-[var(--primary)] hover:text-emerald-600 transition shrink-0"
                 >
                   <Plus size={14} weight="bold" />
                   <span>{t("slipScanner.addMore")}</span>
@@ -676,9 +675,9 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                   onDragLeave={() => setIsDragOver(false)}
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-10 text-center cursor-pointer transition-all duration-200 ${
+                  className={`group relative flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-10 text-center cursor-pointer transition-all duration-200 ${
                     isDragOver
-                      ? "border-emerald-500 bg-emerald-500/5 scale-[1.01]"
+                      ? "border-[var(--primary)] bg-[var(--primary-soft)] scale-[1.01]"
                       : "border-[var(--color-line)] bg-[var(--color-surface-subtle)]/40 hover:border-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
                   }`}
                 >
@@ -691,29 +690,29 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                     className="hidden"
                   />
 
-                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-soft)] group-hover:text-emerald-500 group-hover:scale-105 transition-all shadow-sm">
+                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-soft)] group-hover:text-[var(--primary)] group-hover:scale-105 transition-all">
                     <UploadSimple size={32} weight="duotone" />
                   </div>
 
-                  <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-50 mb-1">
+                  <h3 className="text-sm font-bold text-[var(--color-ink)] mb-1">
                     {t("slipScanner.dropzoneTitle")}
                   </h3>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 max-w-sm mb-4">
+                  <p className="text-xs text-[var(--color-ink-soft)] max-w-sm mb-4">
                     {t("slipScanner.dropzoneHint")}
                   </p>
 
-                  <div className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 dark:bg-emerald-500 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-950 shadow-xs transition hover:opacity-90 active:scale-[0.98]">
+                  <div className="inline-flex items-center gap-2 rounded-md bg-[var(--color-primary)] px-4 py-2 text-xs font-semibold text-[var(--color-primary-contrast)] transition hover:opacity-90 active:scale-[0.98]">
                     <UploadSimple size={15} weight="bold" />
                     <span>Browse Slip Images (Single or Multi-select)</span>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--color-ink-soft)]">
                     <span className="flex items-center gap-1">
-                      <Check size={12} weight="bold" className="text-emerald-500" />
+                      <Check size={12} weight="bold" className="text-[var(--jade)]" />
                       All Thai Banks (Krungthai, KBank, SCB, BBL, etc.)
                     </span>
                     <span className="flex items-center gap-1">
-                      <Check size={12} weight="bold" className="text-emerald-500" />
+                      <Check size={12} weight="bold" className="text-[var(--jade)]" />
                       Batch Upload Multiple Slips
                     </span>
                   </div>
@@ -727,8 +726,8 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   {/* Left Column (5 Cols): Image & Scan Status Card */}
                   <div className="lg:col-span-5 space-y-3.5">
-                    <div className="relative overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-2 shadow-xs group">
-                      <div className="relative aspect-3/4 max-h-[380px] w-full overflow-hidden rounded-xl bg-black/5 dark:bg-black/20 flex items-center justify-center">
+                    <div className="relative overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-2 group">
+                      <div className="relative aspect-3/4 max-h-[380px] w-full overflow-hidden rounded-md bg-[#10162B]/5 dark:bg-[#10162B]/20 flex items-center justify-center">
                         <img
                           src={currentItem.previewUrl}
                           alt={t("ux.slipPreview")}
@@ -742,28 +741,28 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                               initial={{ opacity: 0 }}
                               animate={{ opacity: 1 }}
                               exit={{ opacity: 0 }}
-                              className="absolute inset-0 flex flex-col items-center justify-center bg-black/75 backdrop-blur-xs p-6 text-center text-white"
+                              className="absolute inset-0 flex flex-col items-center justify-center bg-[#10162B]/85 p-6 text-center text-white"
                             >
                               <div className="relative mb-3 flex h-12 w-12 items-center justify-center">
                                 <motion.div
                                   animate={{ rotate: 360 }}
                                   transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
-                                  className="absolute inset-0 rounded-full border-2 border-emerald-400/30 border-t-emerald-400"
+                                  className="absolute inset-0 rounded-full border-2 border-white/25 border-t-white"
                                 />
-                                <Sparkle size={20} weight="fill" className="text-emerald-400 animate-pulse" />
+                                <Sparkle size={20} weight="fill" className="text-white animate-pulse" />
                               </div>
 
                               <p className="text-xs font-bold tracking-tight text-white mb-1">
                                 {t("slipScanner.analyzing")}
                               </p>
-                              <p className="text-xs text-zinc-300 mb-3 font-mono">
+                              <p className="text-xs text-white/75 mb-3 font-mono">
                                 {currentItem.step || "Extracting details..."}
                               </p>
 
                               {/* Progress bar */}
                               <div className="w-full max-w-[180px] h-1.5 rounded-full bg-white/20 overflow-hidden">
                                 <motion.div
-                                  className="h-full w-full origin-left bg-emerald-400"
+                                  className="h-full w-full origin-left bg-white"
                                   initial={{ scaleX: 0 }}
                                   animate={{ scaleX: currentItem.progress / 100 }}
                                   transition={easeOut(DURATION.overlay)}
@@ -782,7 +781,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                         <button
                           type="button"
                           onClick={() => removeQueueItem(activeIndex)}
-                          className="flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold hover:underline"
+                          className="flex items-center gap-1 text-[var(--rose-ink)] font-semibold hover:underline"
                         >
                           <Trash size={13} />
                           <span>{t("slipScanner.removeSlip")}</span>
@@ -792,13 +791,13 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
 
                     {/* Detected Slip Badges Card */}
                     {currentItem.result && currentItem.status !== "analyzing" && (
-                      <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)]/50 p-3.5 space-y-2 text-xs">
+                      <div className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-subtle)]/50 p-3.5 space-y-2 text-xs">
                         <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-1.5">
                           <span className="font-semibold text-[var(--color-ink-soft)]">
                             {t("slipScanner.detectedBank")}
                           </span>
                           <span className="font-bold text-[var(--color-ink)] flex items-center gap-1.5">
-                            <Buildings size={14} weight="duotone" className="text-emerald-600 dark:text-emerald-400" />
+                            <Buildings size={14} weight="duotone" className="text-[var(--primary)]" />
                             {currentItem.result.bankName}
                           </span>
                         </div>
@@ -827,7 +826,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
 
                         <div className="flex items-center justify-between pt-0.5">
                           <span className="font-semibold text-[var(--color-ink-soft)]">{t("ux.engine")}</span>
-                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-[var(--jade-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--jade-ink)]">
                             <CheckCircle size={12} weight="fill" />
                             {currentItem.result.engine === "gemini"
                               ? t("slipScanner.engineGemini")
@@ -845,7 +844,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                       {isSaving && <p role="status">{t("ux.saving")}</p>}
                       {/* Income vs Expense Toggle */}
                       <div>
-                        <div className="grid grid-cols-2 gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-1">
+                        <div className="grid grid-cols-2 gap-2 rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] p-1">
                           <button
                             type="button"
                             onClick={() => {
@@ -854,9 +853,9 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                                 category: currentItem.category === "Income" ? "Food" : currentItem.category,
                               });
                             }}
-                            className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-bold transition group ${
+                            className={`flex items-center justify-center gap-2 rounded-md py-2 text-xs font-bold transition group ${
                               currentItem.type === "expense"
-                                ? "bg-[var(--rose-soft)] text-[var(--rose-ink)] border border-[var(--rose)]/30 shadow-xs"
+                                ? "bg-[var(--rose-soft)] text-[var(--rose-ink)] border border-[var(--rose)]/30"
                                 : "text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface)]"
                             }`}
                           >
@@ -872,9 +871,9 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                             onClick={() => {
                               updateCurrentItem({ type: "income", category: "Income" });
                             }}
-                            className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-bold transition group ${
+                            className={`flex items-center justify-center gap-2 rounded-md py-2 text-xs font-bold transition group ${
                               currentItem.type === "income"
-                                ? "bg-[var(--jade-soft)] text-[var(--jade-ink)] border border-[var(--jade)]/30 shadow-xs"
+                                ? "bg-[var(--jade-soft)] text-[var(--jade-ink)] border border-[var(--jade)]/30"
                                 : "text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface)]"
                             }`}
                           >
@@ -895,7 +894,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                             {t("quickAdd.amountLabel")}
                           </label>
                           <div
-                            className={`flex items-center rounded-xl border bg-[var(--color-surface)] px-3.5 py-2 transition shadow-xs ${
+                            className={`flex items-center rounded-md border bg-[var(--color-surface)] px-3.5 py-2 transition ${
                               currentItem.type === "expense"
                                 ? "border-[var(--color-line)] focus-within:border-[var(--rose)] focus-within:ring-2 focus-within:ring-[var(--rose)]/20"
                                 : "border-[var(--color-line)] focus-within:border-[var(--jade)] focus-within:ring-2 focus-within:ring-[var(--jade)]/20"
@@ -933,7 +932,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                               {t("quickAdd.dateLabel")}
                             </label>
                             {!currentItem.hasDetectedDate && (
-                              <span className="text-xs text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1">
+                              <span className="text-xs text-[var(--amber-ink)] font-semibold flex items-center gap-1">
                                 <Warning size={11} weight="fill" /> {t("slipScanner.dateWarningBadge")}
                               </span>
                             )}
@@ -945,7 +944,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                             className="w-full"
                           />
                           {!currentItem.hasDetectedDate && (
-                            <p className="mt-1 text-xs text-amber-600 dark:text-amber-400 font-medium">
+                            <p className="mt-1 text-xs text-[var(--amber-ink)] font-medium">
                               {t("slipScanner.dateNotDetected")}
                             </p>
                           )}
@@ -963,7 +962,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                           placeholder={t("quickAdd.namePlaceholder")}
                           value={currentItem.name}
                           onChange={(e) => updateCurrentItem({ name: e.target.value })}
-                          className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-accent)] shadow-xs font-medium"
+                          className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-accent)] font-medium"
                         />
                       </div>
 
@@ -1005,7 +1004,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                           placeholder={t("quickAdd.notesPlaceholder")}
                           value={currentItem.notes}
                           onChange={(e) => updateCurrentItem({ notes: e.target.value })}
-                          className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs text-[var(--color-ink)] outline-none focus:border-[var(--primary)] font-mono"
+                          className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs text-[var(--color-ink)] outline-none focus:border-[var(--primary)] font-mono"
                         />
                       </div>
 
@@ -1027,7 +1026,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                       </div>
 
                       {formError && (
-                        <div className="flex items-center gap-2 rounded-xl border border-[var(--rose)]/30 bg-[var(--rose-soft)] px-3 py-2 text-xs font-medium text-[var(--rose-ink)]">
+                        <div className="flex items-center gap-2 rounded-md border border-[var(--rose)]/30 bg-[var(--rose-soft)] px-3 py-2 text-xs font-medium text-[var(--rose-ink)]">
                           <WarningCircle size={16} weight="bold" className="shrink-0" />
                           <span>{formError}</span>
                         </div>
@@ -1038,7 +1037,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                         <button
                           type="button"
                           onClick={() => { if (!isSaving) onClose(); }}
-                          className="rounded-xl px-3 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] transition"
+                          className="rounded-md px-3 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] transition"
                         >
                           {t("quickAdd.cancel")}
                         </button>
@@ -1048,7 +1047,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                             <button
                               type="button"
                               onClick={handleSaveAllBatch}
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--jade)]/40 bg-[var(--jade-soft)] hover:opacity-95 px-3.5 py-2.5 text-xs font-semibold text-[var(--jade-ink)] shadow-xs transition active:scale-[0.98]"
+                              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--jade)]/40 bg-[var(--jade-soft)] hover:opacity-95 px-3.5 py-2.5 text-xs font-semibold text-[var(--jade-ink)] transition active:scale-[0.98]"
                             >
                               <Sparkle size={15} weight="fill" className="text-[var(--jade)]" />
                               <span>{t("slipScanner.saveAll", { count: unsavedCount, xp: unsavedCount * 25 })}</span>
@@ -1058,7 +1057,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
                           <button
                             type="submit"
                             disabled={currentItem.status === "analyzing"}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] px-4 py-2.5 text-xs font-semibold shadow-sm transition hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-primary)] text-[var(--color-primary-contrast)] px-4 py-2.5 text-xs font-semibold transition hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
                           >
                             <span>{totalSlips > 1 ? t("slipScanner.saveNext") : t("slipScanner.confirmSave", { xp: 25 })}</span>
                             {totalSlips > 1 && <ArrowRight size={14} weight="bold" />}

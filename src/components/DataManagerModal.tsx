@@ -167,7 +167,7 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#10162B]/40 backdrop-blur-xs"
           />
 
           <motion.div
@@ -175,10 +175,8 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={SPRING.overlay}
-            className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl z-10"
+            className="relative w-full max-w-lg overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl z-10"
           >
-            {/* 1px Inner Liquid Glass Highlight */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/40 dark:bg-white/10" />
 
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-6 py-4">
@@ -193,7 +191,7 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]"
+                className="rounded-md p-1.5 text-[var(--color-ink-soft)] hover:bg-[var(--color-line-subtle)] hover:text-[var(--color-ink)]"
               >
                 <X size={18} />
               </button>
@@ -202,7 +200,7 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
             <div className="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
               {feedback && (
                 <div
-                  className={`flex items-center gap-2 rounded-xl p-3 text-xs font-medium ${
+                  className={`flex items-center gap-2 rounded-md p-3 text-xs font-medium ${
                     feedback.type === "success"
                       ? "bg-[var(--jade-soft)] text-[var(--jade-ink)] border border-[var(--jade)]/30"
                       : "bg-[var(--rose-soft)] text-[var(--rose-ink)] border border-[var(--rose)]/30"
@@ -214,7 +212,7 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
               )}
 
               {/* CSV Section */}
-              <div className="rounded-xl border border-[var(--color-line)] p-4 bg-[var(--color-surface-subtle)]">
+              <div className="rounded-md border border-[var(--color-line)] p-4 bg-[var(--color-surface-subtle)]">
                 <div className="flex items-center gap-2 mb-1 text-sm font-semibold text-[var(--color-ink)]">
                   <FileCsv size={18} weight="duotone" className="text-[var(--primary)]" />
                   <span>{t("dataManager.csvSection")}</span>
@@ -226,14 +224,14 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
                   <button
                     type="button"
                     onClick={handleExportCSV}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition"
                   >
                     <ArrowDown size={14} /> {t("dataManager.exportCSV")}
                   </button>
                   <button
                     type="button"
                     onClick={() => csvInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition"
                   >
                     <ArrowUp size={14} /> {t("dataManager.importCSV")}
                   </button>
@@ -248,7 +246,7 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
               </div>
 
               {/* JSON Section */}
-              <div className="rounded-xl border border-[var(--color-line)] p-4 bg-[var(--color-surface-subtle)]">
+              <div className="rounded-md border border-[var(--color-line)] p-4 bg-[var(--color-surface-subtle)]">
                 <div className="flex items-center gap-2 mb-1 text-sm font-semibold text-[var(--color-ink)]">
                   <FileCode size={18} weight="duotone" className="text-[var(--moss)]" />
                   <span>{t("dataManager.jsonSection")}</span>
@@ -260,14 +258,14 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
                   <button
                     type="button"
                     onClick={handleExportJSON}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition"
                   >
                     <ArrowDown size={14} /> {t("dataManager.exportJSON")}
                   </button>
                   <button
                     type="button"
                     onClick={() => jsonInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition"
                   >
                     <ArrowUp size={14} /> {t("dataManager.restoreJSON")}
                   </button>
@@ -282,7 +280,7 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
               </div>
 
               {/* Danger Zone */}
-              <div className="rounded-xl border border-[var(--rose)]/30 bg-[var(--rose-soft)]/50 p-4">
+              <div className="rounded-md border border-[var(--rose)]/30 bg-[var(--rose-soft)]/50 p-4">
                 <div className="flex items-center gap-2 mb-1 text-sm font-semibold text-[var(--rose-ink)]">
                   <Warning size={18} weight="fill" className="text-[var(--rose)]" />
                   <span>{t("dataManager.dangerZone")}</span>
@@ -293,7 +291,7 @@ export const DataManagerModal: React.FC<DataManagerModalProps> = ({
                 <button
                   type="button"
                   onClick={handleResetConfirm}
-                  className="rounded-lg bg-[var(--rose)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 transition shadow-xs"
+                  className="rounded-md bg-[var(--rose)] px-3 py-1.5 text-xs font-semibold text-[var(--color-primary-contrast)] hover:opacity-90 transition"
                 >
                   {t("dataManager.resetData")}
                 </button>

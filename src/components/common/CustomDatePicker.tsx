@@ -259,14 +259,14 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         aria-controls={datepickerId}
         aria-label={ariaLabel || displayLabel}
         onClick={() => !disabled && setIsOpen(!isOpen)}
-        className={`group relative flex w-full items-center justify-between gap-2 rounded-xl border font-mono font-medium transition-all duration-200 outline-none select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`group relative flex w-full items-center justify-between gap-2 rounded-md border font-mono font-medium transition-all duration-200 outline-none select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
           isSmall
             ? "px-2.5 py-1 text-xs"
             : "px-3 py-2 text-xs sm:text-sm"
         } ${
           isOpen
             ? "border-[var(--primary)] bg-[var(--color-surface)] shadow-[0_0_0_2px_rgba(77,142,117,0.15)]"
-            : "border-[var(--color-line)] bg-[var(--color-surface)] hover:border-[var(--primary)]/70 hover:bg-[var(--color-surface-hover)] shadow-xs"
+            : "border-[var(--color-line)] bg-[var(--color-surface)] hover:border-[var(--primary)]/70 hover:bg-[var(--color-surface-hover)]"
         }`}
       >
         <div className="flex items-center gap-2 truncate">
@@ -306,7 +306,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
             animate={{ opacity: 1, y: 6, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.96 }}
             transition={SPRING.state}
-            className={`absolute z-50 w-72 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)]/95 p-3.5 backdrop-blur-xl shadow-2xl outline-none ${
+            className={`absolute z-50 w-72 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)]/95 p-3.5 backdrop-blur-xl shadow-2xl outline-none ${
               align === "right" ? "right-0" : "left-0"
             }`}
           >
@@ -319,7 +319,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                     ? () => setViewYear((y) => y - 12)
                     : prevMonth
                 }
-                className="flex h-7 w-7 items-center justify-center rounded-lg text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] active:scale-95"
+                className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] active:scale-95"
                 aria-label={t("calendar.prevMonth")}
               >
                 <CaretLeft size={16} weight="bold" />
@@ -330,7 +330,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                 <button
                   type="button"
                   onClick={() => setViewMode(viewMode === "months" ? "days" : "months")}
-                  className={`rounded-lg px-2 py-1 text-xs font-bold transition ${
+                  className={`rounded-md px-2 py-1 text-xs font-bold transition ${
                     viewMode === "months"
                       ? "bg-[var(--primary-soft)] text-[var(--primary-ink)]"
                       : "text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
@@ -341,7 +341,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                 <button
                   type="button"
                   onClick={() => setViewMode(viewMode === "years" ? "days" : "years")}
-                  className={`rounded-lg px-2 py-1 font-mono text-xs font-bold transition ${
+                  className={`rounded-md px-2 py-1 font-mono text-xs font-bold transition ${
                     viewMode === "years"
                       ? "bg-[var(--primary-soft)] text-[var(--primary-ink)]"
                       : "text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
@@ -358,7 +358,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                     ? () => setViewYear((y) => y + 12)
                     : nextMonth
                 }
-                className="flex h-7 w-7 items-center justify-center rounded-lg text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] active:scale-95"
+                className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] active:scale-95"
                 aria-label={t("calendar.nextMonth")}
               >
                 <CaretRight size={16} weight="bold" />
@@ -378,9 +378,9 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                         setViewMonth(idx);
                         setViewMode("days");
                       }}
-                      className={`rounded-xl py-2 text-xs font-medium transition active:scale-95 ${
+                      className={`rounded-md py-2 text-xs font-medium transition active:scale-95 ${
                         isCurrent
-                          ? "bg-[var(--primary)] text-white font-bold shadow-xs"
+                          ? "bg-[var(--primary)] text-[var(--color-primary-contrast)] font-bold"
                           : "text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
                       }`}
                     >
@@ -404,9 +404,9 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                         setViewYear(yr);
                         setViewMode("months");
                       }}
-                      className={`rounded-xl py-2 font-mono text-xs font-medium transition active:scale-95 ${
+                      className={`rounded-md py-2 font-mono text-xs font-medium transition active:scale-95 ${
                         isCurrent
-                          ? "bg-[var(--primary)] text-white font-bold shadow-xs"
+                          ? "bg-[var(--primary)] text-[var(--color-primary-contrast)] font-bold"
                           : "text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
                       }`}
                     >
@@ -448,9 +448,9 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                           onChange(cell.iso);
                           setIsOpen(false);
                         }}
-                        className={`relative flex h-8 w-8 mx-auto items-center justify-center rounded-xl font-mono text-xs transition-all duration-150 active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-30 ${
+                        className={`relative flex h-8 w-8 mx-auto items-center justify-center rounded-md font-mono text-xs transition-all duration-150 active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-30 ${
                           cell.isSelected
-                            ? "bg-[var(--primary)] text-white font-bold shadow-md shadow-[var(--primary)]/30 scale-105 z-10 ring-2 ring-[var(--primary)]/40"
+                            ? "bg-[var(--primary)] text-[var(--color-primary-contrast)] font-bold shadow-md shadow-[var(--primary)]/30 scale-105 z-10 ring-2 ring-[var(--primary)]/40"
                             : cell.isToday
                             ? "border border-[var(--primary)] text-[var(--primary-ink)] font-bold bg-[var(--primary-soft)]/40 hover:bg-[var(--primary-soft)]"
                             : cell.isCurrentMonth
@@ -480,7 +480,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                   setViewMonth(today.month);
                   setIsOpen(false);
                 }}
-                className="flex items-center gap-1 rounded-lg px-2 py-1 font-semibold text-[var(--primary-ink)] transition hover:bg-[var(--primary-soft)] active:scale-95"
+                className="flex items-center gap-1 rounded-md px-2 py-1 font-semibold text-[var(--primary-ink)] transition hover:bg-[var(--primary-soft)] active:scale-95"
               >
                 <Sparkle size={13} weight="fill" className="text-[var(--primary)]" />
                 <span>{t("calendar.today")}</span>
@@ -494,7 +494,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                       onChange("");
                       setIsOpen(false);
                     }}
-                    className="flex items-center gap-1 rounded-lg px-2 py-1 text-[var(--rose-ink)] transition hover:bg-[var(--rose-soft)] active:scale-95"
+                    className="flex items-center gap-1 rounded-md px-2 py-1 text-[var(--rose-ink)] transition hover:bg-[var(--rose-soft)] active:scale-95"
                   >
                     <X size={12} weight="bold" />
                     <span>{t("calendar.clear")}</span>
@@ -504,7 +504,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="rounded-lg px-2.5 py-1 text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] active:scale-95"
+                  className="rounded-md px-2.5 py-1 text-[var(--color-ink-soft)] transition hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] active:scale-95"
                 >
                   {t("calendar.close")}
                 </button>

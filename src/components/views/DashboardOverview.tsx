@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  ArrowRight,
   ChartLineUp,
-  CalendarDots,
   CheckCircle,
   Circle,
   Coins,
@@ -12,11 +10,11 @@ import {
   Scales,
   ShieldCheck,
   Sparkle,
-  Wallet,
 } from "../icons";
 import { useTranslation } from "react-i18next";
 import { useCategories } from "../../hooks/useCategories";
 import { BentoCard } from "../common/BentoCard";
+import { Guilloche } from "../common/Guilloche";
 import { MetricTile } from "../common/MetricTile";
 import { TactileButton } from "../common/TactileButton";
 import { FloatingReward, type FloatingRewardItem } from "../common/FloatingReward";
@@ -133,6 +131,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
     recurringBills,
     savingsGoals,
   });
+  const isCurrentMonth = activeMonth === today.slice(0, 7);
   const reservedPercent = safeToSpend.monthSpendableBudget > 0
     ? Math.min(100, Math.max(0, ((safeToSpend.monthSpent + safeToSpend.unpaidBillsTotal) / safeToSpend.monthSpendableBudget) * 100))
     : 100;
@@ -164,39 +163,41 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <BentoCard className="lg:col-span-7" header={
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-sm font-bold tracking-tight text-[var(--color-ink)]">
-              <Wallet size={19} weight="duotone" className="text-[var(--primary)]" />
-              {t("safeToSpend.dashboardTitle")}
-            </h2>
-            <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${safeToSpend.status === "critical" ? "bg-[var(--rose-soft)] text-[var(--rose-ink)]" : safeToSpend.status === "caution" ? "bg-[var(--amber-soft)] text-[var(--amber-ink)]" : "bg-[var(--jade-soft)] text-[var(--jade-ink)]"}`}>
-              {t(`safeToSpend.${safeToSpend.status}`)}
-            </span>
-          </div>
-        }>
-          <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div>
-              <p className="text-xs font-semibold text-[var(--color-ink-soft)]">{t("safeToSpend.monthAvailable")}</p>
-              <p className={`mt-1 font-mono text-3xl font-bold tracking-tight ${safeToSpend.shortfall > 0 ? "text-[var(--rose-ink)]" : "text-[var(--jade-ink)]"}`}>฿{thb.format(Math.max(0, safeToSpend.monthRemaining))}</p>
-              {safeToSpend.shortfall > 0 && <p className="mt-1 text-xs font-semibold text-[var(--rose-ink)]">{t("safeToSpend.shortfall", { amount: thb.format(safeToSpend.shortfall) })}</p>}
-              {safeToSpend.shortfall === 0 && <p className="mt-1 text-xs text-[var(--color-ink-soft)]">{t("safeToSpend.daysLeft", { days: safeToSpend.daysRemainingInMonth })}</p>}
+        {/* The figure people open the app for, printed over a banknote engraving */}
+        <section className="relative overflow-hidden rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] lg:col-span-7" aria-labelledby="safe-to-spend-title">
+          <Guilloche className="absolute inset-x-0 top-8 h-32 w-full opacity-70" />
+          <div className="relative p-5 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="safe-to-spend-title" className="text-sm font-semibold text-[var(--color-ink-soft)]">
+                {isCurrentMonth ? t("safeToSpend.dailyAverage") : t("safeToSpend.monthLeftLabel")}
+              </h2>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${safeToSpend.status === "critical" ? "bg-[var(--rose-soft)] text-[var(--rose-ink)]" : safeToSpend.status === "caution" ? "bg-[var(--amber-soft)] text-[var(--amber-ink)]" : "bg-[var(--jade-soft)] text-[var(--jade-ink)]"}`}>
+                {t(`safeToSpend.${safeToSpend.status}`)}
+              </span>
             </div>
-            <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2.5 sm:text-right">
-              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--color-ink-soft)] sm:justify-end"><CalendarDots size={13} />{activeMonth === today.slice(0, 7) ? t("safeToSpend.dailyAverage") : t("safeToSpend.monthLeftLabel")}</p>
-              <p className="mt-1 font-mono text-lg font-bold text-[var(--color-ink)]">฿{thb.format(activeMonth === today.slice(0, 7) ? safeToSpend.dailySafeToSpend : Math.max(0, safeToSpend.monthRemaining))}</p>
+            <p className={`mt-2 font-mono text-5xl font-bold leading-none tracking-tight sm:text-6xl ${safeToSpend.shortfall > 0 ? "text-[var(--rose-ink)]" : "text-[var(--color-ink)]"}`}>
+              ฿{thb.format(isCurrentMonth ? safeToSpend.dailySafeToSpend : Math.max(0, safeToSpend.monthRemaining))}
+            </p>
+            {safeToSpend.shortfall > 0 ? (
+              <p className="mt-3 text-sm font-semibold text-[var(--rose-ink)]">{t("safeToSpend.shortfall", { amount: thb.format(safeToSpend.shortfall) })}</p>
+            ) : (
+              <p className="mt-3 text-sm text-[var(--color-ink-soft)]">
+                {t("safeToSpend.monthAvailable")} <span className="font-mono font-semibold text-[var(--color-ink)]">฿{thb.format(Math.max(0, safeToSpend.monthRemaining))}</span>
+                {isCurrentMonth && <span className="block">{t("safeToSpend.daysLeft", { days: safeToSpend.daysRemainingInMonth })}</span>}
+              </p>
+            )}
+
+            <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-[var(--color-line)]" role="img" aria-label={t("safeToSpend.progressDescription", { percent: Math.round(reservedPercent) })}>
+              <motion.div className={`h-full w-full origin-left rounded-full ${safeToSpend.shortfall > 0 ? "bg-[var(--rose)]" : "bg-[var(--primary)]"}`} initial={shouldReduceMotion ? { scaleX: reservedPercent / 100 } : { scaleX: 0 }} animate={{ scaleX: reservedPercent / 100 }} transition={{ duration: shouldReduceMotion ? 0 : 0.35 }} />
             </div>
+            <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-dashed border-[var(--color-line)] pt-4 text-xs">
+              <div><dt className="text-[var(--color-ink-soft)]">{t("safeToSpend.monthSpentLabel")}</dt><dd className="mt-0.5 font-mono text-sm font-semibold text-[var(--color-ink)]">฿{thb.format(safeToSpend.monthSpent)}</dd></div>
+              <div><dt className="text-[var(--color-ink-soft)]">{t("safeToSpend.unpaidBills")}</dt><dd className="mt-0.5 font-mono text-sm font-semibold text-[var(--color-ink)]">฿{thb.format(safeToSpend.unpaidBillsTotal)}</dd></div>
+              <div><dt className="text-[var(--color-ink-soft)]">{t("safeToSpend.plannedSavings")}</dt><dd className="mt-0.5 font-mono text-sm font-semibold text-[var(--color-ink)]">฿{thb.format(safeToSpend.plannedSavingsAmount)}</dd></div>
+            </dl>
+            <p className="mt-3 max-w-prose text-xs leading-relaxed text-[var(--color-ink-faint)]">{t("ux.budgetExplanation", { amount: thb.format(income) })}</p>
           </div>
-          <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--color-line)]" aria-label={t("safeToSpend.progressDescription", { percent: Math.round(reservedPercent) })}>
-            <motion.div className={`h-full w-full origin-left rounded-full ${safeToSpend.shortfall > 0 ? "bg-[var(--rose)]" : "bg-[var(--jade)]"}`} initial={shouldReduceMotion ? { scaleX: reservedPercent / 100 } : { scaleX: 0 }} animate={{ scaleX: reservedPercent / 100 }} transition={{ duration: shouldReduceMotion ? 0 : 0.35 }} />
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-3">
-            <div><p className="text-[var(--color-ink-soft)]">{t("safeToSpend.monthSpentLabel")}</p><p className="mt-0.5 font-mono font-bold text-[var(--color-ink)]">฿{thb.format(safeToSpend.monthSpent)}</p></div>
-            <div><p className="text-[var(--color-ink-soft)]">{t("safeToSpend.unpaidBills")}</p><p className="mt-0.5 font-mono font-bold text-[var(--color-ink)]">฿{thb.format(safeToSpend.unpaidBillsTotal)}</p></div>
-            <div><p className="text-[var(--color-ink-soft)]">{t("safeToSpend.plannedSavings")}</p><p className="mt-0.5 font-mono font-bold text-[var(--color-ink)]">฿{thb.format(safeToSpend.plannedSavingsAmount)}</p></div>
-          </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-[var(--color-ink-faint)]">{t("ux.budgetExplanation", { amount: thb.format(income) })}</p>
-        </BentoCard>
+        </section>
         <div className="lg:col-span-5"><AccountBalancesCard accounts={accounts} transactions={transactions} transfers={transfers} onOpenAccounts={onOpenAccounts} /></div>
       </div>
 
@@ -274,12 +275,11 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary-ink)] hover:underline transition"
               >
                 <span>{t("tabs.budget")}</span>
-                <ArrowRight size={13} />
               </button>
             </div>
           }
         >
-          <div className="space-y-4">
+          <div className="divide-y divide-dashed divide-[var(--color-line)]">
             {(["Needs", "Wants", "Savings"] as const).map((bucketKey) => {
               const alloc = allocations.find((a) => a.label.toLowerCase().includes(bucketKey.toLowerCase()));
               const percent = alloc ? alloc.percent : bucketKey === "Needs" ? 50 : bucketKey === "Wants" ? 30 : 20;
@@ -289,7 +289,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               const isOver = actual > plannedBudget && plannedBudget > 0;
 
               return (
-                <div key={bucketKey} className="rounded-xl border border-[var(--color-line)] p-3.5 bg-[var(--color-surface-subtle)]">
+                <div key={bucketKey} className="py-3.5 first:pt-0 last:pb-0">
                   <div className="flex items-center justify-between text-xs font-semibold">
                     <span className="text-[var(--color-ink)]">
                       {t(`alloc.${bucketKey}`)} ({percent}%)
@@ -302,7 +302,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                     </span>
                   </div>
 
-                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--color-line)]">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-line)]">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
                         isOver
@@ -342,50 +342,42 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   {t("quests.title")}
                 </h3>
               </div>
-              <span className="rounded-full bg-[var(--jade-soft)] px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--jade-ink)] border border-[var(--jade)]/30">
+              <span className="rounded-full bg-[var(--amber-soft)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--amber-ink)]">
                 {completedQuests}/{quests.length}
               </span>
             </div>
           }
         >
-          <div className="space-y-2.5">
+          <ul className="divide-y divide-dashed divide-[var(--color-line)]">
             {quests.slice(0, 3).map((quest) => (
-              <div
-                key={quest.id}
-                onClick={(e) => handleQuestClick(quest, e)}
-                className={`flex cursor-pointer items-center justify-between rounded-xl border p-3 transition ${
-                  quest.done
-                    ? "border-[var(--jade)]/30 bg-[var(--jade-soft)]/50 text-[var(--color-ink-soft)]"
-                    : "border-[var(--color-line)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-subtle)] text-[var(--color-ink)]"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  {quest.done ? (
-                    <CheckCircle size={20} weight="fill" className="text-[var(--jade)] shrink-0" />
-                  ) : (
-                    <Circle size={20} weight="duotone" className="text-[var(--color-ink-soft)] shrink-0" />
-                  )}
-                  <div>
-                    <div
-                      className={`text-xs font-semibold ${
-                        quest.done ? "line-through text-[var(--color-ink-soft)] opacity-70" : "text-[var(--color-ink)]"
-                      }`}
-                    >
-                      {displayQuestTitle(quest, t)}
-                    </div>
-                    <div className="font-mono text-xs text-[var(--color-ink-soft)]">
-                      {quest.date}
-                    </div>
-                  </div>
-                </div>
-                <span className="font-mono text-xs font-bold text-[var(--jade-ink)] bg-[var(--jade-soft)] px-2 py-0.5 rounded-md border border-[var(--jade)]/25 shrink-0">
-                  +{quest.xp} XP
-                </span>
-              </div>
+              <li key={quest.id}>
+                <button
+                  type="button"
+                  aria-pressed={quest.done}
+                  onClick={(e) => handleQuestClick(quest, e)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-sm py-2.5 text-left transition-colors hover:bg-[var(--color-surface-subtle)]"
+                >
+                  <span className="flex items-center gap-3">
+                    {quest.done ? (
+                      <CheckCircle size={20} weight="fill" className="text-[var(--jade)] shrink-0" />
+                    ) : (
+                      <Circle size={20} weight="duotone" className="text-[var(--color-ink-soft)] shrink-0" />
+                    )}
+                    <span>
+                      <span className={`block text-sm font-medium ${quest.done ? "line-through text-[var(--color-ink-soft)]" : "text-[var(--color-ink)]"}`}>
+                        {displayQuestTitle(quest, t)}
+                      </span>
+                      <span className="block font-mono text-xs text-[var(--color-ink-faint)]">{quest.date}</span>
+                    </span>
+                  </span>
+                  <span className="shrink-0 font-mono text-xs font-semibold text-[var(--amber-ink)]">+{quest.xp} XP</span>
+                </button>
+              </li>
             ))}
-
+          </ul>
+          <div>
             {quests.length === 0 && (
-              <div className="rounded-xl bg-[var(--color-surface-subtle)] p-4 text-center text-xs text-[var(--color-ink-soft)]">
+              <div className="py-4 text-sm text-[var(--color-ink-soft)]">
                 {t("quests.empty")}
               </div>
             )}
@@ -402,12 +394,11 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary-ink)] hover:underline transition"
             >
               <span>{t("tabs.quests")}</span>
-              <ArrowRight size={13} />
             </button>
             <TactileButton
               type="button"
               onClick={onOpenQuickAdd}
-              className="rounded-lg bg-[#1C5954] text-[#FEFFFC] dark:bg-[#76AA9D] dark:text-[#071B1A] px-3 py-1.5 text-xs font-bold hover:opacity-90 transition shadow-xs"
+              className="rounded-md bg-[var(--color-primary)] text-[var(--color-primary-contrast)] px-3 py-1.5 text-xs font-bold hover:opacity-90 transition"
             >
               + {t("header.quickAdd")}
             </TactileButton>
@@ -432,7 +423,6 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary-ink)] hover:underline transition"
               >
                 <span>{t("tabs.savings")}</span>
-                <ArrowRight size={13} />
               </button>
             </div>
           }
@@ -447,15 +437,15 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   tabIndex={0}
                   onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActiveTab("savings"); } }}
                   onClick={() => setActiveTab("savings")}
-                  className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-subtle)]/60 p-3 hover:bg-[var(--color-surface-subtle)] cursor-pointer transition"
+                  className="rounded-md border border-dashed border-[var(--color-line)] p-3 hover:bg-[var(--color-surface-subtle)] cursor-pointer transition-colors"
                 >
                   <div className="flex items-center justify-between text-xs font-bold text-[var(--color-ink)] mb-1">
                     <span className="truncate">{goal.title}</span>
                     <span className="font-mono text-[var(--jade-ink)]">{pct}%</span>
                   </div>
-                  <div className="relative h-2 w-full overflow-hidden rounded-full bg-[var(--color-line)]/50">
+                  <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-line)]">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#1C5954] to-[#4D8E75] dark:from-[#76AA9D] dark:to-[#8BB999]"
+                      className="h-full rounded-full bg-[var(--color-jade)]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -488,10 +478,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab("ledger")}
-              className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition shadow-xs"
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition"
             >
               <span>{t("tabs.ledger")}</span>
-              <ArrowRight size={14} />
             </button>
           </div>
         }
@@ -499,7 +488,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         <div className="overflow-x-auto">
           <table className="min-w-full border-separate border-spacing-0 text-sm">
             <thead>
-              <tr className="text-left text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]">
+              <tr className="text-left text-xs font-bold text-[var(--color-ink-soft)]">
                 <th className="py-2.5 px-3">{t("expense.name")}</th>
                 <th className="py-2.5 px-3">{t("expense.category")}</th>
                 <th className="py-2.5 px-3">{t("expense.date")}</th>
