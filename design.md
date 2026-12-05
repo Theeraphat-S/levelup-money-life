@@ -30,7 +30,7 @@
 | Desktop | Tauri v2 |
 | Styling | Tailwind CSS **v4** (`@tailwindcss/postcss`) |
 | Animation | Motion v12 (`motion/react`) |
-| Icons (static) | `iconsax-react` via `src/components/icons` (never import it directly in components) |
+| Icons (static) | IconMCP SVGs in `src/components/icons/glyphData.ts`, used via `src/components/icons` |
 | Icons (animated) | Lordicon Wired Outline (free set) via `LordIcon` + `lottie-web` light player |
 | Font (body) | `Sarabun` (`@fontsource/sarabun`, 400–800) |
 | Font (amounts, headings, game layer) | `Bai Jamjuree` (`@fontsource/bai-jamjuree`, 500–700) |
@@ -343,30 +343,30 @@ const container = { animate: { transition: { delayChildren: stagger(0.04) } } };
 
 ---
 
-## 8. Icon Usage (Iconsax + Lordicon)
+## 8. Icon Usage (IconMCP + Lordicon)
 
-Import จาก `src/components/icons` เท่านั้น ห้าม import `iconsax-react` ตรงๆ
+Import จาก `src/components/icons` เท่านั้น ห้ามใช้ `GLYPHS` ตรงๆ ใน component
 
-- `index.tsx` — wrapper ที่แปลง prop `weight` เป็น Iconsax variant และคงชื่อ export เดิม (`Plus`, `Trash`, `CheckCircle` …)
-- `glyphs.tsx` — ไอคอนที่ Iconsax ไม่มี (Check, X, Circle, Fire, TShirt) วาดตาม grid และเส้น 1.5px เดียวกัน
+- `glyphData.ts` — SVG markup จาก IconMCP (`get_icon` แบบ `duotone`, grid 16 หน่วย) ส่วน tint อ่านค่าความเข้มจาก `--icon-tint` ถ้าจะเพิ่มไอคอนให้ดึงจาก IconMCP แล้วเพิ่มในไฟล์นี้
+- `index.tsx` — `fromGlyph` แปลง prop `weight` เป็นความหนาเส้นและความเข้ม tint และคงชื่อ export เดิม (`Plus`, `Trash`, `CheckCircle` …)
 - `utils/iconKeys.ts` — รายการ key, alias ของค่าเก่า (emoji / ชื่อ Phosphor) และ `resolveIconKey` เป็น pure data ไม่ import React ชั้นข้อมูลใช้ไฟล์นี้
 - `registry.tsx` — ไอคอนที่ **เก็บเป็นข้อมูล** (preset, หมวดหมู่, เป้าหมายออม) เก็บเป็น key เช่น `coffee`, `meal`, `transit` ไม่ผูกกับไลบรารี ค่าเก่าถูกแปลงตอนโหลดแล้วเขียนกลับ DB หนึ่งครั้ง ถ้าจะเพิ่มไอคอนให้เพิ่มใน `ICON_KEYS` (utils/iconKeys.ts) และ `ICONS` (registry.tsx) TypeScript จะบังคับให้ทั้งสองตรงกัน
 - ใช้ `<AppIcon name={...} />` เมื่อแสดงค่าที่มาจากข้อมูล และ `<PresetIcon />` สำหรับ preset (สีตามหมวดหมู่)
 
 ### 8.1 Weight Convention
 
-| Context | Weight | Iconsax variant |
+| Context | Weight | IconMCP render |
 |---|---|---|
-| UI ทั่วไป (nav, ปุ่ม, header) | `regular` / `bold` | Linear |
-| Active, badge, status, เน้น | `fill` | Bold |
-| Preset, หมวดหมู่, ไอคอนตกแต่ง | `duotone` | Bulk |
+| UI ทั่วไป (nav, ปุ่ม, header) | `regular` / `bold` | outline (bold = เส้นหนาขึ้น) |
+| Active, badge, status, เน้น | `fill` | outline หนา + tint เข้ม (IconMCP ไม่มีแบบทึบ) |
+| Preset, หมวดหมู่, ไอคอนตกแต่ง | `duotone` | outline + tint อ่อน |
 
 ### 8.1.1 Animated icons (Lordicon)
 
 ใช้ `LordIcon` ได้ไม่เกินจุดสำคัญ: level-up (`confetti`), quest สำเร็จ (`medal`), บันทึกรายการสำเร็จ (`check`), balance ตรงกัน (`scale`), empty state ของรายการ (`coins`) และเป้าหมายออม (`piggy-bank`)
 
 - เล่นครั้งเดียว ไม่วนซ้ำ สีวาดใหม่ตามธีมตอนรันจึงใช้ได้ทั้ง light/dark
-- ต้องส่ง `fallback` เป็นไอคอน Iconsax เสมอ จะแสดงแทนเมื่อผู้ใช้ตั้ง `prefers-reduced-motion`
+- ต้องส่ง `fallback` เป็นไอคอนจาก `src/components/icons` เสมอ จะแสดงแทนเมื่อผู้ใช้ตั้ง `prefers-reduced-motion`
 - ไฟล์ JSON อยู่ใน `src/assets/lordicon` ไม่โหลดจาก CDN ตอนรัน ไอคอนฟรีต้องมีเครดิต (อยู่ท้ายหน้า Settings)
 
 ### 8.2 Size Convention

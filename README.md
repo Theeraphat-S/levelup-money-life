@@ -246,7 +246,7 @@ Testing Engine       Vitest (199 Unit & Integration Tests Passing)
 OCR Engine           Tesseract.js + HTML5 Canvas Preprocessing
 Charts & Visuals     Recharts
 Motion & Animations  Motion v12 — motion/react (Spring Physics & Micro-Interactions)
-Iconography          Iconsax (static) + Lordicon (animated)
+Iconography          IconMCP (static) + Lordicon (animated)
 Typography           Sarabun (body) + Bai Jamjuree (amounts, headings)
 Internationalization react-i18next (TH / EN)
 ```
