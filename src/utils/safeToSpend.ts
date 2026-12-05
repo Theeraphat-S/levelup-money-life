@@ -1,20 +1,9 @@
 import type { Allocation, DailySafeToSpend, Transaction } from "../types";
 import type { RecurringBill, SavingsGoal } from "../types";
-import { getDaysInMonth } from "./dates";
+import { getDaysInMonth, getLocalTodayISO } from "./dates";
 import { getUnpaidBillOccurrences } from "./recurringBills";
 
-export { getDaysInMonth } from "./dates";
-
-/**
- * Returns the current date formatted as YYYY-MM-DD in local system time
- */
-export function getLocalTodayISO(): string {
-  const d = new Date();
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
+export { getDaysInMonth, getLocalTodayISO } from "./dates";
 
 /**
  * Returns number of days in a given month (1-indexed month)

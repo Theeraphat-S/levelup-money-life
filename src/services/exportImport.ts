@@ -1,6 +1,7 @@
 import type { Account, Allocation, GamificationState, PresetItem, Quest, RecurringBill, SavingsGoal, TaxProfile, Transaction, TransactionCategory, Transfer } from "../types";
 import { TRANSACTION_CATEGORIES } from "../types";
 import type { CategoryDef } from "../utils/categories";
+import { getLocalTodayISO } from "../utils/dates";
 
 // Built-in ids, or custom ids created by the category manager ("cat-…")
 function isKnownCategoryId(value: string): boolean {
@@ -39,7 +40,7 @@ export function exportToCSV(transactions: Transaction[], filename?: string): voi
   const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  const dateStr = new Date().toISOString().slice(0, 10);
+  const dateStr = getLocalTodayISO();
   link.setAttribute("href", url);
   link.setAttribute("download", filename || `levelup_transactions_${dateStr}.csv`);
   document.body.appendChild(link);
@@ -48,92 +49,72 @@ export function exportToCSV(transactions: Transaction[], filename?: string): voi
   URL.revokeObjectURL(url);
 }
 
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+// RFC 4180 rows: quoted fields may hold commas, doubled quotes and line breaks.
+function splitCSVRows(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(field.trim()); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field.trim()); field = "";
+      if (row.some(Boolean)) rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  row.push(field.trim());
+  if (row.some(Boolean)) rows.push(row);
+  return rows;
+}
+
+// Columns of the basic format when the header names none of ours: Name, Amount, Date, Category, Cleared, Notes
+const BASIC_COLUMNS = ["name", "amount", "date", "category", "cleared", "notes"];
+
 /**
- * Parses raw CSV string into Transaction array
+ * Parses CSV text into transactions. Columns are found by the header row (our export's
+ * "ID,Name,Amount,Date,Category,Cleared,Notes,Account"), else read in the basic order.
+ * Rows with an unreadable amount or a date not in YYYY-MM-DD are skipped.
  */
 export function parseCSV(csvText: string): Transaction[] {
-  const lines = csvText.trim().split(/\r?\n/);
-  if (lines.length <= 1) return [];
-
-  // Parse lines considering quotes
-  const parsedRows: string[][] = [];
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line) continue;
-
-    const row: string[] = [];
-    let insideQuotes = false;
-    let currentField = "";
-
-    for (let j = 0; j < line.length; j++) {
-      const char = line[j];
-      if (char === '"') {
-        if (insideQuotes && line[j + 1] === '"') {
-          currentField += '"';
-          j++;
-        } else {
-          insideQuotes = !insideQuotes;
-        }
-      } else if (char === "," && !insideQuotes) {
-        row.push(currentField.trim());
-        currentField = "";
-      } else {
-        currentField += char;
-      }
-    }
-    row.push(currentField.trim());
-    parsedRows.push(row);
-  }
+  const [header, ...rows] = splitCSVRows(csvText.replace(/^﻿/, ""));
+  if (!header) return [];
+  const names = header.map((h) => h.toLowerCase());
+  const columns = names.includes("amount") ? names : BASIC_COLUMNS;
+  const today = getLocalTodayISO();
 
   const transactions: Transaction[] = [];
-
-  for (const cols of parsedRows) {
-    if (cols.length < 3) continue;
-
-    // Header order expected: ID, Name, Amount, Date, Category, Cleared, Notes (or Name, Amount, Date, Category...)
-    let id: string = crypto.randomUUID();
-    let name = "Entry";
-    let amount = 0;
-    let date = new Date().toISOString().slice(0, 10);
-    let category: TransactionCategory = "Food";
-    let cleared = false;
-    let notes = "";
-    let accountId: string | undefined;
-
-    if (cols.length >= 5 && cols[0].includes("-") && cols[0].length > 10) {
-      // Has ID
-      id = cols[0] || crypto.randomUUID();
-      name = cols[1] || "Entry";
-      amount = parseFloat(cols[2]) || 0;
-      date = cols[3] || date;
-      const cat = cols[4] as TransactionCategory;
-      category = isKnownCategoryId(cat) ? cat : "Food";
-      cleared = cols[5]?.toLowerCase() === "true" || cols[5] === "1";
-      notes = cols[6] || "";
-      accountId = cols[7] || undefined;
-    } else {
-      // Basic format: Name, Amount, Date, Category
-      name = cols[0] || "Entry";
-      amount = parseFloat(cols[1]) || 0;
-      date = cols[2] || date;
-      const cat = cols[3] as TransactionCategory;
-      category = isKnownCategoryId(cat) ? cat : "Food";
-      cleared = cols[4]?.toLowerCase() === "true" || cols[4] === "1";
-      notes = cols[5] || "";
-    }
-
+  for (const cols of rows) {
+    const get = (name: string) => {
+      const index = columns.indexOf(name);
+      return index >= 0 ? cols[index] ?? "" : "";
+    };
+    const amount = parseFloat(get("amount").replace(/,/g, ""));
+    const date = get("date") || today;
+    if (!Number.isFinite(amount) || !ISO_DATE.test(date)) continue;
+    const category = get("category");
+    const cleared = get("cleared").toLowerCase();
+    const accountId = get("account");
     transactions.push({
-      id,
-      name,
+      id: get("id") || crypto.randomUUID(),
+      name: get("name") || "Entry",
       amount,
       date,
-      category,
-      cleared,
-      notes,
+      category: isKnownCategoryId(category) ? category : "Food",
+      cleared: cleared === "true" || cleared === "1",
+      notes: get("notes"),
       ...(accountId ? { accountId } : {}),
     });
   }
-
   return transactions;
 }
 
@@ -169,7 +150,7 @@ export function exportBackupJSON(data: Omit<BackupData, "version" | "exportedAt"
   const blob = new Blob([jsonStr], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  const dateStr = new Date().toISOString().slice(0, 10);
+  const dateStr = getLocalTodayISO();
   link.setAttribute("href", url);
   link.setAttribute("download", `levelup_backup_${dateStr}.json`);
   document.body.appendChild(link);
@@ -188,6 +169,22 @@ export function parseBackupJSON(jsonStr: string): BackupData {
   }
   if (!Array.isArray(parsed.transactions)) {
     throw new Error("Missing transactions array in backup file");
+  }
+  // Check everything before the caller overwrites anything, so a broken file changes nothing.
+  const isText = (v: unknown) => typeof v === "string" && v.length > 0;
+  const allValid = (list: unknown, check: (item: Record<string, unknown>) => boolean) =>
+    list === undefined || (Array.isArray(list) && list.every((item) => item && typeof item === "object" && check(item)));
+  const checks: Array<[string, unknown, (item: Record<string, unknown>) => boolean]> = [
+    ["transactions", parsed.transactions, (t) => isText(t.id) && typeof t.name === "string" && Number.isFinite(t.amount) &&
+      typeof t.date === "string" && ISO_DATE.test(t.date) && isText(t.category)],
+    ["allocations", parsed.allocations, (a) => isText(a.id) && typeof a.label === "string" && Number.isFinite(a.percent) && isText(a.color)],
+    ["quests", parsed.quests, (q) => isText(q.id) && typeof q.title === "string" && isText(q.date) && Number.isFinite(q.xp)],
+    ["savingsGoals", parsed.savingsGoals, (g) => isText(g.id) && typeof g.title === "string" &&
+      Number.isFinite(g.targetAmount) && Number.isFinite(g.currentAmount) && isText(g.icon) && isText(g.status) &&
+      isText(g.category) && isText(g.createdAt) && isText(g.updatedAt)],
+  ];
+  for (const [name, list, check] of checks) {
+    if (!allValid(list, check)) throw new Error(`Invalid ${name} in backup file`);
   }
   return parsed as BackupData;
 }

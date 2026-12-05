@@ -30,8 +30,9 @@ import {
   type TransactionCategory,
 } from "../types";
 import { CustomDatePicker } from "./common/CustomDatePicker";
-import { parseSlipImage, type ParsedSlipResult } from "../services/slipScanner";
+import { parseSlipImage, releaseOcrWorker, type ParsedSlipResult } from "../services/slipScanner";
 import { getSetting, saveSetting } from "../services/db";
+import { getLocalTodayISO } from "../utils/dates";
 
 export interface SlipQueueItem {
   id: string;
@@ -168,7 +169,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
   const enqueueFiles = useCallback(
     (files: (File | string)[]) => {
       if (!files || files.length === 0) return;
-      const today = new Date().toISOString().slice(0, 10);
+      const today = getLocalTodayISO();
 
       const newItems: SlipQueueItem[] = files.map((src) => {
         let preview = "";
@@ -226,6 +227,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
       setActiveIndex(0);
       setFormError("");
       setIsSettingsOpen(false);
+      void releaseOcrWorker();
     }
   }, [isOpen]);
 
@@ -346,7 +348,7 @@ export const SlipScanModal: React.FC<SlipScanModalProps> = ({
       id: item.id,
       name: (item.name || (item.type === "income" ? "Income Transfer" : "Bank Payment")).trim(),
       amount: finalAmount,
-      date: item.date || new Date().toISOString().slice(0, 10),
+      date: item.date || getLocalTodayISO(),
       category: finalCategory,
       cleared: item.cleared,
       notes: item.notes.trim(),

@@ -115,3 +115,15 @@ describe("useTransactions hook", () => {
     expect(vi.mocked(saveAllTransactions).mock.calls[1][0].map(row => row.id)).toEqual(["two", "one"]);
   });
 });
+
+describe("importTransactions", () => {
+  it("skips rows already stored so re-importing an export adds nothing", async () => {
+    const { result } = renderHook(() => useTransactions());
+    const onAwardXp = vi.fn();
+    const tx: Transaction = { id: "same", name: "Rent", amount: -100, date: "2026-12-01", category: "Home", cleared: true };
+    await act(async () => { await result.current.importTransactions([tx]); });
+    await act(async () => { await result.current.importTransactions([tx, tx], { onAwardXp }); });
+    expect(result.current.transactions).toHaveLength(1);
+    expect(onAwardXp).not.toHaveBeenCalled();
+  });
+});

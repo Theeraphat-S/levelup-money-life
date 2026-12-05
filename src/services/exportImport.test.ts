@@ -53,3 +53,30 @@ describe("custom categories in backups and CSV", () => {
     expect(parseCSV(csv).map((t) => t.category)).toEqual(["cat-pets", "Food"]);
   });
 });
+
+describe("CSV import edge cases", () => {
+  it("reads the basic format by position even when a name has a dash", () => {
+    const csv = "Name,Amount,Date,Category\n7-Eleven Silom,-120,2026-12-05,Food";
+    expect(parseCSV(csv)).toMatchObject([{ name: "7-Eleven Silom", amount: -120, date: "2026-12-05", category: "Food" }]);
+  });
+
+  it("reads quoted notes with line breaks and a leading BOM, as our export writes them", () => {
+    const csv = '﻿ID,Name,Amount,Date,Category,Cleared,Notes,Account\r\nabc,"Rent, Dec",-12500,2026-12-01,Home,true,"line 1\r\nline 2",kb';
+    expect(parseCSV(csv)).toEqual([
+      { id: "abc", name: "Rent, Dec", amount: -12500, date: "2026-12-01", category: "Home", cleared: true, notes: "line 1\r\nline 2", accountId: "kb" },
+    ]);
+  });
+
+  it("skips rows with a date not in YYYY-MM-DD or an unreadable amount", () => {
+    const csv = "Name,Amount,Date\nA,-1,05/12/2026\nB,abc,2026-12-05\nC,\"1,250\",2026-12-05";
+    expect(parseCSV(csv).map((t) => [t.name, t.amount])).toEqual([["C", 1250]]);
+  });
+});
+
+describe("backup validation", () => {
+  it("rejects a backup with a broken row before anything is restored", () => {
+    const tx = { id: "a", name: "A", amount: "abc", date: "2026-12-05", category: "Food", cleared: true };
+    expect(() => parseBackupJSON(JSON.stringify({ transactions: [tx] }))).toThrow("Invalid transactions");
+    expect(() => parseBackupJSON(JSON.stringify({ transactions: [], savingsGoals: [{ id: "g" }] }))).toThrow("Invalid savingsGoals");
+  });
+});

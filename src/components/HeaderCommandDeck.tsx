@@ -18,6 +18,7 @@ import { AnimatedCounter } from "./common/AnimatedCounter";
 import { TactileButton } from "./common/TactileButton";
 import { ToolsMenu } from "./ToolsMenu";
 import type { GamificationState, ThemeMode, ViewTab } from "../types";
+import { getLocalTodayISO } from "../utils/dates";
 
 interface HeaderCommandDeckProps {
   gamification: GamificationState;
@@ -53,7 +54,7 @@ export const HeaderCommandDeck: React.FC<HeaderCommandDeckProps> = ({
   const { t, i18n } = useTranslation();
   const shouldReduceMotion = useReducedMotion();
   const currentLang = i18n.language?.startsWith("th") ? "th" : "en";
-  const currentMonthISO = new Date().toISOString().slice(0, 7);
+  const currentMonthISO = getLocalTodayISO().slice(0, 7);
 
   const prevMonth = () => {
     const [yearStr, monthStr] = activeMonth.split("-");

@@ -82,6 +82,8 @@ const resources = {
         title: "LevelUp Money Life",
         subtitle: "FinTech Command Center & Gamified Financial Operating System.",
         loading: "Initializing Local Database...",
+        loadFailed: "Could not open your data. Nothing was changed. Close other copies of the app, then try again.",
+        retry: "Try again",
         logoLabel: "LevelUp Money Life Logo",
       },
       tabs: {
@@ -936,6 +938,8 @@ const resources = {
         title: "LevelUp Money Life",
         subtitle: "ศูนย์บัญชาการการเงินส่วนบุคคล และระบบเกมสร้างวินัยทางการเงินระดับโปร",
         loading: "กำลังเชื่อมต่อฐานข้อมูลภายในเครื่อง...",
+        loadFailed: "เปิดข้อมูลของคุณไม่สำเร็จ ข้อมูลยังไม่ถูกเปลี่ยนแปลง ปิดแอปที่เปิดซ้อนอยู่แล้วลองอีกครั้ง",
+        retry: "ลองอีกครั้ง",
         logoLabel: "โลโก้ LevelUp Money Life",
       },
       tabs: {

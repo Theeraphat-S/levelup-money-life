@@ -1,5 +1,6 @@
 import { createWorker } from "tesseract.js";
 import type { TransactionCategory } from "../types";
+import { getLocalTodayISO } from "../utils/dates";
 
 export interface ParsedSlipResult {
   bankName: string;
@@ -136,7 +137,7 @@ const MONTH_PATTERN = "ม\\.?ค\\.?|ก\\.?พ\\.?|มี\\.?ค\\.?|เม\\.
  * Parses Thai bank date strings and converts Buddhist Era (พ.ศ.) to ISO YYYY-MM-DD.
  */
 export function parseThaiDateString(text: string): { date: string; time?: string; dateDetected: boolean } {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getLocalTodayISO();
   if (!text) return { date: today, dateDetected: false };
 
   // Normalize text: replace newlines with space, multiple spaces with single space
@@ -499,25 +500,15 @@ Analyze this uploaded slip image and return ONLY a valid JSON object strictly ma
     },
   };
 
-  let response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+  // Key goes in a header, not the URL, so it stays out of logs; the alias follows Google's current Flash model.
+  const response = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify(payload),
     }
   );
-
-  if (!response.ok) {
-    response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      }
-    );
-  }
 
   if (!response.ok) {
     const errText = await response.text();
@@ -535,7 +526,7 @@ Analyze this uploaded slip image and return ONLY a valid JSON object strictly ma
     bankName: parsed.bankName || "Thai Bank",
     transactionType: parsed.transactionType === "income" ? "income" : "expense",
     amount: typeof parsed.amount === "number" ? Math.abs(parsed.amount) : parseFloat(parsed.amount) || 0,
-    date: parsed.date || new Date().toISOString().slice(0, 10),
+    date: parsed.date || getLocalTodayISO(),
     hasDetectedDate: Boolean(parsed.date),
     time: parsed.time,
     sender: parsed.sender,
@@ -547,6 +538,24 @@ Analyze this uploaded slip image and return ONLY a valid JSON object strictly ma
     confidence: 0.98,
     engine: "gemini",
   };
+}
+
+// One OCR worker for a whole scan session: loading the Thai and English data per slip is slow.
+let ocrWorker: ReturnType<typeof createWorker> | null = null;
+
+function getOcrWorker() {
+  ocrWorker ??= createWorker(["tha", "eng"]).catch((err) => {
+    ocrWorker = null;
+    throw err;
+  });
+  return ocrWorker;
+}
+
+/** Frees the OCR worker's memory; call when the slip scanner closes. */
+export async function releaseOcrWorker(): Promise<void> {
+  const pending = ocrWorker;
+  ocrWorker = null;
+  if (pending) await pending.then((worker) => worker.terminate()).catch(() => {});
 }
 
 /**
@@ -576,11 +585,16 @@ export async function parseSlipImage(
   const preprocessedUrl = await preprocessImage(imageSource);
 
   onProgress?.("Loading OCR Engine (Thai & English)...", 40);
-  const worker = await createWorker(["tha", "eng"]);
+  const worker = await getOcrWorker();
 
   onProgress?.("Reading slip text & signatures...", 70);
-  const { data } = await worker.recognize(preprocessedUrl);
-  await worker.terminate();
+  let data: Awaited<ReturnType<typeof worker.recognize>>["data"];
+  try {
+    ({ data } = await worker.recognize(preprocessedUrl));
+  } catch (err) {
+    await releaseOcrWorker();
+    throw err;
+  }
 
   onProgress?.("Parsing bank fields and amounts...", 90);
   const extracted = extractThaiBankSlipData(data.text);
@@ -591,7 +605,7 @@ export async function parseSlipImage(
     bankName: extracted.bankName || "Thai Bank",
     transactionType: extracted.transactionType || "expense",
     amount: extracted.amount || 0,
-    date: extracted.date || new Date().toISOString().slice(0, 10),
+    date: extracted.date || getLocalTodayISO(),
     hasDetectedDate: extracted.hasDetectedDate ?? false,
     time: extracted.time,
     sender: extracted.sender,
@@ -604,24 +618,4 @@ export async function parseSlipImage(
     confidence: extracted.confidence || 0.8,
     engine: "local_ocr",
   };
-}
-
-/**
- * Parses multiple slip images sequentially with progress tracking
- */
-export async function parseMultipleSlips(
-  sources: (File | string)[],
-  geminiApiKey?: string,
-  onItemProgress?: (index: number, total: number, step: string, progressPct: number) => void
-): Promise<ParsedSlipResult[]> {
-  const results: ParsedSlipResult[] = [];
-  for (let i = 0; i < sources.length; i++) {
-    const src = sources[i];
-    onItemProgress?.(i, sources.length, `Analyzing slip ${i + 1} of ${sources.length}...`, 10);
-    const res = await parseSlipImage(src, geminiApiKey, (step, pct) => {
-      onItemProgress?.(i, sources.length, step, pct);
-    });
-    results.push(res);
-  }
-  return results;
 }

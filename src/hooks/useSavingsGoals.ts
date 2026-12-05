@@ -10,6 +10,7 @@ import {
   checkGoalMilestones,
   XP_PER_SAVINGS_DEPOSIT,
 } from "../utils/savingsGoals";
+import { getLocalTodayISO } from "../utils/dates";
 
 export type UseSavingsGoalsProps = {
   onAddTransaction?: (tx: Omit<Transaction, "id">) => void;
@@ -127,7 +128,7 @@ export function useSavingsGoals(props?: UseSavingsGoalsProps) {
 
       // Auto-sync into Ledger as 'Savings' expense (negative amount in Ledger)
       if (onAddTransaction) {
-        const todayStr = new Date().toISOString().slice(0, 10);
+        const todayStr = getLocalTodayISO();
         onAddTransaction({
           name: txName || `${goal.title}`,
           amount: -Math.abs(amount),
@@ -175,7 +176,7 @@ export function useSavingsGoals(props?: UseSavingsGoalsProps) {
 
       // Auto-sync into Ledger as positive refund/withdrawal in Savings
       if (onAddTransaction) {
-        const todayStr = new Date().toISOString().slice(0, 10);
+        const todayStr = getLocalTodayISO();
         onAddTransaction({
           name: txName || `${goal.title}`,
           amount: Math.abs(amount),

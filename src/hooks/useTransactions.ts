@@ -152,9 +152,12 @@ export function useTransactions() {
         onAwardXp?: (xp: number) => void;
       }
     ) => {
-      await persistTransactions([...imported, ...transactionsRef.current]);
-      if (hooks?.onAwardXp) {
-        hooks.onAwardXp(imported.length * 10);
+      // Re-importing an export must not duplicate rows (or XP): skip ids already stored
+      const seen = new Set(transactionsRef.current.map((tx) => tx.id));
+      const fresh = imported.filter((tx) => !seen.has(tx.id) && seen.add(tx.id));
+      await persistTransactions([...fresh, ...transactionsRef.current]);
+      if (hooks?.onAwardXp && fresh.length > 0) {
+        hooks.onAwardXp(fresh.length * 10);
       }
     },
     [persistTransactions]

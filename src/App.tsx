@@ -103,6 +103,7 @@ export default function App() {
   const shouldReduceMotion = useReducedMotion();
   const { themeMode, setThemeMode } = useTheme();
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [showSetup, setShowSetup] = useState(false);
 
   // Navigation & Modals
@@ -412,7 +413,9 @@ export default function App() {
         initGamification(savedXp, savedStreak, savedLastDate, savedAchievements);
         setRecurringBills(savedRecurringBills);
       } catch (err) {
-        console.error("Database initialization failed, fallback loaded:", err);
+        // Never run on empty state after a failed read: the next save would wipe the stored data.
+        console.error("Database initialization failed:", err);
+        setLoadFailed(true);
       } finally {
         setLoading(false);
       }
@@ -551,7 +554,7 @@ export default function App() {
     if (typeof backup.income === "number") setIncome(backup.income);
     if (backup.taxProfile) setTaxProfile(backup.taxProfile);
     if (backup.presets) setPresets(backup.presets);
-    if (backup.savingsGoals) setSavingsGoals(backup.savingsGoals);
+    if (backup.savingsGoals) void setSavingsGoals(backup.savingsGoals).catch(console.error);
     if (backup.recurringBills) persistRecurringBills(backup.recurringBills);
     if (backup.categories) persistCategories(backup.categories);
     if (backup.gamification?.totalXp) {
@@ -577,7 +580,7 @@ export default function App() {
     setTransactionsState(SAMPLE_TRANSACTIONS);
     setAllocationsState(SAMPLE_ALLOCATIONS);
     setQuestsState(SAMPLE_QUESTS);
-    setSavingsGoals(INITIAL_SAVINGS_GOALS);
+    void setSavingsGoals(INITIAL_SAVINGS_GOALS).catch(console.error);
     setRecurringBills([]);
     setIncomeState(48000);
     setTotalXp(180);
@@ -585,6 +588,21 @@ export default function App() {
     setUnlockedAchievementIds(["first_log"]);
     setPresetsState(DEFAULT_PRESETS);
   };
+
+  if (loadFailed) {
+    return (
+      <main className="flex min-h-[100dvh] flex-col items-center justify-center gap-4 bg-[var(--color-base)] p-6 text-center">
+        <p role="alert" className="max-w-md text-sm text-[var(--color-ink)]">{t("app.loadFailed")}</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="rounded-lg border border-[var(--color-line)] px-4 py-2 text-sm font-semibold text-[var(--color-ink)]"
+        >
+          {t("app.retry")}
+        </button>
+      </main>
+    );
+  }
 
   if (loading) {
     return (

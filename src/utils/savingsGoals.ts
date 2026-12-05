@@ -1,4 +1,5 @@
 import type { SavingsGoal } from "../types";
+import { getLocalTodayISO } from "./dates";
 
 export const SAVINGS_MILESTONES = [25, 50, 75, 100] as const;
 
@@ -54,7 +55,7 @@ export function calculateSavingsPace(goal: SavingsGoal, referenceDate?: string):
     };
   }
 
-  const todayStr = referenceDate || new Date().toISOString().slice(0, 10);
+  const todayStr = referenceDate || getLocalTodayISO();
   const today = new Date(todayStr);
   const targetDate = new Date(goal.targetDate);
   const diffTime = targetDate.getTime() - today.getTime();

@@ -1,4 +1,5 @@
 import type { Achievement, Allocation, GamificationState, Quest, SavingsGoal, Transaction } from "../types";
+import { getLocalTodayISO } from "../utils/dates";
 
 export const INITIAL_ACHIEVEMENTS: Achievement[] = [
   {
@@ -175,7 +176,7 @@ export function calculateLevelFromTotalXp(totalXp: number): {
  * Calculates updated streak days comparing last active date with current date.
  */
 export function updateStreak(lastActiveDate: string, currentStreak: number, todayDate?: string): { newStreak: number; today: string } {
-  const today = todayDate || new Date().toISOString().slice(0, 10);
+  const today = todayDate || getLocalTodayISO();
   if (!lastActiveDate) {
     return { newStreak: 1, today };
   }
@@ -206,7 +207,7 @@ export function evaluateAchievements(
   unlockedIds: string[],
   savingsGoals?: SavingsGoal[]
 ): { newlyUnlocked: Achievement[]; allAchievements: Achievement[]; bonusXp: number } {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getLocalTodayISO();
   const newlyUnlocked: Achievement[] = [];
   let bonusXp = 0;
 

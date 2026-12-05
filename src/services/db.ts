@@ -2,23 +2,36 @@ import { normalizeIconKey } from "../utils/iconKeys";
 import Database from "@tauri-apps/plugin-sql";
 import type { Allocation, Quest, SavingsGoal, TaxProfile, Transaction } from "../types";
 import { getDefaultTaxProfile } from "./taxCalculator";
+import { isDesktopApp } from "./desktop";
 
-let dbInstance: Database | null = null;
-let isTauriSqlAvailable = true;
+let dbPromise: Promise<Database | null> | null = null;
 
-export async function getDb(): Promise<Database | null> {
-  if (!isTauriSqlAvailable) return null;
-  if (!dbInstance) {
-    try {
-      dbInstance = await Database.load("sqlite:levelup_money.db");
-      await initTables(dbInstance);
-    } catch (err) {
-      console.warn("Tauri SQLite plugin unavailable, falling back to LocalStorage:", err);
-      isTauriSqlAvailable = false;
-      return null;
-    }
-  }
-  return dbInstance;
+// One shared connection; concurrent first callers wait on the same load.
+export function getDb(): Promise<Database | null> {
+  dbPromise ??= Database.load("sqlite:levelup_money.db")
+    .then(async (db) => {
+      await initTables(db);
+      return db;
+    })
+    .catch((err) => {
+      // Outside Tauri (browser preview, tests) there is no native SQLite: LocalStorage for good.
+      if (!isDesktopApp()) {
+        console.warn("Tauri SQLite plugin unavailable, falling back to LocalStorage:", err);
+        return null;
+      }
+      // In the app a failure may be transient (file locked): retry next call, never write elsewhere.
+      dbPromise = null;
+      throw err;
+    });
+  return dbPromise;
+}
+
+// Reads fall back to LocalStorage only in the browser; in the app a failed read must not look like
+// an empty table, or the next snapshot save would delete every stored row.
+function readLocal<T>(key: string, fallback: T, err?: unknown): T {
+  if (err !== undefined && isDesktopApp()) throw err;
+  const stored = localStorage.getItem(key);
+  return stored ? JSON.parse(stored) : fallback;
 }
 
 async function initTables(db: Database) {
@@ -108,10 +121,7 @@ async function initTables(db: Database) {
 export async function getTransactions(): Promise<Transaction[]> {
   try {
     const db = await getDb();
-    if (!db) {
-      const stored = localStorage.getItem("levelup.transactions");
-      return stored ? JSON.parse(stored) : [];
-    }
+    if (!db) return readLocal("levelup.transactions", []);
 
     const rows = await db.select<Array<{
       id: string;
@@ -135,8 +145,7 @@ export async function getTransactions(): Promise<Transaction[]> {
     }));
   } catch (err) {
     console.error("Failed to get transactions from db:", err);
-    const stored = localStorage.getItem("levelup.transactions");
-    return stored ? JSON.parse(stored) : [];
+    return readLocal("levelup.transactions", [], err);
   }
 }
 
@@ -198,44 +207,41 @@ export async function saveAllTransactions(txs: Transaction[]): Promise<void> {
 export async function getAllocations(): Promise<Allocation[]> {
   try {
     const db = await getDb();
-    if (!db) {
-      const stored = localStorage.getItem("levelup.allocations");
-      return stored ? JSON.parse(stored) : [];
-    }
+    if (!db) return readLocal("levelup.allocations", []);
     return await db.select<Allocation[]>("SELECT * FROM allocations");
   } catch (err) {
     console.error("Failed to get allocations:", err);
-    const stored = localStorage.getItem("levelup.allocations");
-    return stored ? JSON.parse(stored) : [];
+    return readLocal("levelup.allocations", [], err);
   }
 }
 
+// Writes the whole list in one INSERT, then removes rows no longer in it. Each statement is
+// atomic, so a bad row fails the insert and the old rows stay; nothing is deleted first.
+async function replaceTable(db: Database, table: string, columns: Record<string, string>, payload: string) {
+  const names = Object.keys(columns);
+  await db.execute(
+    `INSERT OR REPLACE INTO ${table} (${names.join(", ")}) SELECT ${names.map((n) => columns[n]).join(", ")} FROM json_each($1)`,
+    [payload]
+  );
+  await db.execute(`DELETE FROM ${table} WHERE id NOT IN (SELECT json_extract(value, '$.id') FROM json_each($1))`, [payload]);
+}
+
+const field = (path: string) => `json_extract(value, '$.${path}')`;
+
 export async function saveAllocations(allocations: Allocation[]): Promise<void> {
   localStorage.setItem("levelup.allocations", JSON.stringify(allocations));
-  try {
-    const db = await getDb();
-    if (db) {
-      await db.execute("DELETE FROM allocations");
-      for (const a of allocations) {
-        await db.execute(
-          "INSERT INTO allocations (id, label, percent, color) VALUES ($1, $2, $3, $4)",
-          [a.id, a.label, a.percent, a.color]
-        );
-      }
-    }
-  } catch (err) {
-    console.error("Failed to save allocations to db:", err);
-  }
+  const db = await getDb();
+  if (!db) return;
+  await replaceTable(db, "allocations", {
+    id: field("id"), label: field("label"), percent: field("percent"), color: field("color"),
+  }, JSON.stringify(allocations));
 }
 
 // --- Quests CRUD ---
 export async function getQuests(): Promise<Quest[]> {
   try {
     const db = await getDb();
-    if (!db) {
-      const stored = localStorage.getItem("levelup.quests");
-      return stored ? JSON.parse(stored) : [];
-    }
+    if (!db) return readLocal("levelup.quests", []);
     const rows = await db.select<Array<{
       id: string;
       title: string;
@@ -252,8 +258,7 @@ export async function getQuests(): Promise<Quest[]> {
     }));
   } catch (err) {
     console.error("Failed to get quests:", err);
-    const stored = localStorage.getItem("levelup.quests");
-    return stored ? JSON.parse(stored) : [];
+    return readLocal("levelup.quests", [], err);
   }
 }
 
@@ -280,27 +285,19 @@ export async function saveQuest(quest: Quest): Promise<void> {
 
 export async function saveAllQuests(quests: Quest[]): Promise<void> {
   localStorage.setItem("levelup.quests", JSON.stringify(quests));
-  try {
-    const db = await getDb();
-    if (db) {
-      await db.execute("DELETE FROM quests");
-      for (const q of quests) {
-        await saveQuest(q);
-      }
-    }
-  } catch (err) {
-    console.error("Failed to save all quests to db:", err);
-  }
+  const db = await getDb();
+  if (!db) return;
+  await replaceTable(db, "quests", {
+    id: field("id"), title: field("title"), date: field("date"), xp: field("xp"),
+    done: `CASE WHEN ${field("done")} THEN 1 ELSE 0 END`, category: `COALESCE(${field("category")}, 'daily')`,
+  }, JSON.stringify(quests));
 }
 
 // --- Settings CRUD ---
 export async function getSetting<T>(key: string, defaultValue: T): Promise<T> {
   try {
     const db = await getDb();
-    if (!db) {
-      const stored = localStorage.getItem(`levelup.setting.${key}`);
-      return stored ? JSON.parse(stored) : defaultValue;
-    }
+    if (!db) return readLocal(`levelup.setting.${key}`, defaultValue);
     const rows = await db.select<Array<{ key: string; value: string }>>(
       "SELECT value FROM settings WHERE key = $1",
       [key]
@@ -308,9 +305,8 @@ export async function getSetting<T>(key: string, defaultValue: T): Promise<T> {
 
     if (rows.length === 0) return defaultValue;
     return JSON.parse(rows[0].value) as T;
-  } catch {
-    const stored = localStorage.getItem(`levelup.setting.${key}`);
-    return stored ? JSON.parse(stored) : defaultValue;
+  } catch (err) {
+    return readLocal(`levelup.setting.${key}`, defaultValue, err);
   }
 }
 
@@ -376,10 +372,7 @@ export const INITIAL_SAVINGS_GOALS: SavingsGoal[] = [
 export async function getSavingsGoals(): Promise<SavingsGoal[]> {
   try {
     const db = await getDb();
-    if (!db) {
-      const stored = localStorage.getItem("levelup.savings_goals");
-      return stored ? JSON.parse(stored) : INITIAL_SAVINGS_GOALS;
-    }
+    if (!db) return readLocal("levelup.savings_goals", INITIAL_SAVINGS_GOALS);
 
     const rows = await db.select<Array<{
       id: string;
@@ -398,9 +391,12 @@ export async function getSavingsGoals(): Promise<SavingsGoal[]> {
     }>>("SELECT * FROM savings_goals ORDER BY created_at ASC");
 
     if (rows.length === 0) {
-      for (const g of INITIAL_SAVINGS_GOALS) {
-        await saveSavingsGoal(g);
-      }
+      // Sample goals only on a fresh install; a user who deleted every goal keeps an empty list.
+      if (await getSetting("savingsGoalsSeeded", false)) return [];
+      await saveSetting("savingsGoalsSeeded", true);
+      const [{ count }] = await db.select<Array<{ count: number }>>("SELECT COUNT(*) AS count FROM transactions");
+      if (count > 0) return [];
+      await saveAllSavingsGoals(INITIAL_SAVINGS_GOALS);
       return INITIAL_SAVINGS_GOALS;
     }
 
@@ -427,8 +423,7 @@ export async function getSavingsGoals(): Promise<SavingsGoal[]> {
     }));
   } catch (err) {
     console.error("Failed to get savings goals:", err);
-    const stored = localStorage.getItem("levelup.savings_goals");
-    return stored ? JSON.parse(stored) : INITIAL_SAVINGS_GOALS;
+    return readLocal("levelup.savings_goals", INITIAL_SAVINGS_GOALS, err);
   }
 }
 
@@ -482,36 +477,15 @@ export async function saveSavingsGoal(goal: SavingsGoal): Promise<void> {
 
 export async function saveAllSavingsGoals(goals: SavingsGoal[]): Promise<void> {
   localStorage.setItem("levelup.savings_goals", JSON.stringify(goals));
-  try {
-    const db = await getDb();
-    if (db) {
-      await db.execute("DELETE FROM savings_goals");
-      for (const goal of goals) {
-        await db.execute(
-          `INSERT OR REPLACE INTO savings_goals (
-            id, title, category, target_amount, current_amount, target_date, icon, color, status, milestones_reached, created_at, updated_at, account_id
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          [
-            goal.id,
-            goal.title,
-            goal.category,
-            goal.targetAmount,
-            goal.currentAmount,
-            goal.targetDate || null,
-            goal.icon,
-            goal.color || null,
-            goal.status,
-            JSON.stringify(goal.milestonesReached || []),
-            goal.createdAt,
-            goal.updatedAt,
-            goal.accountId ?? null,
-          ]
-        );
-      }
-    }
-  } catch (err) {
-    console.error("Failed to save all savings goals to db:", err);
-  }
+  const db = await getDb();
+  if (!db) return;
+  await replaceTable(db, "savings_goals", {
+    id: field("id"), title: field("title"), category: field("category"),
+    target_amount: field("targetAmount"), current_amount: field("currentAmount"),
+    target_date: field("targetDate"), icon: field("icon"), color: field("color"), status: field("status"),
+    milestones_reached: `COALESCE(json(${field("milestonesReached")}), '[]')`,
+    created_at: field("createdAt"), updated_at: field("updatedAt"), account_id: field("accountId"),
+  }, JSON.stringify(goals));
 }
 
 export async function deleteSavingsGoal(id: string): Promise<void> {
