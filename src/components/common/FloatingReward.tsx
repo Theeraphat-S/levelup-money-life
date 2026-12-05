@@ -45,13 +45,14 @@ export const FloatingReward: React.FC<FloatingRewardProps> = ({
             transition={easeOut(0.5)}
             onAnimationComplete={() => onComplete?.(reward.id)}
             style={{
-              left: reward.x ?? "50%",
-              top: reward.y ?? "40%",
+              // Keyboard clicks report 0,0: fall back to the middle of the screen, not its corner
+              left: reward.x || "50%",
+              top: reward.y || "40%",
               transform: "translate(-50%, -50%)",
             }}
-            className="absolute flex items-center gap-1.5 rounded-full border border-[var(--jade)]/40 bg-[var(--color-surface)] px-3 py-1 text-xs font-bold text-[var(--jade-ink)] shadow-[var(--shadow-diffuse)] backdrop-blur-md"
+            className="absolute flex items-center gap-1.5 rounded-full border border-[var(--amber)]/40 bg-[var(--color-surface)] px-3 py-1 text-xs font-bold text-[var(--amber-ink)] shadow-lg"
           >
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--jade)]" />
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--amber)]" />
             <span>{reward.text}</span>
           </motion.div>
         ))}

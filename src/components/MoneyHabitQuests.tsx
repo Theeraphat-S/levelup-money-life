@@ -57,13 +57,15 @@ export const MoneyHabitQuests: React.FC<MoneyHabitQuestsProps> = ({ accounts, tr
   const toneClass = { jade: "text-[var(--jade-ink)]", rose: "text-[var(--rose-ink)]", neutral: "text-[var(--color-ink-soft)]" };
 
   return (
-    <section aria-label={t("quests.system.title")} className="divide-y divide-dashed divide-[var(--color-line)] border-t border-dashed border-[var(--color-line)]">
+    <section aria-label={t("quests.system.title")}>
       {!compact && (
-        <div>
+        <div className="mb-2">
           <h4 className="text-xs font-bold text-[var(--color-ink)]">{t("quests.system.title")}</h4>
           <p className="text-xs text-[var(--color-ink-soft)]">{t("quests.system.subtitle")}</p>
         </div>
       )}
+      {/* Rules sit between the quest rows only, never around the heading */}
+      <div className="divide-y divide-dashed divide-[var(--color-line)] border-t border-dashed border-[var(--color-line)]">
       {rows.map((row) => (
         <div
           key={row.id}
@@ -82,6 +84,7 @@ export const MoneyHabitQuests: React.FC<MoneyHabitQuestsProps> = ({ accounts, tr
           <span className="shrink-0 font-mono text-xs font-semibold text-[var(--amber-ink)]">+{row.xp} XP</span>
         </div>
       ))}
+      </div>
     </section>
   );
 };

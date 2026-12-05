@@ -83,12 +83,12 @@ Tokens อยู่ใน `src/index.css` ทั้ง `:root` (light) และ
 
 ```
 --font-sans:    "Sarabun", ui-sans-serif, system-ui, sans-serif;      /* เนื้อความ */
---font-display: "Bai Jamjuree", "Sarabun", ui-sans-serif, sans-serif; /* h1–h4, ตัวเลขเงิน, tab, wordmark */
---font-mono:    var(--font-display); /* .font-mono = ตัวเลขเงินใน Bai Jamjuree + tabular-nums */
+--font-display: "Bai Jamjuree", "Sarabun", ui-sans-serif, sans-serif; /* h1–h4, tab, wordmark */
+--font-mono:    var(--font-sans);    /* .font-mono = ตัวเลขเงิน: Sarabun มีตัวเลขกว้างเท่ากันทุกตัว */
 ```
 
-- **Sarabun** — ฟอนต์ของเอกสารราชการและเอกสารการเงินไทย ใช้กับเนื้อความทั้งหมด
-- **Bai Jamjuree** — ไทยทรงเหลี่ยม ใช้กับหัวข้อ (`h1–h4` ได้อัตโนมัติจาก base style) ตัวเลขเงิน และชั้นเกม
+- **Sarabun** — ฟอนต์ของเอกสารราชการและเอกสารการเงินไทย ใช้กับเนื้อความและ **ตัวเลขเงินทุกตัว** (ตัวเลขกว้างเท่ากัน คอลัมน์จึงตรงหลัก)
+- **Bai Jamjuree** — ไทยทรงเหลี่ยม ใช้กับหัวข้อ (`h1–h4` ได้อัตโนมัติจาก base style), tab และ wordmark ห้ามใช้กับตัวเลขเงิน เพราะตัวเลขกว้างไม่เท่ากันและไม่มี `tnum`
 - ทั้งสองมีอักษรไทยในตัว ไม่ต้อง fallback ข้ามฟอนต์
 - `html[lang="th"]` เพิ่ม line-height เป็น 1.6
 

@@ -7,8 +7,9 @@
      Both carry Thai and Latin, so no cross-font fallback. */
   --font-sans: "Sarabun", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-display: "Bai Jamjuree", "Sarabun", ui-sans-serif, system-ui, sans-serif;
-  /* .font-mono marks money and counts: the display face with tabular figures, not a monospace font. */
-  --font-mono: var(--font-display);
+  /* .font-mono marks money and counts. Sarabun digits are all one width, so columns line up;
+     Bai Jamjuree digits are proportional and have no tnum feature, so it never sets amounts. */
+  --font-mono: var(--font-sans);
 
   /* Nature-Inspired FinTech Command Center Bento Tokens */
   --color-ink: var(--ink);

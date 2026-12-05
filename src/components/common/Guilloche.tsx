@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { DURATION, EASE_OUT_EXPO } from "../../constants/motion";
 
@@ -13,9 +14,18 @@ const PATHS = Array.from({ length: 16 }, (_, k) => {
   return d;
 });
 
-/** Decorative banknote engraving; the page's one signature mark, drawn once when it appears. */
+// The draw-in is the app's one entrance moment: play it the first time, not on every return to the tab.
+let hasDrawn = false;
+
+/** Decorative banknote engraving; the page's one signature mark, drawn in once per app session. */
 export function Guilloche({ className = "" }: { className?: string }) {
   const reduceMotion = useReducedMotion();
+  // Read the flag once per mount and set it after commit, so StrictMode's double render still animates
+  const [firstTime] = useState(() => !hasDrawn);
+  useEffect(() => {
+    hasDrawn = true;
+  }, []);
+  const animateIn = firstTime && !reduceMotion;
   return (
     <svg
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -31,7 +41,7 @@ export function Guilloche({ className = "" }: { className?: string }) {
           stroke="var(--guilloche)"
           strokeWidth={0.7}
           vectorEffect="non-scaling-stroke"
-          initial={reduceMotion ? false : { pathLength: 0 }}
+          initial={animateIn ? { pathLength: 0 } : false}
           animate={{ pathLength: 1 }}
           transition={{ duration: DURATION.focal * 2, ease: EASE_OUT_EXPO, delay: i * 0.02 }}
         />
