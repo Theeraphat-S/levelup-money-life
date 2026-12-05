@@ -95,6 +95,7 @@ import {
   restoreAccountSnapshot,
   sanitizeTransfers,
 } from "./utils/accounts";
+import { StartupScreen } from "./components/StartupScreen";
 
 const { today, currentMonthISO } = getInitialDates();
 
@@ -103,7 +104,7 @@ export default function App() {
   const shouldReduceMotion = useReducedMotion();
   const { themeMode, setThemeMode } = useTheme();
   const [loading, setLoading] = useState(true);
-  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [showSetup, setShowSetup] = useState(false);
 
   // Navigation & Modals
@@ -415,7 +416,7 @@ export default function App() {
       } catch (err) {
         // Never run on empty state after a failed read: the next save would wipe the stored data.
         console.error("Database initialization failed:", err);
-        setLoadFailed(true);
+        setLoadError(err instanceof Error ? err.message : String(err));
       } finally {
         setLoading(false);
       }
@@ -589,29 +590,12 @@ export default function App() {
     setPresetsState(DEFAULT_PRESETS);
   };
 
-  if (loadFailed) {
-    return (
-      <main className="flex min-h-[100dvh] flex-col items-center justify-center gap-4 bg-[var(--color-base)] p-6 text-center">
-        <p role="alert" className="max-w-md text-sm text-[var(--color-ink)]">{t("app.loadFailed")}</p>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="rounded-lg border border-[var(--color-line)] px-4 py-2 text-sm font-semibold text-[var(--color-ink)]"
-        >
-          {t("app.retry")}
-        </button>
-      </main>
-    );
+  if (loadError !== null) {
+    return <StartupScreen status="failed" error={loadError} onRetry={() => window.location.reload()} />;
   }
 
   if (loading) {
-    return (
-      <main className="flex min-h-[100dvh] items-center justify-center bg-[var(--color-base)]">
-        <div className="text-center font-mono text-sm text-[var(--color-ink-soft)]">
-          {t("app.loading")}
-        </div>
-      </main>
-    );
+    return <StartupScreen status="loading" />;
   }
 
   const viewMotionProps: HTMLMotionProps<"div"> = {

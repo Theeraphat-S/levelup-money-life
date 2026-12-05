@@ -81,9 +81,12 @@ const resources = {
       app: {
         title: "LevelUp Money Life",
         subtitle: "FinTech Command Center & Gamified Financial Operating System.",
-        loading: "Initializing Local Database...",
-        loadFailed: "Could not open your data. Nothing was changed. Close other copies of the app, then try again.",
+        loading: "Opening your money data…",
+        loadFailedTitle: "Your data didn't open",
+        loadFailed: "Nothing was changed or lost. Your records are still saved on this computer.",
+        loadFailedHint: "This usually means another copy of LevelUp is still running, often hidden in the system tray, or the data file is busy. Quit the other copy, then try again.",
         retry: "Try again",
+        errorDetails: "Error details",
         logoLabel: "LevelUp Money Life Logo",
       },
       tabs: {
@@ -938,9 +941,12 @@ const resources = {
       app: {
         title: "LevelUp Money Life",
         subtitle: "ศูนย์บัญชาการการเงินส่วนบุคคล และระบบเกมสร้างวินัยทางการเงินระดับโปร",
-        loading: "กำลังเชื่อมต่อฐานข้อมูลภายในเครื่อง...",
-        loadFailed: "เปิดข้อมูลของคุณไม่สำเร็จ ข้อมูลยังไม่ถูกเปลี่ยนแปลง ปิดแอปที่เปิดซ้อนอยู่แล้วลองอีกครั้ง",
+        loading: "กำลังเปิดข้อมูลการเงินของคุณ…",
+        loadFailedTitle: "เปิดข้อมูลไม่สำเร็จ",
+        loadFailed: "ไม่มีข้อมูลใดถูกเปลี่ยนหรือหาย รายการทั้งหมดยังเก็บอยู่ในเครื่องนี้",
+        loadFailedHint: "มักเกิดจาก LevelUp อีกหน้าต่างยังเปิดอยู่ (บางครั้งซ่อนอยู่ที่ถาดระบบ) หรือไฟล์ข้อมูลกำลังถูกใช้งาน ปิดตัวที่เปิดค้างไว้ แล้วกดลองอีกครั้ง",
         retry: "ลองอีกครั้ง",
+        errorDetails: "รายละเอียดข้อผิดพลาด",
         logoLabel: "โลโก้ LevelUp Money Life",
       },
       tabs: {
