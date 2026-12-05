@@ -6,7 +6,6 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  Cell,
   Legend,
 } from "recharts";
 import {
@@ -380,10 +379,10 @@ export const BudgetPlanner: React.FC<BudgetPlannerProps> = ({
         header={
           <div>
             <h3 className="text-sm font-bold text-[var(--color-ink)]">
-              Planned Budget vs. Actual Outflow · {activeMonth}
+              {t("plan.chartTitle", { month: activeMonth })}
             </h3>
             <p className="text-xs text-[var(--color-ink-soft)]">
-              Visual comparison between your target plan and verified month-to-date spending.
+              {t("plan.chartSubtitle")}
             </p>
           </div>
         }

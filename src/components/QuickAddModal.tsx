@@ -4,7 +4,6 @@ import { getLocalTodayISO } from "../utils/safeToSpend";
 import { motion, AnimatePresence } from "motion/react";
 import { SPRING } from "../constants/motion";
 import {
-  Check,
   Coins,
   Receipt,
   Sparkle,
@@ -165,10 +164,10 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-6 py-4">
               <div>
-                <h2 id="quick-add-title" className="text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                <h2 id="quick-add-title" className="text-base font-bold tracking-tight text-[var(--color-ink)]">
                   {t("quickAdd.title")}
                 </h2>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                <p className="text-xs text-[var(--color-ink-soft)] mt-0.5">
                   {t("quickAdd.subtitle")}
                 </p>
               </div>

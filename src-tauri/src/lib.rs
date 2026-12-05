@@ -1,9 +1,12 @@
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{
+    atomic::{AtomicBool, Ordering},
+    Mutex,
+};
 
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
-    AppHandle, Manager, WindowEvent,
+    AppHandle, Manager, WindowEvent, Wry,
 };
 
 /// Whether closing the main window hides it to the tray instead of quitting.
@@ -13,6 +16,19 @@ struct CloseToTray(AtomicBool);
 #[tauri::command]
 fn set_close_to_tray(state: tauri::State<CloseToTray>, enabled: bool) {
     state.0.store(enabled, Ordering::Relaxed);
+}
+
+/// Tray menu items, kept so the frontend can relabel them when the UI language changes.
+struct TrayItems(Mutex<Option<(MenuItem<Wry>, MenuItem<Wry>)>>);
+
+#[tauri::command]
+fn set_tray_labels(state: tauri::State<TrayItems>, open: String, quit: String) -> Result<(), String> {
+    let guard = state.0.lock().map_err(|e| e.to_string())?;
+    if let Some((open_item, quit_item)) = guard.as_ref() {
+        open_item.set_text(open).map_err(|e| e.to_string())?;
+        quit_item.set_text(quit).map_err(|e| e.to_string())?;
+    }
+    Ok(())
 }
 
 fn show_main_window(app: &AppHandle) {
@@ -36,11 +52,15 @@ pub fn run() {
             None,
         ))
         .manage(CloseToTray(AtomicBool::new(true)))
-        .invoke_handler(tauri::generate_handler![set_close_to_tray])
+        .manage(TrayItems(Mutex::new(None)))
+        .invoke_handler(tauri::generate_handler![set_close_to_tray, set_tray_labels])
         .setup(|app| {
             let open = MenuItem::with_id(app, "open", "Open LevelUp Money Life", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&open, &quit])?;
+            if let Ok(mut items) = app.state::<TrayItems>().0.lock() {
+                *items = Some((open.clone(), quit.clone()));
+            }
 
             let mut tray = TrayIconBuilder::with_id("main-tray")
                 .tooltip("LevelUp Money Life")

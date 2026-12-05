@@ -1,4 +1,4 @@
-import { createWorker } from "tesseract.js";
+import type { Worker } from "tesseract.js";
 import type { TransactionCategory } from "../types";
 import { getLocalTodayISO } from "../utils/dates";
 
@@ -183,7 +183,7 @@ export function parseThaiDateString(text: string): { date: string; time?: string
   }
 
   // 2. ISO format YYYY-MM-DD or YYYY/MM/DD (e.g. 2026-03-23, 2569/03/23)
-  const isoRegex = /\b([0-9]{4})[\/\.-]([0-9]{1,2})[\/\.-]([0-9]{1,2})(?:[\s,T-]+([0-9]{1,2}:[0-9]{2}))?/i;
+  const isoRegex = /\b([0-9]{4})[/.-]([0-9]{1,2})[/.-]([0-9]{1,2})(?:[\s,T-]+([0-9]{1,2}:[0-9]{2}))?/i;
   const isoMatch = normalized.match(isoRegex);
   if (isoMatch) {
     let y = parseInt(isoMatch[1], 10);
@@ -201,7 +201,7 @@ export function parseThaiDateString(text: string): { date: string; time?: string
   }
 
   // 3. Numeric date pattern DD/MM/YYYY or DD-MM-YYYY or DD.MM.YYYY
-  const ddmmyyyyRegex = /(?:(?:วันที่(?:ทำรายการ)?|วันที|ว\/ด\/ป|date)[\s:.]*)?([0-9]{1,2})[\/\.-]([0-9]{1,2})[\/\.-]([0-9]{2,4})(?:[\s,T-]+([0-9]{1,2}:[0-9]{2}))?/i;
+  const ddmmyyyyRegex = /(?:(?:วันที่(?:ทำรายการ)?|วันที|ว\/ด\/ป|date)[\s:.]*)?([0-9]{1,2})[/.-]([0-9]{1,2})[/.-]([0-9]{2,4})(?:[\s,T-]+([0-9]{1,2}:[0-9]{2}))?/i;
   const ddmmyyyyMatch = normalized.match(ddmmyyyyRegex);
   if (ddmmyyyyMatch) {
     const d = parseInt(ddmmyyyyMatch[1], 10);
@@ -500,15 +500,13 @@ Analyze this uploaded slip image and return ONLY a valid JSON object strictly ma
     },
   };
 
-  // Key goes in a header, not the URL, so it stays out of logs; the alias follows Google's current Flash model.
-  const response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify(payload),
-    }
-  );
+  // The key goes in a header, never the URL, so it stays out of logs and error text.
+  // The alias tracks Google's current Flash model; pinned versions (1.5, 2.0) get retired.
+  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+    body: JSON.stringify(payload),
+  });
 
   if (!response.ok) {
     const errText = await response.text();
@@ -540,14 +538,20 @@ Analyze this uploaded slip image and return ONLY a valid JSON object strictly ma
   };
 }
 
-// One OCR worker for a whole scan session: loading the Thai and English data per slip is slow.
-let ocrWorker: ReturnType<typeof createWorker> | null = null;
+/** Progress stages reported by parseSlipImage; the UI maps them to translated text. */
+export type SlipScanStep = "gemini" | "geminiFallback" | "enhance" | "loadOcr" | "read" | "parse" | "done";
 
-function getOcrWorker() {
-  ocrWorker ??= createWorker(["tha", "eng"]).catch((err) => {
-    ocrWorker = null;
-    throw err;
-  });
+// One OCR worker for a whole scan session, loaded on demand: tesseract.js is large and only
+// needed without Gemini, and loading the Thai and English data per slip is slow.
+let ocrWorker: Promise<Worker> | null = null;
+
+function getOcrWorker(): Promise<Worker> {
+  ocrWorker ??= import("tesseract.js")
+    .then(({ createWorker }) => createWorker(["tha", "eng"]))
+    .catch((err) => {
+      ocrWorker = null;
+      throw err;
+    });
   return ocrWorker;
 }
 
@@ -565,36 +569,36 @@ export async function releaseOcrWorker(): Promise<void> {
 export async function parseSlipImage(
   imageSource: File | string,
   geminiApiKey?: string,
-  onProgress?: (step: string, progressPct: number) => void
+  onProgress?: (step: SlipScanStep, progressPct: number) => void
 ): Promise<ParsedSlipResult> {
   // Option A: Gemini Vision API (if key provided)
   if (geminiApiKey && geminiApiKey.trim()) {
     try {
-      onProgress?.("Connecting to Gemini Vision AI...", 30);
+      onProgress?.("gemini", 30);
       const result = await parseWithGeminiVision(imageSource, geminiApiKey.trim());
-      onProgress?.("Slip analyzed successfully!", 100);
+      onProgress?.("done", 100);
       return result;
     } catch (err) {
       console.warn("Gemini API failed, falling back to Local OCR:", err);
-      onProgress?.("Gemini fallback: Initializing Local OCR...", 40);
+      onProgress?.("geminiFallback", 40);
     }
   }
 
   // Option B: Built-in Local OCR Engine (Tesseract.js + Regex)
-  onProgress?.("Enhancing image contrast...", 20);
+  onProgress?.("enhance", 20);
   const preprocessedUrl = await preprocessImage(imageSource);
 
-  onProgress?.("Loading OCR Engine (Thai & English)...", 40);
+  onProgress?.("loadOcr", 40);
   const worker = await getOcrWorker();
 
-  onProgress?.("Reading slip text & signatures...", 70);
+  onProgress?.("read", 70);
   // A bad image fails only its own job; the shared worker keeps serving the rest of the batch.
   const { data } = await worker.recognize(preprocessedUrl);
 
-  onProgress?.("Parsing bank fields and amounts...", 90);
+  onProgress?.("parse", 90);
   const extracted = extractThaiBankSlipData(data.text);
 
-  onProgress?.("Completed!", 100);
+  onProgress?.("done", 100);
 
   return {
     bankName: extracted.bankName || "Thai Bank",

@@ -1,4 +1,4 @@
-import type { Account, Allocation, GamificationState, PresetItem, Quest, RecurringBill, SavingsGoal, TaxProfile, Transaction, TransactionCategory, Transfer } from "../types";
+import type { Account, Allocation, GamificationState, PresetItem, Quest, RecurringBill, SavingsGoal, TaxProfile, Transaction, Transfer } from "../types";
 import { TRANSACTION_CATEGORIES } from "../types";
 import type { CategoryDef } from "../utils/categories";
 import { getLocalTodayISO } from "../utils/dates";

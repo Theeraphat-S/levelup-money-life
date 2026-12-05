@@ -2,17 +2,11 @@ import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { easeOut } from "../../constants/motion";
 import {
-  AirplaneTilt,
   ArrowDown,
   ArrowUp,
   Calculator,
-  Car,
   CheckCircle,
   Circle,
-  Gift,
-  GraduationCap,
-  House,
-  Laptop,
   PencilSimple,
   PiggyBank,
   Plus,
@@ -30,12 +24,12 @@ import { BentoCard } from "../common/BentoCard";
 import { TactileButton } from "../common/TactileButton";
 import { AnimatedCounter } from "../common/AnimatedCounter";
 import { FloatingReward, type FloatingRewardItem } from "../common/FloatingReward";
+import { GoalMoneyModal } from "../savings/GoalMoneyModal";
 import type { Account, SavingsGoal, SavingsGoalCategory, Transaction } from "../../types";
 import {
   calculateEmergencyFundTarget,
   calculateSavingsPace,
   SAVINGS_MILESTONES,
-  SAVINGS_MILESTONE_XP,
   XP_PER_SAVINGS_DEPOSIT,
 } from "../../utils/savingsGoals";
 
@@ -80,7 +74,6 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
   onDeposit,
   onWithdraw,
   transactions,
-  activeMonth,
   accounts = [],
 }) => {
   const { t } = useTranslation();
@@ -95,12 +88,8 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
   const [editingGoal, setEditingGoal] = useState<SavingsGoal | null>(null);
 
   const [depositModalGoal, setDepositModalGoal] = useState<SavingsGoal | null>(null);
-  const [depositAmount, setDepositAmount] = useState<number>(1000);
-  const [depositNote, setDepositNote] = useState<string>("");
 
   const [withdrawModalGoal, setWithdrawModalGoal] = useState<SavingsGoal | null>(null);
-  const [withdrawAmount, setWithdrawAmount] = useState<number>(500);
-  const [withdrawNote, setWithdrawNote] = useState<string>("");
 
   const [isEmergencyCalcOpen, setIsEmergencyCalcOpen] = useState(false);
   const [emergencyMonths, setEmergencyMonths] = useState<3 | 6>(6);
@@ -197,11 +186,8 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
     setIsGoalModalOpen(false);
   };
 
-  // Handle Submit Deposit
-  const handleSubmitDeposit = async () => {
-    if (!depositModalGoal || depositAmount <= 0) return;
-
-    const res = await onDeposit(depositModalGoal.id, depositAmount, depositNote);
+  const handleSubmitDeposit = async (goal: SavingsGoal, amount: number, note: string) => {
+    const res = await onDeposit(goal.id, amount, note);
 
     // If milestone reached, trigger floating reward with full cumulative earned XP
     if (res.newlyReachedMilestones.length > 0) {
@@ -210,26 +196,19 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
         ...prev,
         {
           id: crypto.randomUUID(),
-          text: `+${res.xpEarned} XP (${highest}% Milestone!)`,
+          text: t("savings.milestoneReward", { xp: res.xpEarned, percent: highest }),
           type: "xp",
           x: window.innerWidth / 2,
           y: window.innerHeight / 3,
         },
       ]);
     }
-
     setDepositModalGoal(null);
-    setDepositAmount(1000);
-    setDepositNote("");
   };
 
-  // Handle Submit Withdraw
-  const handleSubmitWithdraw = async () => {
-    if (!withdrawModalGoal || withdrawAmount <= 0) return;
-    await onWithdraw(withdrawModalGoal.id, withdrawAmount, withdrawNote);
+  const handleSubmitWithdraw = async (goal: SavingsGoal, amount: number, note: string) => {
+    await onWithdraw(goal.id, amount, note);
     setWithdrawModalGoal(null);
-    setWithdrawAmount(500);
-    setWithdrawNote("");
   };
 
   // Apply Emergency Fund Target
@@ -536,24 +515,18 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
               {/* Action Buttons: Deposit & Withdraw */}
               <div className="mt-5 pt-3 border-t border-[var(--color-line)] flex items-center gap-2">
                 <TactileButton
-                  onClick={() => {
-                    setDepositModalGoal(goal);
-                    setDepositAmount(1000);
-                  }}
+                  onClick={() => setDepositModalGoal(goal)}
                   className="flex-1 flex items-center justify-center gap-1.5 rounded-md bg-[var(--jade-soft)] border border-[var(--jade)]/30 px-3 py-2 text-xs font-bold text-[var(--jade-ink)] hover:bg-[var(--jade-soft)]/80"
                 >
                   <ArrowDown size={14} weight="bold" />
                   <span>{t("savings.deposit")}</span>
                   <span className="font-mono text-xs text-[var(--jade-ink)] opacity-75">
-                    (+15 XP)
+                    (+{XP_PER_SAVINGS_DEPOSIT} XP)
                   </span>
                 </TactileButton>
 
                 <TactileButton
-                  onClick={() => {
-                    setWithdrawModalGoal(goal);
-                    setWithdrawAmount(Math.min(1000, goal.currentAmount));
-                  }}
+                  onClick={() => setWithdrawModalGoal(goal)}
                   disabled={goal.currentAmount <= 0}
                   className="flex items-center justify-center gap-1 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] disabled:opacity-40"
                 >
@@ -566,183 +539,8 @@ export const SavingsGoalsView: React.FC<SavingsGoalsViewProps> = ({
         })}
       </div>
 
-      {/* DEPOSIT MODAL */}
-      <AnimatePresence>
-        {depositModalGoal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#10162B]/40 backdrop-blur-xs">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-diffuse)] overflow-hidden"
-            >
-              <div className="flex items-center justify-between pb-3 border-b border-[var(--color-line)]">
-                <h3 className="text-base font-bold text-[var(--color-ink)] flex items-center gap-2">
-                  <ArrowDown size={18} className="text-[var(--jade)]" weight="bold" />
-                  {t("savings.depositTitle", { title: depositModalGoal.title })}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setDepositModalGoal(null)}
-                  aria-label={t("common.close")}
-                  className="rounded-md p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] active:scale-[0.98] transition"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <div className="mt-4 space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--color-ink-soft)] mb-1">
-                    {t("savings.amountLabel")}
-                  </label>
-                  <input
-                    type="number"
-                    min={1}
-                    value={depositAmount}
-                    onChange={(e) => setDepositAmount(Number(e.target.value))}
-                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2.5 font-mono text-base font-bold text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--jade)]/40"
-                  />
-                  {/* Quick Chips */}
-                  <div className="flex gap-2 mt-2 flex-wrap">
-                    {[500, 1000, 2000, 5000].map((chip) => (
-                      <button
-                        key={chip}
-                        type="button"
-                        onClick={() => setDepositAmount(chip)}
-                        className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-2.5 py-1 font-mono text-xs text-[var(--color-ink-soft)] hover:bg-[var(--jade-soft)] hover:text-[var(--jade-ink)] active:scale-[0.98] transition"
-                      >
-                        +฿{thb.format(chip)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--color-ink-soft)] mb-1">
-                    {t("savings.noteLabel")}
-                  </label>
-                  <input
-                    type="text"
-                    value={depositNote}
-                    onChange={(e) => setDepositNote(e.target.value)}
-                    placeholder={t("savings.notePlaceholderDeposit")}
-                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--jade)]/40"
-                  />
-                </div>
-
-                <div className="rounded-md bg-[var(--amber-soft)] p-3 text-xs text-[var(--amber-ink)] flex items-center justify-between">
-                  <span className="flex items-center gap-1.5">
-                    <Sparkle size={16} weight="fill" />
-                    <span>{t("savings.rewardXpLabel")}</span>
-                  </span>
-                  <span className="font-mono font-bold">+{XP_PER_SAVINGS_DEPOSIT} XP</span>
-                </div>
-
-                <div className="text-xs text-[var(--color-ink-faint)] flex items-center gap-1.5">
-                  <CheckCircle size={14} className="text-[var(--jade)]" weight="fill" />
-                  <span>{t("savings.syncLedger")}</span>
-                </div>
-              </div>
-
-              <div className="mt-6 flex items-center justify-end gap-2.5">
-                <TactileButton
-                  onClick={() => setDepositModalGoal(null)}
-                  className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
-                >
-                  {t("savings.cancel")}
-                </TactileButton>
-                <TactileButton
-                  onClick={handleSubmitDeposit}
-                  disabled={depositAmount <= 0}
-                  className="rounded-md bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-[var(--color-primary-contrast)] hover:brightness-110"
-                >
-                  {t("savings.confirmDeposit", { xp: XP_PER_SAVINGS_DEPOSIT })}
-                </TactileButton>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* WITHDRAW MODAL */}
-      <AnimatePresence>
-        {withdrawModalGoal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#10162B]/40 backdrop-blur-xs">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-diffuse)] overflow-hidden"
-            >
-              <div className="flex items-center justify-between pb-3 border-b border-[var(--color-line)]">
-                <h3 className="text-base font-bold text-[var(--color-ink)] flex items-center gap-2">
-                  <ArrowUp size={18} className="text-[var(--amber)]" weight="bold" />
-                  {t("savings.withdrawTitle", { title: withdrawModalGoal.title })}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setWithdrawModalGoal(null)}
-                  aria-label={t("common.close")}
-                  className="rounded-md p-1 text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)] active:scale-[0.98] transition"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <div className="mt-4 space-y-4">
-                <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="text-xs font-semibold text-[var(--color-ink-soft)]">
-                      {t("savings.amountLabel")}
-                    </label>
-                    <span className="font-mono text-xs text-[var(--color-ink-faint)]">
-                      {t("savings.maxLabel", { amount: thb.format(withdrawModalGoal.currentAmount) })}
-                    </span>
-                  </div>
-                  <input
-                    type="number"
-                    min={1}
-                    max={withdrawModalGoal.currentAmount}
-                    value={withdrawAmount}
-                    onChange={(e) => setWithdrawAmount(Number(e.target.value))}
-                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2.5 font-mono text-base font-bold text-[var(--color-ink)] focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)]/40"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--color-ink-soft)] mb-1">
-                    {t("savings.noteLabel")}
-                  </label>
-                  <input
-                    type="text"
-                    value={withdrawNote}
-                    onChange={(e) => setWithdrawNote(e.target.value)}
-                    placeholder={t("savings.notePlaceholderWithdraw")}
-                    className="w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs text-[var(--color-ink)] focus:outline-hidden"
-                  />
-                </div>
-              </div>
-
-              <div className="mt-6 flex items-center justify-end gap-2.5">
-                <TactileButton
-                  onClick={() => setWithdrawModalGoal(null)}
-                  className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-subtle)]"
-                >
-                  {t("savings.cancel")}
-                </TactileButton>
-                <TactileButton
-                  onClick={handleSubmitWithdraw}
-                  disabled={withdrawAmount <= 0 || withdrawAmount > withdrawModalGoal.currentAmount}
-                  className="rounded-md bg-[var(--amber-ink)] px-4 py-2 text-xs font-bold text-[var(--color-primary-contrast)] hover:brightness-110"
-                >
-                  {t("savings.confirmWithdraw")}
-                </TactileButton>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      <GoalMoneyModal mode="deposit" goal={depositModalGoal} onClose={() => setDepositModalGoal(null)} onSubmit={handleSubmitDeposit} />
+      <GoalMoneyModal mode="withdraw" goal={withdrawModalGoal} onClose={() => setWithdrawModalGoal(null)} onSubmit={handleSubmitWithdraw} />
 
       {/* GOAL CREATE / EDIT MODAL */}
       <AnimatePresence>

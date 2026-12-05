@@ -19,7 +19,8 @@
   --color-line-subtle: var(--line-subtle);
   --color-surface: var(--surface);
   --color-surface-subtle: var(--surface-subtle);
-  /* No --color-base here: in @theme it would make `text-base` (a font size) also paint text the page colour. */
+  /* No --color-base here: it would turn the text-base font-size utility into a colour.
+     The variable itself is defined in :root below. */
 
   /* Curated Semantic Accents */
   --color-primary: var(--primary);

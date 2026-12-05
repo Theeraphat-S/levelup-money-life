@@ -1,6 +1,8 @@
 import { useState, useCallback } from "react";
 import { saveAllQuests } from "../services/db";
 import type { Quest } from "../types";
+import { rolloverDailyQuests } from "../utils/dailyQuests";
+import { getLocalTodayISO } from "../utils/safeToSpend";
 
 export function useQuests() {
   const [quests, setQuestsState] = useState<Quest[]>([]);
@@ -51,8 +53,19 @@ export function useQuests() {
     [setQuests]
   );
 
-  const initQuests = useCallback((initialQuests: Quest[]) => {
-    setQuestsState(initialQuests);
+  const initQuests = useCallback((initialQuests: Quest[], today: string = getLocalTodayISO()) => {
+    const rolled = rolloverDailyQuests(initialQuests, today);
+    if (rolled !== initialQuests) saveAllQuests(rolled).catch(console.error);
+    setQuestsState(rolled);
+  }, []);
+
+  /** Call when the date may have changed (e.g. app left open past midnight). */
+  const startNewDay = useCallback((today: string = getLocalTodayISO()) => {
+    setQuestsState((prev) => {
+      const rolled = rolloverDailyQuests(prev, today);
+      if (rolled !== prev) saveAllQuests(rolled).catch(console.error);
+      return rolled;
+    });
   }, []);
 
   return {
@@ -62,5 +75,6 @@ export function useQuests() {
     toggleQuest,
     autoCompleteLoggingQuest,
     initQuests,
+    startNewDay,
   };
 }

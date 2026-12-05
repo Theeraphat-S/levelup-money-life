@@ -356,7 +356,7 @@ export function parseAmountValue(rawAmount: string): number {
   s = s.replace(/,/g, "").trim();
 
   // Try math expression evaluation if arithmetic operators exist
-  if (/[\-+*x/]/.test(s)) {
+  if (/[-+*x/]/.test(s)) {
     const mathVal = evaluateSafeMath(s);
     if (!isNaN(mathVal) && Math.abs(mathVal) > 0) {
       return Math.abs(mathVal);
@@ -505,7 +505,7 @@ export function parseQuickInput(input: string, options: QuickParseOptions = {}):
   // A. Check for safe arithmetic expressions first e.g. "60*2", "50*3", "35+20", "60x2", "(50+20)"
   const candidates: AmountCandidate[] = [];
 
-  const mathRegex = /(?:^|\s)(?:฿|\$)?(\(?\s*(?:\d+(?:\.\d+)?(?:k|m)?\s*[*x/+\-]\s*)+\d+(?:\.\d+)?(?:k|m)?\s*\)?)(?:\s*(?:฿|\$|\.-|thb|บาท))?(?:\s|$)/gi;
+  const mathRegex = /(?:^|\s)(?:฿|\$)?(\(?\s*(?:\d+(?:\.\d+)?(?:k|m)?\s*[*x/+-]\s*)+\d+(?:\.\d+)?(?:k|m)?\s*\)?)(?:\s*(?:฿|\$|\.-|thb|บาท))?(?:\s|$)/gi;
   let mMatch: RegExpExecArray | null;
   while ((mMatch = mathRegex.exec(text)) !== null) {
     const exprToken = mMatch[1];
@@ -526,7 +526,7 @@ export function parseQuickInput(input: string, options: QuickParseOptions = {}):
   }
 
   // B. Match general and currency-marked tokens (supporting separated currency e.g. "80 บาท" or "100 THB", and +/- prefixes)
-  const tokenRegex = /(?:^|\s)([+\-]?(?:฿|\$)?\s*\d[\d,]*(?:\.\d+)?(?:k|m)?(?:\s*(?:฿|\$|\.-|thb|บาท))?)(?:\s|$)/gi;
+  const tokenRegex = /(?:^|\s)([+-]?(?:฿|\$)?\s*\d[\d,]*(?:\.\d+)?(?:k|m)?(?:\s*(?:฿|\$|\.-|thb|บาท))?)(?:\s|$)/gi;
   let tMatch: RegExpExecArray | null;
   while ((tMatch = tokenRegex.exec(text)) !== null) {
     const rawToken = tMatch[1].trim();

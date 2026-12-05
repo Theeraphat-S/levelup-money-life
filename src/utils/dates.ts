@@ -2,9 +2,7 @@ export function getDaysInMonth(year: number, month: number): number {
   return new Date(year, month, 0).getDate();
 }
 
-/**
- * Returns the current date formatted as YYYY-MM-DD in local system time
- */
+/** Today as YYYY-MM-DD in the user's local time zone (not UTC). */
 export function getLocalTodayISO(): string {
   const d = new Date();
   const year = d.getFullYear();
