@@ -282,7 +282,7 @@ LevelUp-Money-Life/
 │   │   ├── QuickCommandBar.tsx      # Fast single-line natural language input & 1-tap presets
 │   │   ├── PresetManagerModal.tsx   # Custom preset CRUD management dialog
 │   │   ├── UndoToast.tsx            # 5-second countdown interactive undo notification
-│   │   ├── AppLogo.tsx              # Bank-stamp brand mark (token-coloured, dark-mode aware)
+│   │   ├── AppLogo.tsx              # Faceted shield brand mark (src/assets/logo.png)
 │   │   ├── DataManagerModal.tsx     # JSON/CSV backup, restore, & demo seed
 │   │   ├── HeaderCommandDeck.tsx    # XP bar, view tabs, language & action buttons
 │   │   ├── LevelUpCelebration.tsx   # Level up particle & modal reward screen

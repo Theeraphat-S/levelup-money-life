@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "motion/react";
 import { SPRING } from "../constants/motion";
 import { useTranslation } from "react-i18next";
+import logoUrl from "../assets/logo.png";
 
 export interface AppLogoProps {
   variant?: "icon" | "full" | "monogram";
@@ -25,23 +26,14 @@ export const AppLogoIcon: React.FC<{ size?: number; className?: string }> = ({
   const { t } = useTranslation();
 
   return (
-    <svg
+    <img
+      src={logoUrl}
       width={size}
       height={size}
-      viewBox="0 0 100 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+      alt={t("app.logoLabel")}
+      draggable={false}
       className={`shrink-0 ${className}`}
-      aria-label={t("app.logoLabel")}
-    >
-      {/* A bank stamp: double ring of stamp ink, three rising steps for "level up", a gold mark on top */}
-      <circle cx="50" cy="50" r="46" fill="var(--color-primary)" />
-      <circle cx="50" cy="50" r="39" fill="none" stroke="var(--color-primary-contrast)" strokeWidth="1.5" strokeDasharray="2.2 2.8" opacity="0.7" />
-      <rect x="27" y="56" width="12" height="14" rx="1.5" fill="var(--color-primary-contrast)" />
-      <rect x="44" y="45" width="12" height="25" rx="1.5" fill="var(--color-primary-contrast)" />
-      <rect x="61" y="34" width="12" height="36" rx="1.5" fill="var(--color-primary-contrast)" />
-      <circle cx="67" cy="24" r="4.5" fill="var(--color-amber)" />
-    </svg>
+    />
   );
 };
 
