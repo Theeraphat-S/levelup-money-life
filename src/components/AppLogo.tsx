@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "motion/react";
 import { SPRING } from "../constants/motion";
 import { useTranslation } from "react-i18next";
-import logoUrl from "../assets/logo.png";
+import logoUrl from "../assets/logo.svg";
 
 export interface AppLogoProps {
   variant?: "icon" | "full" | "monogram";
